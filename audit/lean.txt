@@ -1,0 +1,223 @@
+def Finite44.Counterexample : Prop :=
+∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S
+Finite44.reduction_of_approximation
+  (approximate :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ n, 0 < n ∧ ∃ v, (∀ (i : Fin n), v i ≠ 0) ∧ ↑(Finite44.independenceNumber v) / ↑n < 1 - 177 / (128 * √2) + ε) :
+  Finite44.Counterexample
+'Finite44.cap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.point_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.reduction_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.reduction_of_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Finite44.Quaternionic.Counterexample : Prop :=
+∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 51), Metric.diam (P a) < Metric.diam S
+Finite44.Quaternionic.reduction_of_approximation
+  (approximate :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ n, 0 < n ∧ ∃ v, (∀ (i : Fin n), v i ≠ 0) ∧ ↑(Finite44.Quaternionic.independenceNumber v) / ↑n < 5 / 256 + ε) :
+  Finite44.Quaternionic.Counterexample
+'Finite44.Quaternionic.cap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.point_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.reduction_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.reduction_of_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.Augment.Obstruction : ℕ → ℕ → Prop :=
+fun d m => ∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin m), Metric.diam (P a) < Metric.diam S
+'FiniteBorsuk.Augment.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Torus.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.pair_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.density_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.ArcData.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.GroupSlices.Mark.zero_on_slices_of_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Sampling.minor_arc_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Sampling.minor_arc_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.two_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.Inputs.proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Transfer.real_augmented_from_estimates.{u_1, u_2, u_3, u_4} {Y : Type u_1} {B : Type u_2} {T : Type u_3}
+  {D : Type u_4} [MetricSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y] [MeasurableSpace T]
+  [TopologicalSpace B] [MeasurableSpace B] [OpensMeasurableSpace B] [MeasurableSpace D]
+  (L : Transfer.Lists Y Finite44.Vec) (hv : ∀ (j r : ℕ) (i : Fin (L.size j r + 1)), L.vector j r i ≠ 0)
+  (H :
+    Transfer.Inputs L (fun x y => Finite44.dot x y ≠ 0)
+      ((∫ (x : ℝ) in 0..Real.pi / 2, Real.sin x ^ 7)⁻¹ * ∫ (x : ℝ) in 0..Real.pi / 4, Real.sin x ^ 7) T B D)
+  (k : ℕ) : Augment.Obstruction (44 + k) (45 + k)
+FiniteBorsuk.Transfer.quaternionic_augmented_from_estimates.{u_1, u_2, u_3, u_4} {Y : Type u_1} {B : Type u_2}
+  {T : Type u_3} {D : Type u_4} [MetricSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y] [MeasurableSpace T]
+  [TopologicalSpace B] [MeasurableSpace B] [OpensMeasurableSpace B] [MeasurableSpace D]
+  (L : Transfer.Lists Y Finite44.Quaternionic.Vec) (hv : ∀ (j r : ℕ) (i : Fin (L.size j r + 1)), L.vector j r i ≠ 0)
+  (H :
+    Transfer.Inputs L (fun x y => Finite44.Quaternionic.form x y ≠ 0) (∫ (s : ℝ) in 0..1 / 2, 72 * (1 - s) * s ^ 7) T B
+      D)
+  (k : ℕ) : Augment.Obstruction (44 + k) (51 + k)
+'FiniteBorsuk.Transfer.real_augmented_from_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.quaternionic_augmented_from_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShadowVerification.DoubleCap.double_cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealCap.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealCap.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.exists_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.neighborhood_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.Mark.zero_on_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.Mark.character_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.Inversion.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.spectral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.Arc.dissection_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.Arc.boxSum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.center_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.integral_argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.arcBound_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.Boxes.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.bilinear_plancherel_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.lattice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.kernel_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.tendsto_of_digit_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.congruence_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.radii_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.RealTransfer.System.Riemann : (A : RealTransfer.System 9) →
+  [inst : MeasurableSpace A.Params] → [BorelSpace A.Params] → Prop :=
+fun A [MeasurableSpace A.Params] [BorelSpace A.Params] =>
+  ∀ (j m : ℕ),
+    Filter.Tendsto (fun r => (Transfer.fullList A.lists j r).map (RealTransfer.System.observe m)) Filter.atTop
+      (nhds ((A.level (RealTransfer.System.radii 8) j).map (RealTransfer.System.observe m)))
+def FiniteBorsuk.RealTransfer.System.Major : (A : RealTransfer.System 9) →
+  [inst : MeasurableSpace A.Params] → [BorelSpace A.Params] → Prop :=
+fun A [MeasurableSpace A.Params] [BorelSpace A.Params] =>
+  ∃ D,
+    ∀ (ν : MeasureTheory.ProbabilityMeasure RealTransfer.System.Ambient),
+      (ν = A.target (RealTransfer.System.radii 8) ∨ ∃ j, ν = A.level (RealTransfer.System.radii 8) j) →
+        ∀ (P : MeasureTheory.ProbabilityMeasure (RealTransfer.System.Ambient × Bool)),
+          P.map Prod.fst = ν →
+            ∀ᵐ (z : RealTransfer.System.Param) ∂MeasureTheory.Measure.count.prod MeasureTheory.volume,
+              ‖Transfer.pair (RealTransfer.System.realKernel RealTransfer.System.scale) P z‖ ≤
+                RealTransfer.System.arcBound D z
+def FiniteBorsuk.RealTransfer.System.Formula : (A : RealTransfer.System 9) →
+  [inst : MeasurableSpace A.Params] → [BorelSpace A.Params] → Prop :=
+fun A [MeasurableSpace A.Params] [BorelSpace A.Params] =>
+  ∀ (P : MeasureTheory.ProbabilityMeasure (RealTransfer.System.Ambient × Bool)),
+    P.map Prod.fst = A.target (RealTransfer.System.radii 8) →
+      ∀ (j : ℕ) (r : RealTransfer.System.Frequency j),
+        have f := (RealTransfer.System.profile P ⋯).fiber ↑(RealTransfer.System.radii 7);
+        A.characterIntegral
+            (f.left.pairs f.right
+              (ShadowVerification.OrthogonalIncidence.measure (RealTransfer.System.axis 0)
+                (RealTransfer.System.axis 1)))
+            r =
+          ∫ (x : ℝ),
+            Transfer.pair (RealTransfer.System.realKernel RealTransfer.System.scale) P
+              ((RealTransfer.System.embedFrequency j) r, x)
+FiniteBorsuk.RealTransfer.System.real_nine (A : RealTransfer.System 9) [MeasurableSpace A.Params] [BorelSpace A.Params]
+  (hr : A.Riemann) (hm : A.Major) (hi : A.Formula) (k : ℕ) : Augment.Obstruction (44 + k) (45 + k)
+'FiniteBorsuk.RealTransfer.System.real_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.real_from_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.real_from_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.quaternionicCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.local_input_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Family.summable_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.both_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.asymmetric_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Family.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Hurwitz.quaternionic_from_slices.{u_1, u_2, u_3} {X : Type u_1} [MeasurableSpace X] {Y : Type u_2}
+  {G : Type u_3} [MetricSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y] [MeasurableSpace G] [Group G]
+  [MetricSpace G] [CompactSpace G] [IsTopologicalGroup G] [BorelSpace G]
+  (L : Transfer.Lists Y Finite44.Quaternionic.Vec) (hv : ∀ (j r : ℕ) (i : Fin (L.size j r + 1)), L.vector j r i ≠ 0)
+  {K : Hurwitz.Frequency × Hurwitz.Arch → BoundedContinuousFunction ((Y × Bool) × Y × Bool) ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure Y} {C : ℕ → ℝ} {M : ℝ}
+  (arcs :
+    Transfer.ArcData 4 L (fun x y => Finite44.Quaternionic.form x y ≠ 0) Hurwitz.spectral μ K
+      (fun j => Hurwitz.frequencies.minorArcBound (C j) 5) (Hurwitz.frequencies.majorant M 5))
+  (η : ℕ → MeasureTheory.Measure G) [∀ (j : ℕ), MeasureTheory.IsFiniteMeasure (η j)] (ρ : MeasureTheory.Measure G)
+  [MeasureTheory.IsProbabilityMeasure ρ] [ρ.IsHaarMeasure] (σ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure σ] (κ : MeasureTheory.Measure (X × X)) [MeasureTheory.IsProbabilityMeasure κ]
+  {π : G × X → Y} (hπ : MeasureTheory.MeasurePreserving π (ρ.prod σ) ↑μ)
+  (hlocal : ∀ (U : Set G), IsOpen U → 1 ∈ U → ∃ c, 0 < c ∧ ∀ᶠ (j : ℕ) in Filter.atTop, c ≤ (η j).real U)
+  (hcap : ∀ (E : Set X), MeasurableSet E → κ (E ×ˢ E) = 0 → σ.real E ≤ 5 / 256)
+  (hinv :
+    ∀ (P : MeasureTheory.ProbabilityMeasure (Y × Bool)),
+      P.map Prod.fst = μ →
+        MeasureTheory.Integrable (Transfer.pair K P) Hurwitz.spectral ∧
+          ∀ (j : ℕ),
+            ∫ (b : G × G),
+                ∫ (p : X × X),
+                  Transfer.density P (π (b.1, p.1)) *
+                    Transfer.density P (π (b.2, p.2)) ∂κ ∂GroupSlices.coupling ρ (η j) =
+              ∫ (t : Hurwitz.Frequency × Hurwitz.Arch),
+                (Hurwitz.cutoff j).indicator (Transfer.pair K P) t ∂Hurwitz.spectral)
+  (k : ℕ) : Augment.Obstruction (44 + k) (51 + k)
+'FiniteBorsuk.Hurwitz.quaternionic_from_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixChart.Coord.firstOrder_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.determinant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.residue_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.weighted_proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.mass_sq_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.stage_from_slices.{u_1, u_2, u_3} {X : Type u_1} [MeasurableSpace X] {Y : Type u_2}
+  [MetricSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y] {G : Type u_3} [MeasurableSpace G] [Group G]
+  [MetricSpace G] [CompactSpace G] [IsTopologicalGroup G] [BorelSpace G] {q t J d : ℕ} {c : ℝ}
+  {A : Fin J → MatrixModel.Mat (MatrixModel.rows q t) (MatrixModel.rows q t)}
+  (hM : Matrix.PosSemidef (MatrixModel.kernelMatrix A)) (hI : 1 ∈ Submodule.span ℝ (Set.range A))
+  (hr : Matrix.rank (MatrixModel.kernelMatrix A) ≤ MatrixModel.rankBase q ^ t)
+  (L : Transfer.Lists Y (MatrixModel.Mat (MatrixModel.rows q t) (MatrixModel.cols q t)))
+  (hX : ∀ (j r : ℕ) (i : Fin (L.size j r + 1)), L.vector j r i ≠ 0) (g : BoundedContinuousFunction Y ℝ)
+  (hgn : ∀ (y : Y), 0 ≤ g y)
+  (hg : ∀ (j r : ℕ) (i : Fin (L.size j r + 1)), g (L.point j r i) = MatrixModel.gaussian (L.vector j r i))
+  {μ : MeasureTheory.ProbabilityMeasure Y} (hpos : 0 < Transfer.score g μ)
+  {K : MatrixModel.Spectrum d → BoundedContinuousFunction ((Y × Bool) × Y × Bool) ℝ}
+  {minor : ℕ → MatrixModel.Spectrum d → ℝ} {major : MatrixModel.Spectrum d → ℝ}
+  (arcs : Transfer.ArcData d L (fun X Y => ¬MatrixModel.Forbidden A X Y) (MatrixModel.spectral d) μ K minor major)
+  (hminor : ∀ (j : ℕ), MeasureTheory.Integrable (minor j) (MatrixModel.spectral d))
+  (hmajor : MeasureTheory.Integrable major (MatrixModel.spectral d)) (η : ℕ → MeasureTheory.Measure G)
+  [∀ (j : ℕ), MeasureTheory.IsFiniteMeasure (η j)] (ρ : MeasureTheory.Measure G) [MeasureTheory.IsProbabilityMeasure ρ]
+  [ρ.IsHaarMeasure] (σ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure σ]
+  (κ : MeasureTheory.Measure (X × X)) [MeasureTheory.IsProbabilityMeasure κ] {π : G × X → Y}
+  (hπ : MeasureTheory.MeasurePreserving π (ρ.prod σ) ↑μ)
+  (hlocal : ∀ (U : Set G), IsOpen U → 1 ∈ U → ∃ a, 0 < a ∧ ∀ᶠ (j : ℕ) in Filter.atTop, a ≤ (η j).real U)
+  (hcap :
+    ∀ᵐ (b : G) ∂ρ,
+      ∀ (E : Set X),
+        MeasurableSet E →
+          κ (E ×ˢ E) = 0 →
+            ∫ (x : X) in E, g (π (b, x)) ∂σ ≤
+              2 * Real.exp (-(c * (↑(MatrixModel.svCount q t) * ↑(MatrixModel.cols q t)))) * ∫ (x : X), g (π (b, x)) ∂σ)
+  (hinv :
+    ∀ (P : MeasureTheory.ProbabilityMeasure (Y × Bool)),
+      P.map Prod.fst = μ →
+        MeasureTheory.Integrable (Transfer.pair K P) (MatrixModel.spectral d) ∧
+          ∀ (j : ℕ),
+            ∫ (b : G × G),
+                ∫ (p : X × X),
+                  Transfer.density P (π (b.1, p.1)) *
+                    Transfer.density P (π (b.2, p.2)) ∂κ ∂GroupSlices.coupling ρ (η j) =
+              ∫ (z : MatrixModel.Spectrum d),
+                (MatrixModel.cutoff d j).indicator (Transfer.pair K P) z ∂MatrixModel.spectral d) :
+  MatrixModel.Stage q t c
+'FiniteBorsuk.MatrixModel.stage_from_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.stage_from_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.MatrixModel.Stage : ℕ → ℕ → ℝ → Prop :=
+fun q t c =>
+  ∃ J A,
+    Matrix.PosSemidef (MatrixModel.kernelMatrix A) ∧
+      1 ∈ Submodule.span ℝ (Set.range A) ∧
+        Matrix.rank (MatrixModel.kernelMatrix A) ≤ MatrixModel.rankBase q ^ t ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ n,
+                0 < n ∧
+                  ∃ X,
+                    (∀ (i : Fin n), X i ≠ 0) ∧
+                      ∀ (s : Finset (Fin n)),
+                        MatrixModel.Independent A X s →
+                          ∑ i ∈ s, MatrixModel.gaussian (X i) ≤
+                            (2 * Real.exp (-(c * (↑(MatrixModel.svCount q t) * ↑(MatrixModel.cols q t)))) + ε) *
+                              ∑ i, MatrixModel.gaussian (X i)
+FiniteBorsuk.MatrixModel.asymptotic {q : ℕ} (hq : 1 ≤ q) {c : ℝ} (hc : 0 < c)
+  (hs : ∀ᶠ (t : ℕ) in Filter.atTop, MatrixModel.Stage q t c) :
+  ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
+'FiniteBorsuk.MatrixModel.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 1279 project and 1519 LeanShadow theorem declarations.

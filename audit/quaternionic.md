@@ -62,3 +62,30 @@ All new statements below are in the namespace `FiniteBorsuk.Hurwitz` or its subn
 [ArcTransfer](../FiniteBorsuk/ArcTransfer.lean) derives finite vanishing from a torus dissection and an integer pairing that detects edges. [HurwitzApplication](../FiniteBorsuk/HurwitzApplication.lean) uses both integrable bounds at order five. [GroupSlices](../FiniteBorsuk/GroupSlices.lean) verifies the changes of variables, marginals and continuity on a compact metrizable group. [HurwitzSlices](../FiniteBorsuk/HurwitzSlices.lean) constructs the marks from a limiting law, exhausts the frequencies by divisibility of their order and gives the conditional conclusion in every dimension $44+k$.
 
 The remaining links to the finite list hypothesis in [Quaternionic.lean](../Quaternionic.lean) include the actual character map and its rank, Chinese remainder assembly, density under lifting to finer precisions, the minor arc operator estimate, the real Fourier kernel estimates, incidence inversion, positive mass of every arithmetic neighborhood and the quaternionic cap inequality. The real double-cap verification alone does not establish the quaternionic bound.
+
+## Matching the slice variables to the draft
+
+Here is the proposed specialization of `quaternionic_from_slices`.
+The following identifications still need formal proofs. Take the product
+over primes of the groups on pairs with law
+$(z,t)(w,b)=(z+w,t+b+4\operatorname{Im}h(z,w))$. Bilinearity gives
+associativity, and the inverse is $(-z,-t)$. Haar probability is product
+probability by translation in each variable. Adjoin the groups of local
+units by direct product. If $(V,T)=(z,t)(w,b)^{-1}$, the pairing before
+multiplication by units is $-2Q(V)-T$. The units multiply this expression
+on the left and right by invertible factors, so the zero congruence is
+a condition on the group difference. For the kernel with no prefactor,
+take $\eta_j$ to be Haar measure restricted by that congruence, multiplied
+by $c_A M_j^4$ with the positive constant from real inversion. This
+constant only rescales the lower bound for the mass near the identity.
+
+In the real annulus, $\sigma$ has radial density proportional to $r^{19}$
+and each marginal of the orthogonality law $\kappa$ uses $r^{15}$.
+These laws have the same null sets. For a measurable set of zero pair
+incidence, average its indicator over the radius with the latter density
+and over right unit scalars. The support where the average is positive
+has projective measure at least the original $\sigma$-mass. It has zero
+orthogonal pair incidence because the two unit scalar rotations and
+radii are independent given the ordered pair of lines. The density-point
+argument and the appendix's projective cap bound would give the required
+$5/256$.

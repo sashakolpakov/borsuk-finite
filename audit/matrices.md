@@ -57,3 +57,26 @@ The draft’s smaller column count improves the exponent from the choice ℓ=k�
 ### What remains to prove in Lean
 
 The matrix modules do not give an unconditional theorem on finite Borsuk numbers. The main missing connections are construction of the actual grids with their residue distributions, the real lattice Fourier estimate and application of the finite operator estimate to those grids, their summable bounds and congruence counts, the positive local masses, real inversion and density-point analysis, the Gaussian slice bound, and Korsky’s matrix existence theorem. These are substantial parts of the argument. The algebraic estimates above are proved separately and are not yet assembled into an instance of the analytic hypotheses.
+
+## Matching the slice variables to the Gaussian application
+
+The following normalization is intended for `stage_from_slices`
+and still requires a formal proof. Use the compact set $K$ of the
+Gaussian application, uniform probability $\sigma=dX/|K|$ on $K$,
+and the unnormalized Gaussian weight. The spectral dimension is
+$h=\dim E$ with the integral pivot basis of the paper. It can be
+smaller than the number of original generators. On the incidence
+manifold let $m=\Gamma(K^2)$. This is finite by compactness. It is
+positive because $\ell\ge 2k$ allows $\sqrt{\ell}$ times two different
+disjoint coordinate frames of $k$ rows in $\mathbb R^\ell$. Their
+pair is in the interior of $K^2$, has $XY^\top=0$, and is a regular
+point of the incidence equations.
+
+Use $\kappa=\Gamma|_{K^2}/m$. For the phase kernel with no prefactor
+and two uniform inputs, extend the two functions by zero outside $K$
+in the real inversion formula. The cutoff is one on $K$, and the
+bounded marginals make the representatives immaterial. Hence the real
+factor multiplying the $\kappa$-integral is $m/|K|^2$. Include it in
+$\eta_j$ along with the factor $(j!)^h$ on the group differences
+satisfying the zero congruence. The Gaussian weight then occurs only
+in the one-point integrals measuring the size of a selected set.

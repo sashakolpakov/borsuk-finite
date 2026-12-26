@@ -80,12 +80,47 @@ cylinder.
 * [RealWeights](../FiniteBorsuk/RealWeights.lean) and [SamplePair](../FiniteBorsuk/SamplePair.lean) relate empirical probability to the box normalization for every sublist. [RealEstimates](../FiniteBorsuk/RealEstimates.lean) joins these arguments. The finite minor arc bound and vanishing integral are proved for all eligible sublists given individual phase identities, edge detection and list sizes.
 * [Selection](../FiniteBorsuk/Selection.lean) constructs a measurable version of the limiting density with values in $[0,1]$. [RealRadial](../FiniteBorsuk/RealRadial.lean) compares the support of averages under two radial laws. [DoubleCap](../FiniteBorsuk/DoubleCap.lean) applies LeanShadow's real spherical theorem, passing from zero incidence to avoidance and evaluating the integral exactly. [RealApplication](../FiniteBorsuk/RealApplication.lean) assembles the cap and the local argument.
 
-It remains to supply the congruence-filtered boxes, common continuous kernel
-and parametrization, verify their size, phase and convergence hypotheses,
-prove the major arc estimate on the limiting laws and identify each real
-frequency integral with its incidence integral. Distinct rational lines
-and general-order coloring results need additional work. The quaternionic
-cap inequality requires a separate proof.
+## Specialization to the actual grid
+
+[RealNine](../FiniteBorsuk/RealNine.lean) goes further than the abstract
+box result. It uses a subsequence of radii to avoid a separate lower
+density hypothesis. For modulus $M_j=\prod_{p\le j}p^j$, set
+$N=16 M_j(r+1)$. The cube $[N/4,5N/16)^9$ lies in the annulus since
+$9/16>1/4$ and $225/256<1$. In each coordinate it contains $r+1$
+representatives of the chosen residue of the chart at zero modulo
+$M_j$. Their product gives at least $(r+1)^9$ admissible vectors.
+This lower bound controls the conversion between empirical probability
+and normalization by $N^9$. A cofinal sequence in $N$ suffices for the
+existence of a finite set.
+
+[RealGrid](../FiniteBorsuk/RealGrid.lean) proves this lower bound.
+[RealLists](../FiniteBorsuk/RealLists.lean) enumerates the grid without
+repeated integer vectors and proves nonvanishing. Proportional vectors
+may remain. [RealKernel](../FiniteBorsuk/RealKernel.lean) proves that
+the character phase agrees with every entry of the finite exponential
+sum. [RealLaws](../FiniteBorsuk/RealLaws.lean) constructs the limiting
+chart law and adds an independent Haar vector multiplied by $M_j$
+to construct the lifts. Projection to the first $j$ levels gives the
+same law. [RealLevels](../FiniteBorsuk/RealLevels.lean) proves that this
+implies weak convergence. The endpoint densities use the exact
+[radial probabilities](../FiniteBorsuk/RealRadii.lean) with powers 8 and 7.
+
+Three inputs to `real_nine` remain open in Lean. Their proposed written
+proofs are collected [here](real-inputs.md). The hypothesis `Riemann`
+is convergence of the projected lattice sums for every fixed precision.
+The hypothesis `Major` is a uniform inverse-cube bound over all the
+limiting laws and all markings. [Plancherel](../FiniteBorsuk/Plancherel.lean)
+proves the Archimedean bilinear estimate and its normalized restriction
+to finite-volume sets. It still needs to be combined with the residue
+estimates for these laws. The hypothesis `Formula` is the identity between
+the real frequency integral and the incidence integral at a single
+arithmetic character. The scale cancels the angular density $35/32$
+and the two radial Jacobians. Proving the identity with this normalization
+is part of the remaining task.
+
+The paper's distinct rational lines and general-order coloring theorems
+also need additional arguments beyond the order-nine obstruction.
+The quaternionic cap inequality requires a separate proof.
 
 To check the local proof independently run the following from the repository root.
 

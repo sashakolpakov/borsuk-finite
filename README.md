@@ -1,12 +1,12 @@
 # The finite Borsuk problem
 
-**Status — research drafts and partial formal verification.** The proofs are
-under review. A successful Lean build checks the implications listed below.
+**Status — research drafts and partial formal verification.** The three mathematical arguments
+are available for review. A successful Lean build checks the implications listed below.
 It does not yet establish any of the three final lower bounds unconditionally.
 
 Drafts dated 26 December 2026. Here $b_{\mathrm{fin}}(d)$
 is the largest number of parts of strictly smaller diameter needed
-by a finite set in Euclidean dimension $d$.
+by a finite set of positive diameter in Euclidean dimension $d$.
 
 | Manuscript | Result in the draft | What the proof uses |
 | --- | --- | --- |
@@ -90,20 +90,54 @@ and the vendored cap library against an allowlist of propositional
 extensionality, classical choice and quotient soundness. Hypotheses are
 visible in theorem types, so a clean axiom audit does not discharge them.
 
-| Part | Machine checked | Remaining work |
+[Read the audit output](audit/lean.txt) to see the exact theorem types
+and their remaining hypotheses. The [automated build](https://github.com/sashakolpakov/borsuk-finite/actions/workflows/lean.yml)
+reruns the Python checks, Lean compilation and axiom audit on proof changes.
+
+### Real lines
+
+[RealNine.lean](FiniteBorsuk/RealNine.lean) constructs the reduction to
+three explicit analytic statements. The lists, measures, kernel, cap
+and arithmetic system have definitions in Lean. This version uses
+the radii $N=16M_j(r+1)$ to obtain a uniform lower bound on each list
+size at fixed precision. The [real audit](audit/real.md) explains this
+choice and the relation to the paper. A [separate proof note](audit/real-inputs.md)
+works through the three hypotheses in the normalization of the Lean
+development. Those arguments are currently written mathematics.
+
+| Input to `real_nine` | Still to prove |
+| --- | --- |
+| `Riemann` | At each fixed residue precision, the normalized integer sums approach the prescribed level law. |
+| `Major` | The Fourier kernel has a uniform integrable bound for every marking of the limiting laws. |
+| `Formula` | The real integral at each arithmetic character equals the corresponding orthogonality incidence integral. |
+
+Lean checks the [actual grid](FiniteBorsuk/RealGrid.lean), [kernel entries](FiniteBorsuk/RealKernel.lean),
+[minor arc estimates](FiniteBorsuk/RealMinor.lean), [dissection](FiniteBorsuk/RealDissection.lean),
+[second unmarked limit](FiniteBorsuk/RealLaws.lean), [positive local mass](FiniteBorsuk/RealHaar.lean)
+and [real cap](FiniteBorsuk/DoubleCap.lean). The separate rational-line
+and coloring theorems for general orders require more work.
+
+### Quaternionic lines and matrix pairings
+
+| Conditional result | Checked steps | Outstanding inputs |
 | --- | --- | --- |
-| Shared transfer | [Exact torus count](FiniteBorsuk/Torus.lean), [marked samples](FiniteBorsuk/Marked.lean), [two weak limits and dominated convergence](FiniteBorsuk/Transfer.lean), [uniform control of all independent sublists](FiniteBorsuk/Incidence.lean) under the stated estimates | Construct the actual lattice samples, prove equidistribution, bound the frequency integrals through both limits, and identify them with real incidence |
-| [Real proof](audit/real.md) | [Local frames](FiniteBorsuk/RealPadic.lean), [positive local mass](FiniteBorsuk/RealHaar.lean), [translation continuity](FiniteBorsuk/RealSlices.lean), [finite character inversion](FiniteBorsuk/RealCharacters.lean), [zero incidence and the real order-nine cap](FiniteBorsuk/DoubleCap.lean), [conditional conclusion](FiniteBorsuk/RealApplication.lean) | Prove the estimates and the inversion formula for the actual real samples. The general rational-line theorem also needs the distinct-line argument. |
-| [Quaternionic proof](audit/quaternionic.md) | [Denominators](FiniteBorsuk/Hurwitz.lean), [Dirichlet approximation](FiniteBorsuk/HurwitzApprox.lean), [local frames](FiniteBorsuk/HurwitzFive.lean), [residue density bound](FiniteBorsuk/HurwitzDensity.lean), [cap integral](FiniteBorsuk/CapIntegrals.lean) | Complete the local and analytic estimates and prove the quaternionic projective cap inequality. Evaluating the integral alone does not imply the inequality. |
-| Both projector families | [Real embedding](Reduction.lean), [quaternionic embedding](Quaternionic.lean), [extra dimensions and colors](FiniteBorsuk/AugmentGeometry.lean), [conditional conclusions for all k](FiniteBorsuk/AugmentApplications.lean) | Produce finite lists satisfying the analytic hypotheses |
-| [Matrix proof](audit/matrices.md) | [Null chart](FiniteBorsuk/MatrixChart.lean), [residue Fourier estimate](FiniteBorsuk/MatrixFourier.lean), [determinant estimate](FiniteBorsuk/MatrixDecay.lean), [weighted transfer](FiniteBorsuk/MatrixTransfer.lean), [metric reduction](FiniteBorsuk/Matrix.lean), [conditional growth for all sufficiently large dimensions](FiniteBorsuk/MatrixGrowth.lean) | Instantiate the analytic transfer and Gaussian bound and supply the matrix family, including the external singular-value theorem |
+| [Quaternionic order five](FiniteBorsuk/HurwitzSlices.lean) | [Denominators](FiniteBorsuk/Hurwitz.lean), [local frames](FiniteBorsuk/HurwitzFive.lean), [residue density](FiniteBorsuk/HurwitzDensity.lean), [integrable bounds over the full frequency space](FiniteBorsuk/HurwitzFrequency.lean), [finite Fourier estimate](FiniteBorsuk/HurwitzFourier.lean) and [cap integral](FiniteBorsuk/CapIntegrals.lean) | Verify the sample, arc and incidence hypotheses, including the pointwise estimates, and prove the quaternionic cap inequality. [Detailed audit](audit/quaternionic.md) |
+| [Matrix stage](FiniteBorsuk/MatrixSlices.lean) and [asymptotic growth](FiniteBorsuk/MatrixGrowth.lean) | [Chart algebra](FiniteBorsuk/MatrixChart.lean), [residue Fourier estimate](FiniteBorsuk/MatrixFourier.lean), [determinant bound](FiniteBorsuk/MatrixDecay.lean), [Hölder step](FiniteBorsuk/MatrixHolder.lean), [weighted reduction](FiniteBorsuk/MatrixTransfer.lean) and [metric embedding](FiniteBorsuk/Matrix.lean) | Establish the estimates and inversion for these grids, the Gaussian bound and the external matrix construction including Korsky's singular-value theorem. [Detailed audit](audit/matrices.md) |
+
+Both proofs use the [compact group slice argument](FiniteBorsuk/GroupSlices.lean).
+All three use the [two weak limits](FiniteBorsuk/Transfer.lean).
+The dimension-44 arguments include the [real](Reduction.lean)
+and [quaternionic](Quaternionic.lean) embeddings and the proof of the
+[extra dimensions and colors](FiniteBorsuk/AugmentGeometry.lean).
 
 The real argument uses an adapted [subset of LeanShadow](third_party/LeanShadow/README.md)
 under its Apache 2.0 license. This verifies the needed real cap theorem by
 a different proof from the shared appendix. No such library is assumed for
 the other two arguments.
 
-To rebuild the PDFs, keep the shared appendix alongside both sources.
+## Rebuilding the manuscripts
+
+Keep the shared appendix alongside both projective papers.
 
 ~~~sh
 for paper in finite44 quaternionic matrices
