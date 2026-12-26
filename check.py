@@ -144,6 +144,56 @@ def check_quaternions(p, depth):
         assert rotated == hmul(hmul(conjugate(a), lhs), c)
 
 
+def rational_rank(rows):
+    """Eliminate over the rationals, with one row for each pivot."""
+    pivots = {}
+    for row in rows:
+        v = list(map(Fraction, row))
+        for j, a in enumerate(v):
+            if a == 0:
+                continue
+            if j not in pivots:
+                pivots[j] = [x/a for x in v]
+                break
+            v[:] = [x-a*y for x, y in zip(v, pivots[j])]
+    return len(pivots)
+
+
+def check_matrix():
+    """Check the signed construction for u=2, t=1 and every binary form."""
+    symbols = range(4)
+    for mask in range(16):
+        def sign(v, a):
+            # The four bits of mask specify the entries of the binary form.
+            parity = sum(((mask >> (2*i+j)) & 1) * ((v >> i) & 1) * ((a >> j) & 1)
+                         for i in range(2) for j in range(2))
+            return (-1)**parity
+
+        rank = 0
+        for i in (1, 2, 3):
+            for j in (1, 2, 3):
+                # Form the (i,j) block of the Kronecker sum from matrix units.
+                block = [[0]*16 for _ in range(16)]
+                gram = [[0]*16 for _ in range(16)]
+                for v in (0, i):
+                    for w in (0, j):
+                        for a in symbols:
+                            for b in symbols:
+                                x = 4*(v ^ a) + (w ^ a)
+                                y = 4*(v ^ b) + (w ^ b)
+                                block[x][y] += sign(v, a)*sign(v, b)*sign(w, a)*sign(w, b)
+                                z = v ^ w
+                                x = 4*(z ^ a) + a
+                                y = 4*(z ^ b) + b
+                                gram[x][y] += sign(z, a)*sign(z, b)
+                assert block == gram
+                size = rational_rank(block)
+                assert size == (2 if i == j else 4)
+                rank += size
+        assert rank == 4*3**2 - 2*3 == 30
+    print("Matrix kernel has rank 30 for all 16 binary forms with u=2 and t=1.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled")
@@ -153,3 +203,4 @@ if __name__ == "__main__":
         check_quaternions(p, 20 if p == 2 else 6)
     print("Local checks passed at all primes through 31 "
           "(2,200 real and 1,100 quaternionic sample pairs).")
+    check_matrix()

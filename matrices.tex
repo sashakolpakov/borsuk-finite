@@ -26,47 +26,62 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ang}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
-\title{Finite rational configurations for bilinear orthogonality\\
+\title{\bfseries Finite rational configurations for bilinear orthogonality\\
 and the Borsuk problem for finite sets}
 \author{Alexander Kolpakov}
 \date{Research draft \quad 26 December 2026}
 \hypersetup{pdftitle={Finite rational configurations for bilinear orthogonality and the Borsuk problem for finite sets},pdfauthor={Alexander Kolpakov}}
 \begin{document}
 \maketitle
+\vspace{-1.5em}
 \begin{abstract}
-For rational systems of matrix pairings with sufficiently many columns,
-we transfer bounds on the measure of sets avoiding simultaneous zeros
-to bounds on the independence ratio of finite rational configurations.
-Applied to the integer matrices constructed by Korsky, this yields
-$\log b_{\rm fin}(d)\ge d^{1/2+\delta}$ for an absolute $\delta>0$
-and all sufficiently large $d$. The construction of the matrix spaces is
-used here as an external input. Applied to a single inner product,
-the transfer includes all dimensions at least seven.
+We show how to realize a measure bound for simultaneous bilinear
+equations on a finite set of rational matrices. The result applies
+to continuous nonnegative weights, including Gaussian weights,
+and preserves the exact equations defining the forbidden pairs.
+Using Korsky's singular-value estimate, we deduce
+$\log b_{\mathrm{fin}}(d)\ge d^{1/2+\delta}$ for an absolute
+$\delta>0$ and all sufficiently large $d$. Here $b_{\mathrm{fin}}(d)$
+counts the pieces of strictly smaller diameter needed to partition
+a finite Euclidean set in the worst case. We choose the sample by
+imposing congruences on an integer grid. The congruences come from
+local frames whose pairings depend on a group difference. This makes
+it possible to recover the measure bound within almost every slice
+of a limiting density.
 \end{abstract}
 
 \section{Statement}
+Let $b_{\rm fin}(d)$ be the greatest number of pieces of strictly
+smaller diameter needed to cover a finite set of positive diameter
+in $\R^d$. A cover always gives a partition by assigning each point
+to one piece containing it.
 
-Korsky \cite{K} gives a compact example with a lower bound of order
-$d^{1/2+\delta}$ on the logarithm of the Borsuk number. We show how
-to retain this form of lower bound with finite sets. In a compact
-example the closure of a part of strictly smaller diameter still
-avoids diameter pairs. An arbitrary finite sample need not inherit
-the obstruction. We build samples by imposing congruence conditions
-on a lattice. The argument keeps exact incidences at every finite
-stage. Related transference problems for forbidden Euclidean distances
-were studied by Davies \cite{D}.
+\paragraph{The finite Borsuk problem.}
+Korsky \cite{K} gives compact examples whose covering numbers have
+logarithm at least $d^{1/2+\delta}$ for some $\delta>0$. We obtain
+this form of lower bound for finite sets using his singular-value
+estimate. In a compact set the closure of a smaller-diameter piece
+still avoids diameter pairs. The difficulty with finite samples
+is retaining enough pairs at the original diameter.
 
-Take a rational linear subspace $E\subseteq M_k(\R)$ of dimension $h>0$,
-meaning that $E$ has a basis of rational matrices. Write $n=k\ell$ and
-identify $\R^n$ with the space of real $k\times\ell$ matrices. Let $U$ be
-its open subset of matrices of row rank $k$. An ordered pair $(X,Y)$ is
-forbidden if $XY\tran\perp E$ in the Frobenius inner product. A set
-is independent if it has no forbidden ordered pair, including pairs with
-equal entries. This convention also covers nonsymmetric relations.
-The applications have $I\in E$ and $E=E\tran$, so that the relation
-on $U$ defines an undirected graph without loops.
+For instance, consider perpendicularity on a spherical shell.
+Integer points congruent to the first coordinate vector modulo two
+approach uniform volume after rescaling, yet all their dot products
+are odd. This explains why we keep arithmetic information in our
+limit. See \cite{real44} for a separate transfer on rational lines
+and Davies \cite{D} for Euclidean distance obstructions.
 
-\begin{theorem}\label{transfer}
+\subsection*{The matrix relation}
+Let $E\subseteq M_k(\R)$ have a basis of $h>0$ rational matrices.
+Put $n=k\ell$ and identify $\R^n$ with the $k\times\ell$ real
+matrices. Let $U$ be the open set of matrices of row rank $k$.
+An ordered pair $(X,Y)$ is forbidden if $XY\tran\perp E$ for the
+Frobenius inner product. An independent set avoids all forbidden
+ordered pairs, including pairs with $X=Y$. In the application
+$I\in E$ and $E=E\tran$, so this is an undirected graph without loops.
+
+\newpage
+\begin{theorem}[Finite transfer]\label{transfer}
 Suppose
 \[
  \ell\ge7k,\qquad \ell/2>2h,\qquad (\ell-2k)/2>h+1.
@@ -83,11 +98,47 @@ $S\subset V$ satisfies
 \]
 \end{theorem}
 
-\noindent
-The grids below carry the original weights $w$ because each chosen
-residue class of a given modulus has the same probability.
+For example, when $k=1$ and $E=\R$, the relation is the single
+equation $X\cdot Y=0$ for vectors with $\ell$ coordinates. The
+three hypotheses then hold for every $\ell\ge7$. For general $k$
+the pairing must vanish against all $h$ basis matrices of $E$
+simultaneously.
 
-\section{Pairings and real incidence}
+\subsection*{Why the bound on finite samples is enough}
+If $V$ is covered by $p$ independent sets, summing their weights
+gives $1\le p(a+\eps)$. In Section~\ref{sec:application} we use
+matrix spaces where $a$ is exponentially small in a parameter $r\ell$.
+A map into a Euclidean space of dimension $d_0\ell^2$ turns precisely
+the forbidden pairs into diameter pairs. The logarithm of the
+number of pieces is then at least a constant times $r\ell$.
+Relative to the square root of the dimension, the gain is therefore
+governed by $r/\sqrt{d_0}$. Korsky's family makes this ratio grow as a positive power
+of the dimension.
+
+\subsection*{Structure of the proof}
+There are two distinct limiting operations. First fix the congruences
+and let the grid mesh tend to zero. A subfamily with no forbidden
+pair gives a limiting density $f(X,z)$ on the product of the real
+matrix space and the residue space. Fourier analysis of the exact
+integer equations yields an identity for this density. Then increase
+the congruence precision and pass the identity to a second limit.
+In the final law, the arithmetic condition on a pair depends only
+on a group difference. Every neighborhood of the identity retains
+positive mass. This lets us test $f(X,z)f(Y,z)$ at a \emph{common}
+residue parameter and apply the real independence bound one slice
+at a time.
+
+The three numerical hypotheses correspond to distinct steps.
+Section~\ref{sec:chart} uses $\ell\ge7k$ to construct local frames.
+Section~\ref{sec:arth} uses $(\ell-2k)/2>h+1$ for summability
+uniform in the congruence precision. Section~\ref{sec:grid} uses
+$\ell/2>2h$ for the estimates away from rational centers at fixed
+precision. We assemble the proof in
+Section~\ref{sec:transfer}. The weight $w$ enters only when measuring
+the size of the chosen subfamily. The pair count itself can be
+unweighted.
+
+\section{Pairings and real incidence}\label{sec:real}
 
 Choose a basis $B_1,\ldots,B_h$ of $E$ by row reduction over the
 rationals followed by clearing one common denominator. Thus every
@@ -105,7 +156,8 @@ argument works in $Y$ for each $X\in U$. The incidence manifold
 $\mathcal I=\{F=0\}\cap U^2$ is therefore smooth of dimension $2n-h$,
 and both coordinate projections are submersions.
 
-Fix a smooth nonnegative cutoff $\rho$ compactly supported in $U$
+We need a way to deduce pointwise avoidance from an integral
+on this manifold. Fix a smooth nonnegative cutoff $\rho$ compactly supported in $U$
 and equal to one on a neighborhood of $K$. Write
 \[
  d\Gamma=\rho(X)\rho(Y)\,
@@ -125,8 +177,11 @@ It follows that if $0\le f\le1$ is supported on $K$ and
 $\int f(X)f(Y)\,d\Gamma=0$, then the Lebesgue density points of
 $\{f>0\}$ form an independent set. Otherwise the exceptional pairs
 in a ball at two such points have measure at most
-$C t^{n-h}o(t^n)=o(t^{2n-h})$, a contradiction. All these density
-points belong to $K$ by closedness. By inner regularity,
+$C t^{n-h}o(t^n)=o(t^{2n-h})$, a contradiction. This argument applies equally at a pair $(X_0,X_0)$.
+All these density points belong to $K$ by closedness and have
+the same weighted measure as $\{f>0\}$ by Lebesgue differentiation.
+Approximate that set of density points from within by compact
+subsets. Since $0\le f\le1$, we obtain
 \begin{equation}\label{density}
   \int_K wf\le a\int_K w .
 \end{equation}
@@ -148,11 +203,21 @@ for bounded measurable $u,v$ supported on $K$,
    =\int u(X)v(Y)\,d\Gamma .
 \end{equation}
 For smooth functions supported where $\rho=1$ this is Fourier inversion
-for the pushforward density in submersion charts. Approximation in
+for the pushforward density in submersion charts. Indeed, in charts
+whose first $h$ coordinates are $F$, integrate first over the other
+coordinates. This gives a smooth density at the origin, with value
+equal to the right side by the coarea formula. Approximation in
 $L^2$ in this neighborhood suffices by \eqref{real} and the bounded
-marginals of $\Gamma$.
+marginals of $\Gamma$, since $\ell/2>h$.
 
-\section{Residue measures on null frames}
+\section{Residue measures on null frames}\label{sec:chart}
+
+We now arrange a particularly simple relation on pairs of arithmetic
+parameters. We will use the identity $XY\tran=0$ at $X=Y$ locally
+at each prime, and make $XY\tran$ a function of the group difference
+for general pairs. An ordinary difference would lose the skew part
+of this matrix. The extra skew variable in the group law below
+retains it.
 
 We use the product $\zh=\prod_p\Z_p$ of the rings of $p$-adic integers,
 viewed as compatible systems of residues. Its finite quotients modulo
@@ -209,7 +274,9 @@ $(V,A)=g(g')^{-1}$,
 All formulas respect congruences in the displayed coordinates, including
 at $2$ since every $Z$ is even there and $ZHZ\tran-WHW\tran$ equals
 $(Z-W)HZ\tran+WH(Z-W)\tran$. The residue of $X(g)$ determines
-that of $g$ by reading $Z$ and then recovering $T$.
+that of $g$ by reading $Z$ and then recovering $T$. In particular,
+at two we read the even block $Z$ itself. Recovering $Z/2$ to the
+same precision is unnecessary.
 
 Write $\mu$ for the product of the image probabilities of the $G_p$,
 supported on a compact subset of $\zh^n$. At each level $p^s$,
@@ -227,7 +294,7 @@ chart and all further digits are uniform and independent, since
 the basis change is invertible over $\Z_p$. We need no independence
 property of $C$.
 
-\section{Arithmetic Fourier bounds and conditional pair measures}
+\section{Arithmetic Fourier bounds and conditional pair measures}\label{sec:arth}
 
 Write $\T=\R/\Z$. For each $\theta\in(\Q/\Z)^h$ use its
 least denominator $q=q(\theta)$ and write $\theta=a_0/q$. Thus
@@ -285,6 +352,8 @@ consider the nonnegative measures
 \]
 By \eqref{diff}, the congruence is a condition on $g(g')^{-1}$.
 Each marginal is therefore a scalar multiple of $\mu$.
+Indeed, after fixing either argument, the difference is Haar
+distributed as the other argument varies.
 The measures converge weakly to a nonnegative finite measure $\nu$.
 Indeed expanding the congruence by character orthogonality gives
 the sum of $\chi_\theta$ over $q\mid M_j$. For products of continuous
@@ -298,8 +367,12 @@ We need the stronger fact that every event
 \]
 has strictly positive $\nu$-mass. The normalized restriction
 $\nu|_{C_m}/\nu(C_m)$ then has both marginals $\mu$ because $C_m$ is
-also a condition on $g(g')^{-1}$ and is clopen. Here are details of
-positivity. The mass of $\nu_j$ factors over $p\mid M_j$, with factors
+also a condition on $g(g')^{-1}$ and is clopen. We prove positivity in two steps. At the large primes a summable
+bound on the error from one suffices. At each of the finitely many
+remaining primes we exhibit a regular zero inside the prescribed
+neighborhood.
+
+The mass of $\nu_j$ factors over $p\mid M_j$, with factors
 \[
  A_{p,s}=p^{hs}\mathbb P\{L(A-\tfrac12 VHV\tran)\equiv0\bmod p^s\},
  \qquad (V,A)\text{ Haar on }G_p,\quad s=v_p(M_j).
@@ -332,7 +405,11 @@ where every coefficient of $P_u$ belongs to $p\Z_p$. This holds
 because after removing the linear part in $x$ every other term
 contains a factor $p^{2u}$ apart from fixed denominators. For fixed
 $y$, the map $x\mapsto x+P_u(x,y)$ permutes every residue quotient,
-as it preserves the $p$-adic distance. Thus the probability in this
+as it preserves the $p$-adic distance. Indeed, for any two inputs
+the distance between their images under $P_u$ is at most $1/p$
+times their distance, by factoring differences of monomials.
+The perturbed map is thus injective on every finite quotient and
+hence surjective. Thus the probability in this
 fixed box of satisfying $\Psi\equiv0\bmod p^s$ is at least
 $p^{-h(s+C_p)}$ for any fixed integer $C_p\ge0$ such that
 $p^{C_p+u}J$ is integral. Indeed, it suffices to have
@@ -340,7 +417,7 @@ $x+P_u(x,y)\equiv0\bmod p^{s+C_p}$. The box has fixed positive probability and c
 inside the required subgroup. This proves the desired lower bound.
 In particular $\nu(C_m)>0$ for every $m$.
 
-\section{Weighted lattice sums}
+\section{Weighted lattice sums}\label{sec:grid}
 
 We give a uniform estimate allowing arbitrary choices of independent
 subsets of each lattice. If $\alpha=a_1/q+\gamma/N^2$,
@@ -381,9 +458,16 @@ $\Z^n\cap[-RN,RN]^n$. Set
  u_N(X)u_N(Y)e(\theta\cdot F(X,Y)).
 \]
 For each coordinate $D\theta_i$ take a reduced Dirichlet approximation
-$a_i/q_i+\gamma_i/N^2$ modulo one as in \eqref{minor}. Freezing rows
-as in \eqref{real} and applying the tensor product of $\ell$ copies of
-\eqref{minor} gives
+$a_i/q_i+\gamma_i/N^2$ modulo one as in \eqref{minor}. To obtain it,
+partition the circle into $N$ equal intervals and subtract two of
+the multiples $0,D\theta_i,\ldots,ND\theta_i$ in the same interval.
+Choose a coordinate of greatest height $q_i(1+|\gamma_i|)$ and
+freeze all but its two pivot rows as in \eqref{real}. The linear
+phases can be absorbed into the two weights. The product of their
+$\ell^2$ norms on the unfrozen rows is $O_{C_*,R,\ell}(N^\ell)$.
+There are $O_{R,k,\ell}(N^{2n-2\ell})$ choices of frozen rows, and
+undoing the normalizations in $\ell$ copies of \eqref{minor}
+contributes $N^\ell$. Together with $N^{-2n}$ this gives
 \begin{equation}\label{height}
  |S_N(\theta)|\ll_{C_*,R,k,\ell}
  \left(\max_i q_i(1+|\gamma_i|)\right)^{-\ell/2}.
@@ -430,13 +514,21 @@ by $C q^{-b/2}(1+\norm{\beta}_\infty)^{-\ell/2}$. This also
 justifies exhaustion by the boxes as $H\to\infty$.
 
 
-\section{Proof of the transfer theorem}
+\section{Proof of the transfer theorem}\label{sec:transfer}
 
 Assume Theorem~\ref{transfer} fails for some $\eps>0$. Fix $j$.
 Choose $R\ge1$ with $K\subseteq[-R,R]^n$. Let $W_j$ be the density relative to uniform probability of the
 prescribed residue distribution modulo $M_j$, extended periodically
-to $\Z^n$. This is constant on its positive support. Form the finite
-sample of $X/N\in K$ with $X\in\Z^n$ and $W_j(X)>0$. For fixed $j$,
+to $\Z^n$. This is constant on its positive support. The finite sample is
+\[
+ V_{j,N}=\{X/N\in K:X\in\Z^n,\ W_j(X)>0\}.
+\]
+To test membership in the grid, use the basis at each $p\mid M_j$
+to write the integer matrix in blocks $(A,Z,C)$. Modulo
+$p^{v_p(M_j)}$ require $A=I_k$, $Z$ even if $p=2$, and
+$C+\tfrac12 ZHZ\tran$ skew with zero diagonal. These tests
+characterize the local image by construction. At two one can use
+any even lift of the middle block to evaluate the quadratic term. For fixed $j$,
 \[
  N^{-n}\sum_{X/N\in K} W_j(X)\delta_{(X/N,X)}
  \ \longrightarrow\ \ind_K(X)\,dX\,d\mu_j(z).
@@ -452,8 +544,8 @@ weak compactness give a limit $f_j(X,z)\,dX\,d\mu_j(z)$ as in
 \[
   \int w(X) f_j(X,z)\,dX\,d\mu_j(z)\ \ge\ (a+\eps)\int_K w .
 \]
-Here $w$ is tested on the compact domain $K$ supporting all the
-measures, and the constant positive value of $W_j$ on the sample
+Here the first marginal is supported on $K$, so $w$ is a
+continuous test on the common compact domain, and the constant positive value of $W_j$ on the sample
 cancels in the ratio. The left side of \eqref{limit} is zero by
 character orthogonality and independence since
 $F(X,Y)=N^2 F(X/N,Y/N)$. Hence $\mathcal B(f_j,\mu_j)=0$. The constant $C_*$
@@ -497,36 +589,78 @@ For almost every $z$ the inner integral vanishes. Apply
 \eqref{density} to these slices and integrate over $z$ to contradict
 the weighted lower bound. This proves Theorem~\ref{transfer}.
 
-\section{The Borsuk application}
+\section{The Borsuk application}\label{sec:application}
 
-Let $b_{\rm fin}(d)$ be the maximum, over finite subsets of positive
-diameter in $\R^d$, of the minimum number of parts of strictly
-smaller diameter. We state precisely the external construction used.
+For the application we need a
+family of matrices with two competing properties. The dimension
+of the eventual Euclidean embedding should be small, and no member
+of the span should have most of its squared norm in a few singular
+directions. We describe Korsky's construction \cite[Section 3]{K}
+to separate the elementary rank calculation from the external
+singular-value estimate.
 
-\medskip
-\noindent\textbf{Matrix construction of Korsky \cite[Lemma 3.1 and
-the proof following its statement]{K}.}
+\subsection*{The matrix family}
 Fix a sufficiently large $q=2^u-1$. For each integer $t\ge q^{20}$ set
 \[
  k=[q(q+1)]^t,\qquad
  r=\lfloor(2q)^t e^{-t/(8q)}\rfloor,\qquad
  d_0=(4q^2-2q)^t .
 \]
-There are integer $k\times k$ matrices $A_j$ whose span $E$ contains
-$I$, such that $M=\sum_j A_j\otimes A_j$ is positive semidefinite
-of rank $d_0$ and for every $T\in E$ its decreasing singular values
-satisfy
+Let $G=(\F_2^u)^t$. For a bilinear form $\lambda:G\times G\to\F_2$,
+the signed permutation matrices $U_v e_a=(-1)^{\lambda(v,a)}e_{v+a}$
+satisfy $U_vU_w=\pm U_{v+w}$. For each $i\in G$ having all coordinates
+nonzero let $W_i$ consist of the $2^t$ words obtained by setting an
+arbitrary subset of these coordinates to zero. For the matrix unit
+$E_{ab}$ on $\R^G$, put
+\[
+ A_{ab}=\bigoplus_i\sum_{v\in W_i} U_v E_{ab} U_v\tran,\qquad
+ E=\spn_{\R}\{A_{ab}:a,b\in G\}.
+\]
+The $q^t$ blocks have size $(q+1)^t$. These $k\times k$ matrices
+are integral, $A_{ab}\tran=A_{ba}$ and $\sum_a A_{aa}=2^t I$.
+In particular $E$ is rational, contains the identity and has
+dimension $h\le(q+1)^{2t}$.
+
+\paragraph{External input.}
+Korsky \cite[Lemma 3.1]{K} proves that one can choose $\lambda$ so
+that the decreasing singular values of every $T\in E$ satisfy
 \begin{equation}\label{sv}
    \sum_{i=1}^r s_i(T)^2\le\tfrac12\norm{T}_F^2 .
 \end{equation}
-Integrality in this input holds because each block of each $A_j$ is
-a sum of conjugates of an elementary matrix by signed permutation
-matrices. The family is closed under transpose. No arithmetic
-assumption on an eigenbasis of $M$ is needed.
+We use this assertion without reproving it. Fix such a choice and
+write $A_j$ for the family indexed by $j=(a,b)$.
 
-For clarity we give the analytic estimate from \cite[Lemma 2.1]{K}
-used with this construction. We take $\ell=8(q+1)^{2t}$ to reduce the
-ambient dimension. Let $X$ be a matrix with
+\paragraph{Rank of the embedding.}
+Put $M=\sum_j A_j\otimes A_j$. Its block indexed by $(i,i')$ is
+a sum of outer products of the vectors
+$\operatorname{vec}(U_vU_w\tran)$ for $v\in W_i$, $w\in W_{i'}$.
+Indeed $\sum_{a,b}E_{ab}\otimes E_{ab}$ is the outer product of
+$\sum_a e_a\otimes e_a$ with itself. Applying $U_v\otimes U_w$
+to this vector gives the stated vectorization. Thus $M$ is positive
+semidefinite. Each vector is, up to sign, the vectorization of a
+translation matrix $U_{v+w}$. Distinct translations have disjoint
+supports, so the block rank is $|W_i+W_{i'}|$. At one coordinate
+there are two possible sums for each of the $q$ matching symbol
+pairs and four for each of the $q(q-1)$ different pairs. Hence
+\[
+            \rank M=\sum_{i,i'} |W_i+W_{i'}|
+                    =(2q+4q(q-1))^t=d_0.
+\]
+One can also see the lower bound directly, without computing
+eigenvalues. In block $(i,i')$ keep the row and column $(z,0)$ for
+each $z\in W_i+W_{i'}$. The surviving submatrix is diagonal. Its
+$z$-entry counts the representations $z=v+w$ and is positive, since
+each nonzero signed entry contributes its square. This also shows
+why repeated sums do not increase the rank.
+
+\subsection*{Gaussian measure of an independent set}
+We adapt the proof of \cite[Lemma 2.1]{K} to
+$\ell=8(q+1)^{2t}$ columns. Both $k$ and $h$ are at most $\ell/8$,
+so this choice meets the transfer hypotheses for large $t$ and
+reduces the ambient dimension compared with $\ell=k^4$.
+We will show that for some fixed $c>0$ the Gaussian probability of
+every compact independent subset of our domain is at most
+$\exp(-cr\ell)$. Let $X$ be a matrix with
 independent standard Gaussian entries and let
 \[
   K=\{X:\norm{XX\tran/\ell-I}_{\rm op}\le1/2\}.
@@ -543,26 +677,36 @@ For any fixed unit $v$, $V=\norm{X\tran v}^2$ has moment generating
 function $(1-2s)^{-\ell/2}$. Applying Markov's inequality at
 $s=1/20$ and $s=-1/20$ gives
 $\mathbb P(|V/\ell-1|>1/4)\le2e^{-\ell/200}$.
-The union bound tends to zero since $\ell/k=8(1+1/q)^t$.
+For example the upper and lower tail bounds are respectively
+$e^{-\ell/16}(9/10)^{-\ell/2}$ and
+$e^{3\ell/80}(11/10)^{-\ell/2}$.
+The union bound over the net tends to zero since
+$\ell/k=8(1+1/q)^t$.
 
 Let $P_E$ denote orthogonal
 projection and $Y$ an independent copy of $X$. For every compact
 independent $A\subset K$, $Z=P_E(XY\tran)$ stays a positive distance
-from zero on $A^2$. Write $h=\dim E$. By the construction in \cite[Section 3]{K},
-the $A_j$ are indexed by two elements of a group of order $(q+1)^t$,
-so $h\le (q+1)^{2t}=\ell/8$. Put
+from zero on $A^2$. This separation will force certain moments of the following
+characteristic function to vanish. Put
 \[
  \phi(T)=\mathbb E\big[\ind_A(X)\ind_A(Y)
                   \exp(\mathrm i\ang{T}{Z})\big],\qquad T\in E.
 \]
-Cauchy--Schwarz in $Y$ followed by an independent copy $X'$ and
-Cauchy--Schwarz in $(X,X')$ yields
+Apply Cauchy--Schwarz first in $Y$, dropping its indicator.
+Expanding the remaining squared modulus with an independent copy
+$X'$ and applying Cauchy--Schwarz in $(X,X')$ yields
 \[
  |\phi(T)|^4
  \le \mathbb E_{X,X'}\big|\mathbb E_Y
  e^{\mathrm i\ang{T\tran(X-X')}{Y}}\big|^2
  =\det(I+4TT\tran)^{-\ell/2}.
 \]
+For the equality, condition on $X-X'$. The squared modulus is
+$\exp(-\norm{T\tran(X-X')}_F^2)$ by the Gaussian characteristic
+function. Each of the $\ell$ independent columns of $X-X'$ has
+covariance $2I$, giving one factor $(1+4s_i(T)^2)^{-1/2}$ per
+singular value per column.
+
 For $a_1=\norm{T}_F^2/r>0$, if $4s_{r+1}^2\ge a_1$ the first $r$
 factors in the determinant give at least $(1+a_1)^r$. Otherwise the
 remaining $4s_i^2$ lie in $[0,a_1]$ with sum at least $2ra_1$ by
@@ -575,13 +719,21 @@ Put $x=\norm{V}_F^2$ and $J=\lfloor r\ell/16\rfloor$. For $z>0$,
    =(\pi/z)^{h/2}\mathbb E[
      \ind_A(X)\ind_A(Y)e^{-r\norm{Z}_F^2/(4z)}].
 \]
-This is smaller than every power of $z$ as $z\downarrow0$.
-Taylor expansion of $e^{-zx}$ through degree $J-1$ gives an
-integrated remainder bounded by $\pi^h z^J/J!$ since
-$x^J(1+x)^{-r\ell/8}\le(1+x)^{-h}\le\prod_{i=1}^h(1+V_i^2)^{-1}$
+The equality follows by integrating the Gaussian in $V$ first.
+Because $Z$ stays away from zero on $A^2$, this is smaller than
+every power of $z$ as $z\downarrow0$. On the other hand Taylor's
+formula for $e^{-zx}$ through degree $J-1$ has remainder bounded
+by $z^J x^J/J!$. All terms can be integrated separately. For
+$0\le j\le J$ we have
+\[
+ x^j(1+x)^{-r\ell/8}\le(1+x)^{-h}
+          \le\prod_{i=1}^h(1+V_i^2)^{-1}
+\]
 once $r\ell/16\ge h$, in orthonormal coordinates on $E$.
-The polynomial of degree $<J$ must therefore vanish, so the
-remainder bound holds for $|I(z)|$ at every $z>0$.
+The integral of the last product is $\pi^h$. Consequently
+$I(z)$ differs from a polynomial of degree $<J$ by at most
+$\pi^h z^J/J!$. Every coefficient must vanish by the decay at zero,
+so $|I(z)|\le\pi^h z^J/J!$ for every $z>0$.
 For $z=r\ell/512$, Stirling's bound gives
 $z^J/J!\le(ez/J)^J\le4^{-J}$ for large $k$. Also
 $h\log(r\ell)=o(r\ell)$ because $h\le \ell/8$,
@@ -592,23 +744,31 @@ $\log(r\ell)=O_q(t)$ and $r$ grows exponentially in $t$. We obtain
 \]
 For $X\in K$ the conditional Gaussian covariance of $Z$ is at most
 $2\ell I$ on $E$, as follows by testing against $T\in E$ and using
-$\norm{T\tran X}_F^2\le 2\ell\norm T_F^2$. Replacing the exponential
-in the last expectation by $e^{\norm{Z}_F^2/(8\ell)}$ thus gives an
-upper bound $2^{h/2}$. H\"older with weights $1/1025$ and $1024/1025$
-cancels the exponents. Consequently $\mathbb P(X\in A)^2\le
-\exp(-\Omega(r\ell))$.
+$\norm{T\tran X}_F^2\le 2\ell\norm T_F^2$. Diagonalizing this covariance shows
+that each of the $h$ conditional Gaussian coordinates contributes
+at most $(1-2\cdot 2\ell/(8\ell))^{-1/2}=\sqrt2$ to the exponential
+moment with positive exponent. Thus
+\[
+ \mathbb E[\ind_A(X)\ind_A(Y)e^{\norm{Z}_F^2/(8\ell)}]\le 2^{h/2}.
+\]
+H\"older with weights $1/1025$ and $1024/1025$
+cancels the exponents. Since $h=o(r\ell)$, we get
+$\mathbb P(X\in A)^2\le\exp(-\Omega(r\ell))$, uniformly in $A$.
 
-\begin{corollary}
+\subsection*{Passage to a finite Euclidean set}
+\begin{corollary}\label{growth}
 For some absolute $\delta>0$ one has
 $\log b_{\rm fin}(d)\ge d^{1/2+\delta}$ for every sufficiently large $d$,
-assuming the matrix construction above.
+using Korsky's singular-value estimate \eqref{sv}.
 \end{corollary}
 \begin{proof}
-Apply Theorem~\ref{transfer} on this $K$ with Gaussian weight and,
-for example, $\eps=e^{-r\ell}$. Its hypotheses hold since
-$k,h\le\ell/8$ and $\ell$ is large.
-There is a finite rational sample requiring $\exp(\Omega(r\ell))$
-independent sets to cover it, by summing the weights.
+On $K$ use the continuous weight $w(X)=\exp(-\norm X_F^2/2)$.
+For a compact independent $A\subset K$, the quotient of the two
+weighted volumes is $\mathbb P(X\in A)/\mathbb P(X\in K)$, at most
+$2e^{-cr\ell}$ by the Gaussian estimates. By Theorem~\ref{transfer}
+with $\eps=e^{-r\ell}$ there is a finite rational sample requiring
+at least $(2e^{-cr\ell}+e^{-r\ell})^{-1}=\exp(\Omega(r\ell))$
+independent sets to cover it.
 
 For columns $X_a$ of $X$, form the vector $W(X)$ of $\ell^2$ blocks
 $M^{1/2}(X_a\otimes X_b)$, identified isometrically with vectors in
@@ -638,22 +798,69 @@ $\log b_{\rm fin}(d)\gg d^{1/2+1/(8q\log H)}$. Take any smaller
 positive increment for $\delta$.
 \end{proof}
 
-\paragraph{Scope.}
-The transfer theorem is independent of the external matrix
-construction. The last corollary uses Korsky's singular value estimate
-as stated in his preprint. We give no practical bound on the number of
-sample points. The accompanying
-\href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
-checks, among other steps, a finite matrix Fourier estimate, the
-weighted geometric reduction and the passage to all sufficiently large
-dimensions. The conclusion remains conditional in Lean on the required
-matrix families and sample estimates. Alexander Kolpakov directed the
-investigation. OpenAI Codex assisted with proof discovery, checks,
-formalization and writing.
+\section*{Scope and formal verification}
+Theorem~\ref{transfer} holds for all matrix spaces satisfying its
+hypotheses, independently of the external construction.
+Corollary~\ref{growth} uses \eqref{sv} from \cite{K}.
+The grids $V_{j,N}$ in Section~\ref{sec:transfer} specify the
+finite candidates, but the proof gives no practical point count.
+
+The \href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
+constructs the integral generators for every binary bilinear
+form $\lambda$. It proves positivity of $M$, the exact rank $d_0$
+and the inclusion $I\in E$. The theorem
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixDiameter.lean}{\texttt{diameter\_map}}
+gives a single map of all nonzero matrices to the unit sphere in
+$\R^{d_0\ell^2}$, with distances at most $\sqrt2$ and equality
+precisely for forbidden pairs. These results are independent of
+\eqref{sv}. Lean also constructs integral pivot equations, checks
+counts and weak limits for specified residue laws, and derives the
+Fourier bounds from the representations of Section~\ref{sec:arth}.
+
+For the lattice estimate in Section~\ref{sec:grid} one may use
+approximations to $\theta_i$ directly. Replace the summation variable
+$Y$ by $\widetilde Y=DY$, extend its weight by zero outside the
+multiples of $D$, and replace $B(\theta)$ by $B(\theta)/D$. The
+phase and the original normalization are unchanged, the pivot
+coefficient is now $\theta_i$, and both variables fit in the larger
+box of radius $DRN$. This gives a common frequency parametrization with the scalar
+estimate in each coordinate.
+
+The theorem
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixApplication.lean}{\texttt{stage\_from\_form}}
+gives the finite Gaussian sample assuming the chart laws and local
+masses, the incidence identity and the Gaussian bound on almost
+every slice. The latter uses Korsky's singular-value estimate.
+The
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixGrowth.lean}{\texttt{asymptotic}}
+theorem assumes such stages for all sufficiently large $t$.
+
+\paragraph{Normalization in the Gaussian application.}
+For the conditional theorem one uses probability measures.
+Take $dX/|K|$ on $K$ and the normalized restriction of $\Gamma$ to
+$K^2$. The mass $m=\Gamma(K^2)$ is positive. Indeed $\ell\ge2k$
+permits two disjoint coordinate frames of $k$ rows, each scaled
+by $\sqrt\ell$. Both are interior to $K$, and the product of the
+first with the transpose of the second vanishes. The local lower
+bound of Section~\ref{sec:real} gives the assertion. With these
+normalizations the factor multiplying the incidence probability in
+\eqref{coarea} is $m/|K|^2$. The Lean grids use coordinates
+$X/R,Y/R$ in the unit box. This divides the pairing by $R^2$,
+so the change of frequency variables multiplies this factor by
+$R^{2h}$. Include the resulting constant in the arithmetic
+measures on group differences. The Gaussian is evaluated at $X$
+when computing the weight of a selected point.
+
+\paragraph{Contributions.}
+Alexander Kolpakov directed the investigation. OpenAI Codex assisted
+with proof discovery, checks and formalization, and drafted the text.
 
 \begin{thebibliography}{9}
 \bibitem{D} J. Davies, \href{https://arxiv.org/abs/2610.12301}
 {Measurable obstructions for unmeasurable colourings} (2026).
+\bibitem{real44} A. Kolpakov.
+\href{https://hexagonmath.org/abs/2612.08623v1}{A finite counterexample
+to Borsuk's conjecture in dimension 44} (2026).
 \bibitem{K} Samuel Korsky, \emph{Beyond the Square Root in Borsuk's
 Problem}, December 21, 2026,
 \href{https://hexagonmath.org/pdf/2612.05775v1}{Hexagon 2612.05775v1}.

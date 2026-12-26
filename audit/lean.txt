@@ -208,7 +208,7 @@ FiniteBorsuk.MatrixModel.stage_from_slices.{u_1, u_2, u_3} {X : Type u_1} [Measu
   (hinv :
     ∀ (P : MeasureTheory.ProbabilityMeasure (Y × Bool)),
       P.map Prod.fst = μ →
-        MeasureTheory.Integrable (Transfer.pair K P) (MatrixModel.spectral d) ∧
+        MeasureTheory.Integrable (Transfer.pair K P) (MatrixModel.spectral d) →
           ∀ (j : ℕ),
             ∫ (b : G × G),
                 ∫ (p : X × X),
@@ -240,4 +240,170 @@ FiniteBorsuk.MatrixModel.asymptotic {q : ℕ} (hq : 1 ≤ q) {c : ℝ} (hc : 0 <
   (hs : ∀ᶠ (t : ℕ) in Filter.atTop, MatrixModel.Stage q t c) :
   ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
 'FiniteBorsuk.MatrixModel.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 1584 project and 1519 LeanShadow theorem declarations.
+'FiniteBorsuk.Transfer.Estimates.extract_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Transfer.Estimates.proportion_of_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.exists_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.neighborhood_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.matches_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.liftedPoint_preserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Cylinders.grid_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Cylinders.congruence_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Cylinders.arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.image_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.frame_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.polar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.orthogonal_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.cap_of_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.RationalGrid.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.character_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.inversion_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.moment_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.full_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.primitive_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.global_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.sharp_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Chart.Local.System.major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.Hurwitz.Lattice.RealFormula : NNReal → Prop :=
+fun c =>
+  ∀ (f g : Hurwitz.Lattice.Polar → ℝ),
+    Measurable f →
+      Measurable g →
+        (∀ (x : Hurwitz.Lattice.Polar), |f x| ≤ 1) →
+          (∀ (x : Hurwitz.Lattice.Polar), |g x| ≤ 1) →
+            ∫ (t : Hurwitz.Arch), Hurwitz.Lattice.polarMoment f g t =
+              ↑↑c *
+                ↑(∫ (p : (↑Hurwitz.Lattice.S × ℝ) × ↑Hurwitz.Lattice.S × ℝ),
+                    f p.1 * g p.2 ∂Hurwitz.Radial.incidenceLaw Hurwitz.Lattice.Frame.orthogonalLaw)
+'FiniteBorsuk.Hurwitz.Lattice.SectionIntegral.section_inversion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.normalization_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.real_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.measurable_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.Hurwitz.compactMasses : Set ℝ :=
+{a |
+  ∃ K,
+    IsCompact K ∧
+      (∀ x ∈ K, ∀ (r : ↑Hurwitz.Lattice.Frame.Phase), Hurwitz.Lattice.Frame.twist x r ∈ K) ∧
+        (∀ x ∈ K, ∀ y ∈ K, Hurwitz.Lattice.Frame.H ↑x ↑y ≠ 0) ∧ a = Hurwitz.Lattice.angular.real K}
+def FiniteBorsuk.Hurwitz.integralRatios : Set ℝ :=
+{a |
+  ∃ n v,
+    Function.Injective v ∧
+      (∀ (i : Fin (n + 1)), v i ≠ 0) ∧
+        (∀ (i : Fin (n + 1)) (j : Fin 5), v i j ∈ Hurwitz.L) ∧
+          a = ↑(Finite44.Quaternionic.independenceNumber v) / ↑(n + 1)}
+FiniteBorsuk.Hurwitz.mass_le_ratio {n : ℕ} (v : Fin (n + 1) → Finite44.Quaternionic.Vec)
+  (hv : ∀ (i : Fin (n + 1)), v i ≠ 0) :
+  sSup Hurwitz.compactMasses ≤ ↑(Finite44.Quaternionic.independenceNumber v) / ↑(n + 1)
+'FiniteBorsuk.Hurwitz.mass_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.integral_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Hurwitz.sharp_transfer : sInf Hurwitz.integralRatios = sSup Hurwitz.compactMasses
+'FiniteBorsuk.Hurwitz.sharp_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.Hurwitz.measurableMasses : Set ℝ :=
+{a | ∃ K, MeasurableSet K ∧ (∀ x ∈ K, ∀ y ∈ K, Hurwitz.Lattice.Frame.H ↑x ↑y ≠ 0) ∧ a = Hurwitz.Lattice.angular.real K}
+FiniteBorsuk.Hurwitz.measurable_transfer : sInf Hurwitz.integralRatios = sSup Hurwitz.measurableMasses
+'FiniteBorsuk.Hurwitz.measurable_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.Hurwitz.Lattice.Frame.CapBound : ℝ → Prop :=
+fun α =>
+  ∀ (K : Set ↑Hurwitz.Lattice.S),
+    IsCompact K →
+      (∀ x ∈ K, ∀ (r : ↑Hurwitz.Lattice.Frame.Phase), Hurwitz.Lattice.Frame.twist x r ∈ K) →
+        (∀ x ∈ K, ∀ y ∈ K, Hurwitz.Lattice.Frame.H ↑x ↑y ≠ 0) → Hurwitz.Lattice.angular.real K ≤ α
+def FiniteBorsuk.Hurwitz.Lattice.Frame.ProjectiveCap : Prop :=
+Hurwitz.Lattice.Frame.CapBound (5 / 256)
+FiniteBorsuk.Hurwitz.cap_iff_ratio : Hurwitz.Lattice.Frame.ProjectiveCap ↔ sInf Hurwitz.integralRatios ≤ 5 / 256
+'FiniteBorsuk.Hurwitz.cap_iff_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Hurwitz.quaternionic_order_five (hcap : Hurwitz.Lattice.Frame.ProjectiveCap) (k : ℕ) :
+  Augment.Obstruction (44 + k) (51 + k)
+'FiniteBorsuk.Hurwitz.quaternionic_order_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def FiniteBorsuk.MatrixModel.Signed.BinaryForm : ℕ → ℕ → Type :=
+fun u t => MatrixModel.Signed.GroupWord u t →+ MatrixModel.Signed.GroupWord u t →+ ZMod 2
+def FiniteBorsuk.MatrixModel.Signed.generators : {u q t : ℕ} →
+  2 ^ u = q + 1 →
+    MatrixModel.Signed.BinaryForm u t →
+      Fin ((q + 1) ^ (2 * t)) → MatrixModel.Mat (MatrixModel.rows q t) (MatrixModel.rows q t) :=
+fun {u q t} hq B =>
+  MatrixModel.Signed.family (MatrixModel.Signed.signOf B) MatrixModel.Signed.words (MatrixModel.Signed.rowIndex hq t) ∘
+    ⇑(MatrixModel.Signed.generatorIndex hq t)
+'FiniteBorsuk.MatrixModel.Signed.shifts_card_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.gram_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.generators_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.identity_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.kernel_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.Signed.kernel_rank_eq {u q t : ℕ} (hq : 2 ^ u = q + 1)
+  (B : MatrixModel.Signed.BinaryForm u t) :
+  Matrix.rank (MatrixModel.kernelMatrix (MatrixModel.Signed.generators hq B)) = MatrixModel.rankBase q ^ t
+'FiniteBorsuk.MatrixModel.Signed.kernel_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.presentation_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.Signed.diameter_map {u q t : ℕ} (hq : 2 ^ u = q + 1) (B : MatrixModel.Signed.BinaryForm u t)
+  (ℓ : ℕ) :
+  ∃ f,
+    (∀ (X : MatrixModel.Mat (MatrixModel.rows q t) ℓ), X ≠ 0 → ‖f X‖ = 1) ∧
+      ∀ (X Y : MatrixModel.Mat (MatrixModel.rows q t) ℓ),
+        X ≠ 0 →
+          Y ≠ 0 →
+            dist (f X) (f Y) ≤ √2 ∧
+              (dist (f X) (f Y) = √2 ↔ MatrixModel.Forbidden (MatrixModel.Signed.generators hq B) X Y)
+'FiniteBorsuk.MatrixModel.Signed.diameter_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.obstruction_of_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.rational_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.Domain.count_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.Coding.riemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.Coding.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.LevelLaws.major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.stage_from_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.scaledArcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.boxScore_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_form.{u_1, u_2} {X : Type u_1} [MeasurableSpace X] {G : Type u_2}
+  [MeasurableSpace G] [Group G] [MetricSpace G] [CompactSpace G] [IsTopologicalGroup G] [BorelSpace G] {u q t : ℕ}
+  (hq : 2 ^ u = q + 1) (B : MatrixModel.Signed.BinaryForm u t)
+  (T : MatrixModel.Signed.Presentation q t (MatrixModel.Signed.generators hq B)) {c C R : ℝ} (hR : 0 < R)
+  (A : MatrixModel.Pivot.Mesh.Domain (MatrixModel.rows q t) (MatrixModel.cols q t)) (h₀ : 0 ∉ A.region)
+  {m : MeasureTheory.ProbabilityMeasure (MatrixModel.Pivot.Mesh.State (MatrixModel.rows q t) (MatrixModel.cols q t))}
+  (hm : (MatrixModel.Pivot.Mesh.coding A).Matches m) {E : Set (MatrixModel.Pivot.Row (MatrixModel.cols q t))}
+  {μ : MeasureTheory.ProbabilityMeasure (MatrixModel.Pivot.Row (MatrixModel.cols q t))} (hE : MeasurableSet E)
+  (he : MeasureTheory.volume E ≠ 0) (hf : MeasureTheory.volume E ≠ ⊤)
+  (hμ : ↑μ = (MeasureTheory.volume E)⁻¹ • MeasureTheory.volume.restrict E) (hC : 0 ≤ C)
+  (Z : MatrixModel.Pivot.Mesh.Rectangles A (MatrixModel.cols q t - 2 * MatrixModel.rows q t) E μ C)
+  (η : ℕ → MeasureTheory.Measure G) [∀ (j : ℕ), MeasureTheory.IsFiniteMeasure (η j)] (ρ : MeasureTheory.Measure G)
+  [MeasureTheory.IsProbabilityMeasure ρ] [ρ.IsHaarMeasure] (σ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure σ] (κ : MeasureTheory.Measure (X × X)) [MeasureTheory.IsProbabilityMeasure κ]
+  {π : G × X → MatrixModel.Pivot.Mesh.State (MatrixModel.rows q t) (MatrixModel.cols q t)}
+  (hπ : MeasureTheory.MeasurePreserving π (ρ.prod σ) ↑m)
+  (hlocal : ∀ (U : Set G), IsOpen U → 1 ∈ U → ∃ a, 0 < a ∧ ∀ᶠ (j : ℕ) in Filter.atTop, a ≤ (η j).real U)
+  (hcap :
+    ∀ᵐ (a : G) ∂ρ,
+      ∀ (F : Set X),
+        MeasurableSet F →
+          κ (F ×ˢ F) = 0 →
+            ∫ (x : X) in F,
+                (MatrixModel.Pivot.Mesh.boxWeight R (MatrixModel.rows q t) (MatrixModel.cols q t)) (π (a, x)) ∂σ ≤
+              2 * Real.exp (-(c * (↑(MatrixModel.svCount q t) * ↑(MatrixModel.cols q t)))) *
+                ∫ (x : X),
+                  (MatrixModel.Pivot.Mesh.boxWeight R (MatrixModel.rows q t) (MatrixModel.cols q t)) (π (a, x)) ∂σ)
+  (hinv :
+    ∀
+      (P :
+        MeasureTheory.ProbabilityMeasure (MatrixModel.Pivot.Mesh.Marked (MatrixModel.rows q t) (MatrixModel.cols q t))),
+      P.map Prod.fst = m →
+        MeasureTheory.Integrable (Transfer.pair (MatrixModel.Pivot.Mesh.kernel T.M (MatrixModel.cols q t)) P)
+            (MatrixModel.spectral T.h) →
+          ∀ (j : ℕ),
+            ∫ (a : G × G),
+                ∫ (p : X × X),
+                  Transfer.density P (π (a.1, p.1)) *
+                    Transfer.density P (π (a.2, p.2)) ∂κ ∂GroupSlices.coupling ρ (η j) =
+              ∫ (z : MatrixModel.Spectrum T.h),
+                (MatrixModel.cutoff T.h j).indicator
+                  (Transfer.pair (MatrixModel.Pivot.Mesh.kernel T.M (MatrixModel.cols q t)) P)
+                  z ∂MatrixModel.spectral T.h) :
+  MatrixModel.Stage q t c
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 3353 project and 1519 LeanShadow theorem declarations.

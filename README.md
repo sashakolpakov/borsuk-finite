@@ -111,7 +111,9 @@ LEAN_NUM_THREADS=2 lake env leanchecker -v Reduction Quaternionic FiniteBorsuk L
 
 [check.py](check.py) evaluates both cap fractions exactly and checks
 local formulas on deterministic samples at all primes through 31.
-These calculations do not establish the limiting arguments.
+It also constructs the Kronecker and Gram matrices for all 16 binary
+bilinear forms with $u=2$ and $t=1$. Each has rank 30 by rational
+elimination. These calculations do not establish the limiting arguments.
 
 ## What Lean proves
 
@@ -151,14 +153,69 @@ The formal proof treats the Borsuk bound. It does not establish every
 statement in the manuscript about distinct rational lines in general
 order or give a practical list of points.
 
-### Quaternionic lines and matrix pairings
+### Quaternionic lines
 
-| Conditional result | Checked steps | Outstanding inputs |
-| --- | --- | --- |
-| [Quaternionic order five](FiniteBorsuk/HurwitzSlices.lean) | [Denominators](FiniteBorsuk/Hurwitz.lean), [local frames](FiniteBorsuk/HurwitzFive.lean), [residue density](FiniteBorsuk/HurwitzDensity.lean), [integrable bounds over the full frequency space](FiniteBorsuk/HurwitzFrequency.lean), [finite Fourier estimate](FiniteBorsuk/HurwitzFourier.lean) and [cap integral](FiniteBorsuk/CapIntegrals.lean) | Verify the sample, arc and incidence hypotheses, including the pointwise estimates, and prove the quaternionic cap inequality. [Detailed audit](audit/quaternionic.md) |
-| [Matrix stage](FiniteBorsuk/MatrixSlices.lean) and [asymptotic growth](FiniteBorsuk/MatrixGrowth.lean) | [Chart algebra](FiniteBorsuk/MatrixChart.lean), [residue Fourier estimate](FiniteBorsuk/MatrixFourier.lean), [determinant bound](FiniteBorsuk/MatrixDecay.lean), [Hölder step](FiniteBorsuk/MatrixHolder.lean), [weighted reduction](FiniteBorsuk/MatrixTransfer.lean) and [metric embedding](FiniteBorsuk/Matrix.lean) | Establish the estimates and inversion for these grids, the Gaussian bound and the external matrix construction including Korsky's singular-value theorem. [Detailed audit](audit/matrices.md) |
+[HurwitzEquality](FiniteBorsuk/HurwitzEquality.lean) proves an **unconditional
+equality** in quaternionic dimension five. For a finite nonempty set $V$
+of nonzero integral vectors, let $i(V)$ be the largest size of a subset
+with no orthogonal pair. Then
 
-Both proofs use the [compact group slice argument](FiniteBorsuk/GroupSlices.lean).
+$$
+\inf_V \frac{i(V)}{|V|} =
+\sup\{\sigma(E) : E\subset S^{19}\text{ measurable with no orthogonal pair}\}.
+$$
+
+Here $\sigma$ is uniform probability. Orthogonality uses the quaternionic
+Hermitian form. The vectors in $V$ are distinct, and different vectors
+may represent the same line. The proof of `sharp_transfer` takes the
+supremum over compact families of lines. The proof of
+`measurable_transfer` allows every measurable independent set of unit
+vectors. [Haar averaging](FiniteBorsuk/HurwitzAveraging.lean) gives
+one direction even for lists of arbitrary nonzero vectors with repetitions.
+
+[HurwitzOrderFive](FiniteBorsuk/HurwitzOrderFive.lean) deduces the
+$52+k$ bound in dimension $44+k$ under **one remaining hypothesis**.
+`Frame.ProjectiveCap` bounds the measure of a compact family of
+quaternionic lines containing no orthogonal pair by $5/256$.
+The manuscript proves this in its appendix. A Lean proof is still needed.
+
+Lean constructs the [lattice lists](FiniteBorsuk/HurwitzGrid.lean),
+identifies [their limits](FiniteBorsuk/HurwitzMatching.lean), and proves
+the [local mass bound](FiniteBorsuk/HurwitzNeighborhood.lean).
+[HurwitzGlobalRows](FiniteBorsuk/HurwitzGlobalRows.lean) proves the
+row count for every modulus. [HurwitzInversion](FiniteBorsuk/HurwitzInversion.lean)
+proves the real Fourier identity for bounded measurable marks, and
+[HurwitzFrame](FiniteBorsuk/HurwitzFrame.lean) reduces measurable
+zero-incidence sets to the compact cap inequality.
+The [quaternionic audit](audit/quaternionic.md) explains the constants.
+
+### Matrix pairings
+
+[MatrixPresentation](FiniteBorsuk/MatrixPresentation.lean) constructs
+the integer matrices for every binary bilinear form. For $q=2^u-1$ it
+proves positive semidefiniteness and the **exact kernel rank** $(4q^2-2q)^t$.
+[MatrixDiameter](FiniteBorsuk/MatrixDiameter.lean) sends all nonzero
+matrices with $\ell$ columns to a Euclidean unit sphere in dimension
+$(4q^2-2q)^t\ell^2$. Distances are at most $\sqrt 2$, with equality
+exactly when every pairing vanishes.
+
+[MatrixApplication](FiniteBorsuk/MatrixApplication.lean) proves `stage_from_form`.
+It uses the [compact state and kernel](FiniteBorsuk/MatrixState.lean),
+[grid limits](FiniteBorsuk/MatrixRiemann.lean) and
+[Fourier estimates](FiniteBorsuk/MatrixStages.lean) to produce the
+weighted sample in a single stage. The hypotheses still include the
+chart distributions and coordinate formulas,
+positive local masses, the incidence identity, and a Gaussian bound
+on almost every slice. The [matrix audit](audit/matrices.md) describes
+the remaining work, including the dependence on Korsky's singular-value
+estimate. [MatrixGrowth](FiniteBorsuk/MatrixGrowth.lean) derives the
+asymptotic lower bound given such stages for all sufficiently large
+parameters.
+
+The quaternionic and matrix proofs use [dominated convergence](FiniteBorsuk/Dominated.lean)
+to obtain integrability of the final marked limit from the uniform
+estimate at finite levels. They also share the
+[compact group slice argument](FiniteBorsuk/GroupSlices.lean).
 All three use the [two weak limits](FiniteBorsuk/Transfer.lean).
 The dimension-44 arguments include the [real](Reduction.lean)
 and [quaternionic](Quaternionic.lean) embeddings and the proof of the

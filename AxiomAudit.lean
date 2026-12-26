@@ -109,6 +109,79 @@ open FiniteBorsuk
 #check MatrixModel.asymptotic
 #print axioms MatrixModel.asymptotic
 
+#print axioms Transfer.Estimates.extract_integrable
+#print axioms Transfer.Estimates.proportion_of_integrable
+#print axioms Hurwitz.Chart.Local.exists_system
+#print axioms Hurwitz.Chart.Local.System.neighborhood_mass
+#print axioms Hurwitz.Chart.Local.System.matches_marginal
+#print axioms Hurwitz.Chart.Local.System.liftedPoint_preserving
+#print axioms Hurwitz.Lattice.Cylinders.grid_tendsto
+#print axioms Hurwitz.Lattice.Cylinders.congruence_limit
+#print axioms Hurwitz.Lattice.Cylinders.arcs
+#print axioms Hurwitz.Lattice.image_lower
+#print axioms Hurwitz.Chart.Local.System.frame_estimates
+#print axioms Hurwitz.Lattice.polar_bound
+#print axioms Hurwitz.Lattice.Frame.orthogonal_support
+#print axioms Hurwitz.Lattice.Frame.cap_of_projective
+#print axioms Hurwitz.Lattice.RationalGrid.phase_sum
+#print axioms Hurwitz.Chart.Local.System.character_sum
+#print axioms Hurwitz.Chart.Local.System.inversion_of_moment
+#print axioms Hurwitz.Chart.Local.System.moment_of_real
+#print axioms Hurwitz.Chart.Local.System.full_density
+#print axioms Hurwitz.primitive_lift
+#print axioms Hurwitz.Chart.global_count
+#print axioms Hurwitz.Chart.Local.System.sharp_rows
+#print axioms Hurwitz.Chart.Local.System.operator_bound
+#print axioms Hurwitz.Chart.Local.System.major_bound
+#print Hurwitz.Lattice.RealFormula
+#print axioms Hurwitz.Lattice.SectionIntegral.section_inversion
+#print axioms Hurwitz.Lattice.normalization_pos
+#print axioms Hurwitz.Lattice.real_inversion
+#print axioms Hurwitz.Lattice.measurable_le_ratio
+#print Hurwitz.compactMasses
+#print Hurwitz.integralRatios
+#check Hurwitz.mass_le_ratio
+#print axioms Hurwitz.mass_le_ratio
+#print axioms Hurwitz.integral_approximation
+#check Hurwitz.sharp_transfer
+#print axioms Hurwitz.sharp_transfer
+#print Hurwitz.measurableMasses
+#check Hurwitz.measurable_transfer
+#print axioms Hurwitz.measurable_transfer
+#print Hurwitz.Lattice.Frame.CapBound
+#print Hurwitz.Lattice.Frame.ProjectiveCap
+#check Hurwitz.cap_iff_ratio
+#print axioms Hurwitz.cap_iff_ratio
+#check Hurwitz.quaternionic_order_five
+#print axioms Hurwitz.quaternionic_order_five
+
+#print MatrixModel.Signed.BinaryForm
+#print MatrixModel.Signed.generators
+#print axioms MatrixModel.Signed.shifts_card_sum
+#print axioms MatrixModel.Signed.kernel_eq
+#print axioms MatrixModel.Signed.gram_rank_eq
+#print axioms MatrixModel.Signed.generators_integer
+#print axioms MatrixModel.Signed.identity_span
+#print axioms MatrixModel.Signed.kernel_psd
+#check MatrixModel.Signed.kernel_rank_eq
+#print axioms MatrixModel.Signed.kernel_rank_eq
+#print axioms MatrixModel.Signed.presentation_exists
+#check MatrixModel.Signed.diameter_map
+#print axioms MatrixModel.Signed.diameter_map
+#print axioms MatrixModel.Signed.obstruction_of_sample
+#print axioms MatrixModel.Pivot.rational_basis
+#print axioms MatrixModel.Pivot.Mesh.Domain.count_limit
+#print axioms MatrixModel.Pivot.Mesh.Coding.riemann
+#print axioms MatrixModel.Pivot.Mesh.Coding.congruence
+#print axioms MatrixModel.Pivot.LevelLaws.major_bound
+#print axioms MatrixModel.Pivot.stage_from_grids
+#print axioms MatrixModel.Pivot.Mesh.stage_from_rectangles
+#print axioms MatrixModel.Pivot.scaledArcs
+#print axioms MatrixModel.Pivot.Mesh.boxScore_pos
+#print axioms MatrixModel.Pivot.Mesh.stage_from_box
+#check MatrixModel.Pivot.Mesh.stage_from_form
+#print axioms MatrixModel.Pivot.Mesh.stage_from_form
+
 /- A successful audit says which axioms the checked proofs depend on.
    A hypothesis of a conditional theorem is not an axiom. -/
 open Lean in

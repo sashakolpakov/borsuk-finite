@@ -1,6 +1,6 @@
 module
 
-public import FiniteBorsuk.Marked
+public import FiniteBorsuk.Dominated
 public import FiniteBorsuk.MatrixGrowth
 
 /-!
@@ -99,18 +99,23 @@ theorem weighted_proportion {L : Lists Y V} {R : V → V → Prop} {α δ : ℝ}
     (hlocal : ∀ U : Set B, IsOpen U → z ∈ U →
       ∃ c : ℝ, 0 < c ∧ ∀ᶠ n in atTop, c ≤ (η n).real U)
     (hI : ∀ Q : ProbabilityMeasure (Y × Bool), Q.map Prod.fst = μ →
-      Nonempty (Incidence ν (pair K Q) η z ρ (score (centered g 0) Q) (α * score g μ)))
+      Integrable (pair K Q) ν → Nonempty (Incidence ν (pair K Q) η z ρ (score (centered g 0) Q) (α * score g μ)))
     (hg : 0 < score g μ) (hδ : α < δ) :
     ∃ j r, ∀ s : Finset (Fin (L.size j r + 1)),
       (∀ i ∈ s, ∀ k ∈ s, i ≠ k → R (L.vector j r i) (L.vector j r k)) →
       ∑ i ∈ s, g (L.point j r i) < δ * ∑ i, g (L.point j r i) := by
-  have hi (Q : ProbabilityMeasure (Y × Bool)) (hQ : Q.map Prod.fst = μ) :
+  have hi (Q : ProbabilityMeasure (Y × Bool)) (hQ : Q.map Prod.fst = μ) (hK : Integrable (pair K Q) ν) :
       Nonempty (Incidence ν (pair K Q) η z ρ (score (centered g δ) Q)
         (α * score g μ - δ * score g μ)) := by
     rw [score_centered, hQ]
-    exact (hI Q hQ).map (fun I => I.shift _)
-  obtain ⟨j, r, h⟩ := finite_bound E η z ρ (centered g δ) hlocal hi
-    (sub_neg.mpr (mul_lt_mul_of_pos_right hδ hg))
+    exact (hI Q hQ hK).map (fun I => I.shift _)
+  have exists_bound : ∃ j r, ∀ P, selections L R j r P → score (centered g δ) P < 0 := by
+    by_contra! hf
+    obtain ⟨P, hp, hm, hiP, hz⟩ := E.extract_integrable hf
+    obtain ⟨I⟩ := hi P hp hiP
+    exact (sub_neg.mpr (mul_lt_mul_of_pos_right hδ hg)).not_ge
+      (hm.trans (I.bound hlocal hz))
+  obtain ⟨j, r, h⟩ := exists_bound
   refine ⟨j, r, fun s hs => ?_⟩
   have hb := h _ ⟨s, hs, rfl⟩
   rw [score_centered_sample] at hb
@@ -149,7 +154,7 @@ theorem stage_from_estimates {q t J : ℕ} {c : ℝ}
       ∃ b : ℝ, 0 < b ∧ ∀ᶠ n in atTop, b ≤ (η n).real U)
     (hpos : 0 < score g μ)
     (hslice : ∀ Q : ProbabilityMeasure (Y × Bool), Q.map Prod.fst = μ →
-      Nonempty (Incidence ν (pair K Q) η z ρ (score (centered g 0) Q)
+      Integrable (pair K Q) ν → Nonempty (Incidence ν (pair K Q) η z ρ (score (centered g 0) Q)
         (2 * Real.exp (-(c * ((svCount q t : ℝ) * cols q t))) * score g μ))) :
     Stage q t c := by
   refine ⟨J, A, hM, hI, hr, ?_⟩

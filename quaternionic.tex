@@ -7,6 +7,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
 \newtheorem{theorem}{Theorem}
+\newtheorem*{mainthm}{Finite Borsuk bound}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Z}{\mathbb Z}
@@ -31,38 +32,73 @@
 \hypersetup{pdftitle={A finite set in dimension 44 requiring at least 52 parts},pdfauthor={Alexander Kolpakov}}
 \begin{document}
 \maketitle
+\vspace{-1.5em}
 \begin{abstract}
-We transfer independent sets and colorings of finite projective
-configurations to measurable ones modulo null sets. In real dimension
-nine before taking projectors, the double-cap theorem then gives
-a finite Borsuk counterexample in dimension $44$.
-A second argument, using approximation in the Hurwitz order,
-gives quaternionic transfer down to order five. Using a projective
-cap argument of Nowicki and Eve, included in the appendix, we obtain
-$b_{\fin}(44+k)\ge52+k$ for every integer $k\ge0$ and $\liminf b_{\fin}(d)^{1/\sqrt d}\ge 2^{\sqrt2}$
-for the finite Borsuk numbers. These two applications have separate
-geometric inputs. The transfer itself uses neither cap result.
+We prove that a finite subset of $\mathbb R^{44}$ can require at least
+$52$ pieces of strictly smaller diameter. Adding $k$ dimensions gives
+a lower bound of $52+k$ for every integer $k\ge0$. The construction
+uses rank-one projectors on quaternionic five-space. Its central step
+is to find a finite list of lines on which every sublist of proportion
+at least $1/51$ contains an orthogonal pair. Orthogonality imposes
+four simultaneous integer equations. We count their solutions by
+approximating frequencies in the Hurwitz order and controlling the
+loss from congruence conditions on the sampled vectors. More generally,
+we obtain transfer theorems for real, complex and quaternionic lines.
+A projective cap inequality, proved in the appendix, then gives
+$\liminf_{d\to\infty} b_{\mathrm{fin}}(d)^{1/\sqrt d}\ge 2^{\sqrt2}$.
+The argument gives no practical bound on the number of points.
 \end{abstract}
+
 \section{Statement and applications}
-There is a finite set in $\R^{44}$ of diameter $\sqrt2$ that cannot
-be covered by $51$ sets of strictly smaller diameter. Here is the
-numerical argument. A random line in $\HH^5$ has squared first
-coordinate, on a unit representative, of density $72r(1-r)^7$.
-By the cap bound in Appendix~\ref{sec:cap-proof}, a measurable set
-of lines avoiding orthogonality has measure at most
+Let $b_{\fin}(D)$ be the largest, over finite sets of positive diameter
+in $\R^D$, of the minimum number of pieces of strictly smaller diameter
+needed to cover the set. One can always make the pieces disjoint
+by assigning each point to one piece containing it.
+
+\begin{mainthm}
+For every integer $k\ge0$, some finite set of diameter $\sqrt2$ in
+$\R^{44+k}$ cannot be covered by $51+k$ sets of strictly smaller
+diameter. Thus $b_{\fin}(44+k)\ge52+k$.
+\end{mainthm}
+
+\paragraph{Why five quaternionic coordinates?}
+The traceless quaternionic Hermitian matrices of size five have
+real dimension $5+4\binom52-1=44$. A line with unit representative
+$x\in\HH^5$ gives a point $xx^*-I/5$ in this space. The squared
+Frobenius distance to the point of $y$ is $2-2|x^*y|^2$. Thus the
+pairs at distance $\sqrt2$ correspond exactly to orthogonal lines.
+For a uniform line, $r=|x_1|^2$ has density $72r(1-r)^7$. The cap
+bound of Appendix~\ref{sec:cap-proof} gives an upper bound on the
+measure of any measurable family without an orthogonal pair,
 \[
  72\int_{1/2}^1 r(1-r)^7\,dr=\frac5{256}<\frac1{51}.
 \]
-Theorem~\ref{th:low} gives a finite list of lines on which every
-independent sublist has proportion strictly below $1/51$.
-Orthogonal lines give diameter pairs of their
-projectors in a real affine space of dimension $5+4\binom52-1=44$.
-If the list repeats a point, every part in a cover pulls back to
-an independent sublist, so repetitions cause no difficulty.
-The argument gives existence without a practical bound on the
-number of points.
+The strict comparison follows from $51\cdot5=255$.
 
-Let $\F=\R,\C$ or $\HH$, let $m=\dim_\R\F$, and take $n\ge4m+5$.
+\paragraph{The finite step.}
+Glazyrin \cite{glazyrin} proves the corresponding bound for unrestricted
+sets, where a smaller-diameter piece may be replaced by its closure.
+For finite sets one must retain exact diameter pairs. Independent
+uniform samples of lines illustrate the problem. Each given pair is
+orthogonal with probability zero, so almost surely every finite sample
+misses every edge.
+
+\newpage
+Theorem~\ref{th:low} gives a finite \emph{list} whose independent
+sublists have proportion below $1/51$.
+Its image has diameter $\sqrt2$ because some pair is orthogonal.
+Pull back each smaller-diameter piece to all its indices,
+including repeated representatives. Each pullback contains fewer
+than one fifty-first of the indices, so $51$ such pieces cannot
+cover the image. Section~\ref{sec:five} gives the extension to $44+k$
+dimensions. The analogous real construction in \cite{real44}, using
+lines in $\R^9$, requires at least $46$ parts in dimension $44$.
+Lean verifies that bound and the quaternionic transfer of
+independence ratios in order five. The stronger numerical conclusion
+still depends in Lean on the quaternionic cap bound.
+
+\subsection*{Transfer for projective spaces}
+Let $\F=\R,\C$ or $\HH$, let $m=\dim_\R\F$, and take $n\ge4m+5$ for now.
 Write $V=\F^n$ as a right vector space with
 $h(x,y)=\sum_{j=1}^n\bar x_j y_j$ and $Q(x)=h(x,x)$.
 Identify $V$ with $\R^d$, $d=mn$, by the standard basis of $\F$
@@ -74,8 +110,8 @@ Let $\alpha$ be the supremal measure of a measurable independent set,
 and $\chi_*$ the least number of measurable independent sets covering
 almost all lines. Both parameters refer to exact orthogonality.
 
-\begin{theorem}\label{th:transfer}
-The supremum of the chromatic numbers of finite induced subgraphs
+\begin{theorem}[Projective transfer]\label{th:transfer}
+Let $n\ge4m+5$. The supremum of the chromatic numbers of finite induced subgraphs
 of $\PP(V)$ equals $\chi_*$. The infimum, over finite nonempty
 lists of lines, of the maximum independent sublist proportion
 equals $\alpha$. In both results one may restrict the finite lists
@@ -86,16 +122,13 @@ For one direction of each equality, apply a random common isometry
 to any fixed finite list. Each of the finitely many lines almost
 surely belongs to the union of the covering sets, and the expected
 proportion in any one measurable independent set is its measure.
-The opposite directions are the substance of the proof below.
+Compactness gives a finite cover by open independent caps, so
+$\chi_*$ is finite. We prove the reverse inequalities below.
 
-For Euclidean dimension $D$, let $b_{\fin}(D)$ denote the smallest
-number of strictly smaller diameter pieces sufficient for every
-finite set of positive diameter. The following corollary uses the
-real double-cap theorem \cite[Corollary 4.2]{double} and, separately,
-the complex and quaternionic cap theorem \cite[Corollary 12]{shadow}
-as stated in those preprints. Appendix~\ref{sec:cap-proof} proves the
-required cases of both results. The corresponding compact-set bounds
-and the projector argument appear in Glazyrin \cite{glazyrin}.
+For the application we use the real double-cap theorem
+\cite[Corollary 4.2]{double} and the cap theorem over $\C$ and $\HH$
+\cite[Corollary 12]{shadow}. Appendix~\ref{sec:cap-proof} proves
+the required cases. The proof of transfer uses neither cap bound.
 
 \begin{corollary}\label{cor:finite}
 With $n\ge4m+5$ and $D=n-1+m\binom n2$ one has
@@ -144,18 +177,58 @@ least one exists. This proves the bound. For $m=1,n=9$ the value is
 \]
 For $m=4$ the dimensions are $2n^2-n-1$ and the lower bound exceeds
 $4^{n-1}/n$. Monotonicity under isometric inclusion between successive
-such dimensions gives the liminf.
+such dimensions gives the liminf, since
+$\log(4^{n-1}/n)/\sqrt{2(n+1)^2-(n+1)-1}\to\sqrt2\log 2$.
 \end{proof}
 
-\section{Integral annuli and a Fourier identity}
+\subsection*{How the two limits work}
+For a fixed congruence condition on integer vectors, take larger and
+larger annuli. An independent sublist determines a limiting density
+$f$ that records the rescaled real coordinates and every residue of
+each vector. The integral of an additive character over the full
+frequency torus counts exactly the pairs with $h(x,y)=0$. It is
+zero on the sublist. Section~\ref{sec:annuli} expresses this zero as
+an absolutely convergent sum of integrals indexed by rational
+frequencies.
+
+The second limit increases the congruence precision. The residues
+now approach local solutions of $Q(x)=0$ at every prime, although
+the real vectors stay in an annulus bounded away from zero.
+Section~\ref{sec:chart} proves the estimate that allows the rational
+frequency sum to pass through this limit. Sections~\ref{sec:real}
+and~\ref{sec:diag} regroup it into nonnegative counts and show that
+nearby residue parameters retain positive mass. This recovers
+orthogonality \emph{within} a single real slice of $f$ at almost
+every parameter. Section~\ref{sec:recover} extracts independent sets
+and colorings from these slices.
+
+\paragraph{The extra difficulty in order five.}
+The general argument for quaternionic lines needs $n\ge21$.
+Section~\ref{sec:five} replaces its two frequency estimates. First
+we approximate all four coordinates simultaneously with quaternionic
+denominators. Second, we keep track of which residues the Fourier
+kernel actually distinguishes. The full residue estimate on both
+sides would give a divergent bound at $n=5$. Passing to a quotient
+on just one side saves enough to sum over all frequencies.
+
+\section{Integral annuli and a Fourier identity}\label{sec:annuli}
 Put $A=\{u\in\R^d:1/2\le |u|\le1\}$ and use normalized volume
-$\mu$ on $A$. Set $\hZ=\prod_p\Z_p$. Fix a positive-measure
-clopen cylinder $C\subset\hZ^d$ of Haar probability $\rho$
+$\mu$ on $A$. In $\hZ=\prod_p\Z_p$ we view each integer as its
+system of compatible residues at all prime powers. Haar probability
+is uniform modulo every positive integer by the Chinese remainder
+theorem. A cylinder is a set determined by residues modulo some fixed
+integer. Fix a cylinder $C\subset\hZ^d$ of positive Haar probability $\rho$
 and let $\nu$ be normalized Haar measure restricted to $C$.
 Take all $x\in\Z^d$ with $x/N\in A$ and $x\in C$.
 Give each mass $1/(\rho |A|N^d)$ at $(x/N,x)$ in $A\times\hZ^d$.
 The resulting measures converge weakly to $\mu\otimes\nu$ by
-Riemann sums in residue classes.
+Riemann sums in residue classes. Indeed for a test function depending
+only on the residues modulo $q$ in its second variable, use the
+translated grids of mesh $\ell/N$ for a common multiple $\ell$ of
+$q$ and the modulus of $C$. The annulus boundary has volume zero.
+These tests are uniformly dense in the continuous functions by
+compactness. In particular the list has size asymptotic to
+$\rho |A|N^d$.
 
 Suppose we retain any sublist with no two orthogonal vectors.
 On a subsequence the retained measures converge weakly to
@@ -181,10 +254,18 @@ For $\theta\in(\R/\Z)^m$ put
  S_N(\theta)=(\rho |A| N^d)^{-2}
  \sum_{x,y\text{ retained}}\e(\theta\cdot h(x,y)).
 \]
-Its integral on the torus is zero by independence.
+Writing $\lambda_N$ for the retained measure, one has
+\[
+ N^{2m}\int_{(\R/\Z)^m} S_N(\theta)\,d\theta=0,\qquad
+ S_N(a/q+t/N^2)=I_{a/q}(t;\lambda_N).
+\]
+Indeed the integral of each character vanishes because at least
+one integer coordinate of $h(x,y)$ is nonzero, also when $x=y$.
+The second identity follows from the bilinearity of $h$ over $\R$.
 Approximate each $\theta_i=a_i/q_i+\beta_i$ modulo one by a reduced
 fraction with $q_i\le N$ and $|\beta_i|\le1/(Nq_i)$.
-Dirichlet approximation supplies such fractions. Write
+To do so, put $0,\theta_i,\ldots,N\theta_i$ modulo one into $N$
+equal intervals and subtract two terms in the same interval. Write
 $H_i=q_i(1+N^2|\beta_i|)$. Then
 \begin{equation}\label{eq:minor}
  |S_N(\theta)|\ll_{\rho,d}
@@ -203,7 +284,10 @@ using just the first bound for $\beta_i=0$. For a trigonometric
 polynomial $P$ of degree at most $N$, the sum of the suprema of
 $|P|^2$ over $N$ equal intervals is bounded by
 $N\|P\|_2^2+2\|P\|_2\|P'\|_2\ll N\|P\|_2^2$.
-It follows by Parseval that the matrix
+Indeed on each interval compare $|P|^2$ with its mean by integrating
+the absolute derivative, then sum, use Cauchy--Schwarz and apply
+Parseval. Thus $\sum_j|P(j\theta_i)|^2\ll LN\|P\|_2^2$. This says
+that the matrix
 $(\e(jk\theta_i))_{|j|,|k|\le N}$ has norm
 $\ll\sqrt{LN}\ll N/\sqrt{H_i}$.
 Freeze all but the real parts of the $n$ entries of $x$ and the
@@ -226,25 +310,29 @@ by a constant times the tail, outside all $q_i,|t_i|\le B$, of
  \sum_{q_i\ge1}\varphi(q_i)q_i^{-n/(2m)}
  \int_{\R}(1+|t_i|)^{-n/(2m)}\dd t_i\right].
 \]
-This converges since $n>4m$. Taking $B\to\infty$ proves
-\eqref{eq:zero}, with absolutely convergent integrals and sums.
+This converges since $n>4m$. The same bound applies to the limiting terms because for fixed
+$q_i,t_i$ the approximation condition holds once $N$ is sufficiently
+large. Every rational frequency has a unique tuple of reduced
+components modulo one. Taking $B\to\infty$ proves \eqref{eq:zero},
+with absolutely convergent integrals and sums.
 
-\section{Null charts over the local rings}
-We specify cylinders $C_j$ whose laws tend to a product of null
-charts. At each prime $p$ choose real-coordinate vectors
+\section{Null charts over the local rings}\label{sec:chart}
+We seek local coordinates in which the real part of the pairing
+depends only on the difference of two parameters. The imaginary
+part will then be a linear equation in the remaining parameter.
+This motivates the following choice of cylinders $C_j$. At each prime $p$ choose real-coordinate vectors
 $u,v\in\Z_p^n$ with $u\cdot u=v\cdot v=0$, $u\cdot v=1$.
 Let $L_p=(\Z_p u+\Z_p v)^\perp$ for the ordinary dot product.
 It is a free direct summand of rank $n-2$ with unimodular pairing.
 We will need a primitive null vector in $L_p$ too.
 
-For odd $p$, solve $a^2+b^2=-1$ over $\Z_p$. The two sets of
-squares and of negatives of one plus a square intersect modulo
-$p$ by their cardinalities, and the solution lifts since at least
+For odd $p$, solve $a^2+b^2=-1$ over $\Z_p$. The residues of the forms
+$a^2$ and $-1-b^2$ each number $(p+1)/2$, so the two sets intersect, and the solution lifts since at least
 one derivative is nonzero. Take $u=(1,a,b,0,\ldots)$ and
 $v=e_1-u/2$. Another copy of $(1,a,b)$ on three disjoint coordinates
-gives the required vector in $L_p$. For $p=2$ let $b^2=-7$ in
-$\Z_2$ (an odd unit congruent to one modulo eight is a square) and
-take, with zeros appended if necessary,
+gives the required vector in $L_p$. For $p=2$ take $b=1+4a$ with
+$1+a+2a^2=0$ in $\Z_2$, lifting a simple root modulo two. Then
+$b^2=-7$. Put, with zeros appended if necessary,
 \[
  u=(1,1,1,b,2,0,0,0,0),\quad
  v=(1,0,0,0,0,1,1,b,2),\quad
@@ -323,7 +411,7 @@ fibers gives
 There are at most $q^m$ numerators, and $2m+1-n/2<-1$.
 Thus dominated convergence proves \eqref{eq:zero} for $\lambda_\infty$.
 
-\section{The real incidence measure}
+\section{The real incidence measure}\label{sec:real}
 Let $\kappa$ be the law on $A^2$ obtained by choosing a uniform
 unit vector $a$, then a uniform unit vector in its $\F$-orthogonal
 complement, and multiplying these vectors by independent radii
@@ -335,23 +423,44 @@ For $g_1,g_2\in L^2(\mu)$,
  \dd\mu(u)\dd\mu(v)\,dt
  =c_A\int g_1(u)g_2(v)\dd\kappa(u,v),\qquad c_A>0.
 \end{equation}
-For continuous functions apply Fourier inversion at zero to the
-weighted distribution of $h(u,v)$. For a fixed unit $a$ and a
-uniform unit vector $b$, the random variable $w=h(a,b)$ consists
-of $m$ orthonormal coordinates, with density proportional to
-$(1-|w|^2)^{(d-m-2)/2}$ on the unit ball. Given $w$, the second
-vector has the form $aw+\sqrt{1-|w|^2}\,c$ with $c$ uniform on
-the unit sphere of $a^\perp$. This proves continuity of the weighted
-density near zero. Taking the two radii into account divides
-that density at zero by the $m$th power of their product, which
-gives \eqref{eq:real}. The real operator estimate above guarantees
-Fourier integrability. Both sides are bounded bilinear forms, so
-the formula extends by density.
+Here is a direct computation of the density at zero. First take
+continuous $g_i$. Write $u=ra$ with $a$ a unit vector and split
+$v=aw+y$ with $w\in\F$ and $y\in a^\perp$. This is an orthogonal
+change of real coordinates. Since $h(u,v)=rw$, the density of the
+weighted image at $z\in\F$ is
+\[
+ \int_A\frac{g_1(u)}{|A|\,r^m}
+ \int_{a^\perp}(\mathbf1_Ag_2)(az/r+y)\dd y\dd\mu(u).
+\]
+It is continuous at zero by dominated convergence. Indeed $r\ge1/2$,
+only $|y|\le1$ contributes, and the two boundary spheres in
+$a^\perp$ are null. At zero the inner integral is over an annulus
+in $d-m$ real dimensions. Thus the second radius has exponent
+$d-m-1$, and $r^{-m}$ makes the first exponent the same.
+Writing $J_i=\int_{1/2}^1 r^i\dd r$ and $S^i$ for the unit $i$-sphere,
+the constant is
+\[
+ c_A=\frac{|S^{d-m-1}|J_{d-m-1}}{|A|}
+       \frac{J_{d-m-1}}{J_{d-1}} .
+\]
+The real operator bound gives Fourier integrability, so inversion
+at zero proves \eqref{eq:real}. Both sides are bounded bilinear
+forms on $L^2(\mu)$, and density finishes the proof.
 
-For brevity put $\nu=\nu_\infty$. Sum the identity for
-$\lambda_\infty$ over $q\mid M$. The sum of the characters is
-$M^m\mathbf1_{h(\xi,\eta)=0\bmod M}$. By \eqref{eq:real} on each
-residue fiber and absolute convergence, along any sequence eventually
+For brevity put $\nu=\nu_\infty$. Consider the partial sum of
+\eqref{eq:zero} for $\lambda_\infty$ over $q\mid M$. Its frequencies
+are precisely the vectors in $(M^{-1}\Z/\Z)^m$, counted once.
+Their characters sum to $M^m\mathbf1_{h(\xi,\eta)=0\bmod M}$.
+For each residue vector $a\bmod M$ put
+$g_a(u)=\int_{\xi\equiv a\bmod M}f(u,\xi)\,d\nu(\xi)$.
+By \eqref{eq:real} the partial sum is
+\[
+ c_A M^m\sum_{h(a,b)\equiv0\bmod M}
+ \int g_a(u)g_b(v)\,d\kappa(u,v) .
+\]
+Thus each such sum is nonnegative, even though individual
+frequencies can contribute terms of either sign in the real part.
+By absolute convergence, along any sequence of moduli eventually
 divisible by every positive integer,
 \begin{equation}\label{eq:positive}
  \lim_M\int f(u,\xi) f(v,\eta)\,
@@ -359,7 +468,10 @@ divisible by every positive integer,
  \dd\kappa(u,v)\dd\nu(\xi)\dd\nu(\eta)=0 .
 \end{equation}
 
-\section{A diagonal limit at the finite primes}
+\section{A diagonal limit at the finite primes}\label{sec:diag}
+The desired test uses $f(u,\xi)f(v,\xi)$ at a common arithmetic
+parameter. We first force the two parameters to agree at any
+\emph{fixed} finite precision while keeping both marginals unchanged.
 Fix $l\ge3$ and let $M=\prod_{p\le j}p^j$, $j>2l+6$.
 At each $p\le j$ consider the positive kernel in
 \eqref{eq:positive}, expressed using \eqref{eq:chart} on both
@@ -429,7 +541,7 @@ Letting $l\to\infty$ proves
  \int f(u,\xi) f(v,\xi)\dd\kappa(u,v)\dd\nu(\xi)=0 .
 \end{equation}
 
-\section{Recovering independent sets and colorings}
+\section{Recovering independent sets and colorings}\label{sec:recover}
 For almost every $\xi$, average $f(u,\xi)$ over the direction
 within each right line and over the radius of density proportional
 to $r^{d-1-m}$. Write $B_\xi$ for the measurable set of lines with
@@ -439,20 +551,31 @@ the two phases are independent and uniform given the lines.
 Equivalently one can average independently over unit scalars on
 the right of both arguments in $\kappa$ before using Fubini.
 
-The density points of $B_\xi$ contain no orthogonal pair.
-Indeed, if two such points were perpendicular, take a coordinate
-ball of radius $\epsilon$ about that pair on the smooth manifold
-of ordered orthogonal lines and renormalize its invariant probability.
-Both projections are submersions. This follows by choosing local
-orthonormal frames on the complement of the first line and then
-by symmetry for the other projection. The invariant measures have
-smooth positive densities in these charts, as follows also by the
-uniform conditional choice of the second line.
-By the submersion theorem each projected measure is supported
-within $O(\epsilon)$ of the projected center and has density
-$O(\epsilon^{-m(n-1)})$ there. Thus each projected point belongs
-to $B_\xi$ with probability tending to one, a contradiction.
-By Lebesgue differentiation $\sigma(B_\xi)\le\alpha$. Since
+We can discard a null subset of $B=B_\xi$ to obtain a pointwise
+independent set. Let $G$ be the compact group of $\F$-linear
+isometries with its Haar probability. For any orthogonal lines
+$x,y$, the pair $(gx,gy)$ has the invariant incidence law by
+transitivity. Thus the probability that both images lie in $B$ is
+zero, even after conditioning $g$ to lie in any open neighborhood of
+the identity.
+
+For $\epsilon>0$ take compact $K\subset B$ and open $U\supset B$
+with $\sigma(U\setminus K)<\epsilon$. By compactness there is an
+open identity neighborhood $V$ with $gK\subset U$ for all $g\in V$.
+For each such $g$,
+\[
+ \sigma\{x\in B:gx\notin B\}
+ \le \sigma(B\setminus K)+\sigma(U\setminus B)<\epsilon .
+\]
+Condition Haar probability on $V$. By Fubini the set of $x\in B$
+for which $\Pr(gx\in B)\le 1/2$ has measure at most $2\epsilon$.
+The remaining points form an independent set, since two events of
+probability greater than $1/2$ must intersect with positive probability.
+
+Repeat with $\epsilon=2^{-j}$, $j\ge1$. The points retained at every
+sufficiently large $j$ form a measurable independent subset of $B$
+of full measure in $B$, by summability of the discarded measures.
+Hence $\sigma(B_\xi)\le\alpha$. Since
 $0\le f\le1$ and the two radial laws are equivalent,
 \[
  \int_A f(u,\xi)\dd\mu(u)\le\sigma(B_\xi)\le\alpha .
@@ -467,21 +590,23 @@ $k$ colors. Pull a coloring back to each integral list and perform
 the two successive subsequence extractions simultaneously for the
 $k$ classes. The limiting densities $f_i$ sum to one almost
 everywhere, since the full list measures converge to the product
-law. For a common good $\xi$ the sets of lines with positive phase
-and radial average of the respective $f_i$ therefore cover almost
-all lines. Passing to their density points preserves this and gives
+law. By Fubini, for almost every $\xi$ the phase and radial averages of
+all $k$ densities sum to one on almost every line. Choose one such
+$\xi$ for which each class also has zero internal incidence. The
+sets on which these averages are positive cover almost all lines.
+Applying the preceding null-set removal to each class gives
 $k$ measurable independent sets. This completes the proof of
 Theorem~\ref{th:transfer}.
 
-\section{Quaternionic transfer down to order five}
+\section{Quaternionic transfer down to order five}\label{sec:five}
 We now work over $\HH$ and relax the restriction $n\ge21$.
 We retain the two limiting operations, the real incidence formula
-and the argument with density points. We replace the estimates on
+and the null-set removal argument. We replace the estimates on
 the rational frequencies and enlarge the local charts.
 
 \begin{theorem}\label{th:low}
-The transfer of finite chromatic numbers and independence proportions
-to $\PP(\HH^n)$ holds for $n\ge5$. Consequently
+Both equalities in Theorem~\ref{th:transfer}, including the restriction
+to integral representatives, hold in $\PP(\HH^n)$ for every $n\ge5$. Consequently
 \[
  b_{\fin}(2n^2-n-1+k)\ \ge\
  \left\lfloor\frac{4^{n-1}}n\right\rfloor+1+k,\qquad k\ge0 .
@@ -558,18 +683,25 @@ in the frequency torus contains at most
 \begin{equation}\label{eq:occ}
  C\left(\frac{N}{H(1+N^2|\beta|)}\right)^4
 \end{equation}
-terms of the list $x\theta\bmod\LL$. The corresponding $x\alpha$
-must lie within $O(1/H)$ of this cube, allowing only $O(1)$
-different rational frequencies by separation.
-Those $x$ giving the same rational frequency differ by elements
-of $K_\alpha$ and have spacing at least $H$. This gives
-$O((1+N/H)^4)$ points per frequency. For $\beta\ne0$, the
-$x\beta$ lie in a bounded region, and only a bounded number of
-integer translates of the test cube need to be considered.
-Right multiplication by $\beta$ scales distances by $|\beta|$,
-giving $O((1+1/(NH|\beta|))^4)$ points per frequency. Taking
-the minimum proves \eqref{eq:occ} since $H\le2N$ and
-$NH|\beta|\le2$.
+terms of the list $x\theta\bmod\LL$. To count them, fix a lift of
+$\theta=\alpha+\beta$ and take fractional parts componentwise. For
+every input whose frequency lies in one chosen grid cube in
+$[0,1)^4$, record the quaternion
+\[
+ b_x=x\alpha-\lfloor x\theta\rfloor=\{x\theta\}-x\beta.
+\]
+Distinct $b_x$ have spacing at least $1/H$ by the integer norm
+identity. Their diameter is at most $2/N+4N|\beta|\le12/H$, so
+only a bounded number occur, by packing balls in $\R^4$. Within
+a fixed value of $b_x$ distinct inputs have spacing at least $H$
+since their differences lie in $K_\alpha$. Moreover
+\[
+ |x-x'|\,|\beta|=|\{x\theta\}-\{x'\theta\}|\le 2/N,\qquad
+ |x-x'|(1+N^2|\beta|)\le 6N .
+\]
+Packing again gives \eqref{eq:occ}, since $H(1+N^2|\beta|)\le4N$.
+The same bound holds for translated cubes by covering each by a
+bounded number of grid cubes.
 
 For a trigonometric polynomial $P$ on the four-torus with all
 frequencies in $[-N,N]^4$, the sum over grid cubes of the supremum
@@ -593,9 +725,11 @@ the tails are summable by
  \int_{\R^4}(1+|t|)^{-2n}\dd t<\infty .
 \]
 The finitely many boxes of bounded height and bounded $t$ are
-disjoint for large $N$. Thus the same absolutely convergent
-Fourier identity holds, with all rational frequencies in
-$\Q^4/\LL$ counted once. In particular they may later be grouped
+disjoint for large $N$. Conversely every rational frequency with bounded $t$ lies within
+the allowed approximation range for all sufficiently large $N$.
+On a fixed box, $S_N(\alpha+t/N^2)$ converges to $I_\alpha(t;\lambda)$
+along the chosen subsequence. Thus \eqref{eq:zero} holds with absolute
+convergence and all rational frequencies in $\Q^4/\LL$ counted once. In particular they may later be grouped
 by their ordinary additive orders.
 
 \subsection{Enlarged local charts}
@@ -612,7 +746,7 @@ complement, $Z_p$ for four copies of $L_p$, of rank $s=4(n-2)$.
 The pairing on these summands is unimodular. At odd $p$, take
 $u=(1,a,b,0,\ldots)$, $v=e_1-u/2$, $a^2+b^2=-1$.
 This uses solvability by counting squares modulo $p$ and then
-lifting a nonzero partial derivative. In the complement $L_p$ the
+correcting a coordinate whose partial derivative is a unit. In the complement $L_p$ the
 vector $(0,-b,a,1,0,\ldots)$ is primitive and null.
 At $p=2$ choose $t$ solving $1+t+2t^2=0$ by lifting modulo two
 and put $b=1+4t$, so $b^2=-7$. Set
@@ -641,6 +775,20 @@ of lifts. At odd $p$ the chart image modulo $p^j$ is exactly
 Indeed after right division by $h(v,x)$, the $u$ coefficient is
 one. The complementary coordinates determine $z$, and nullity
 determines the scalar part of the $v$ coefficient.
+
+At two there is a similarly direct finite test. Require
+$r=h(v,x)\in\LL_2^\times$ and write
+$y=xr^{-1}=u+Z+vE$ in the local splitting, with $Z\in Z_2$ and
+$E=h(u,y)$. The extra tests are
+\[
+                Z\equiv0\pmod 2,\qquad Q(x)\equiv0\pmod{2^{j+1}} .
+\]
+Indeed $Q(x)=N(r)(Q(Z)+2\re E)$. With $Z=2z$ and $N(r)$ odd,
+the displayed congruence is equivalent to
+$\re E\equiv-2Q(z)\bmod 2^j$. The imaginary part of $E$ is free.
+The tests only depend on $x\bmod 2^j$, since adding $2^j$ times
+an integral vector preserves the squared norm modulo $2^{j+1}$.
+
 The image size is at least $p^{(4n-1)j}/3$ at odd primes and
 $2^{(4n-1)j-s-1}$ at two. Consequently the uniform cylinder laws
 $\nu_j$ specified at primes $p\le j$ to precision $p^j$ and their
@@ -657,15 +805,18 @@ $s\ge12$ and the primitive null vectors just constructed justify
 the same local lower bounds for $2Q(z-z')$.
 
 \subsection{Uniform summability through the second limit}
-Let $\alpha=a^{-1}b$ be a rational frequency of additive order
-$q$. Write $2a=cA$ with $c\ge1$ integral and $A\in\LL$ primitive
+The minor arc estimate was allowed to depend on the cylinder
+density. We now need a bound independent of its precision. At
+height $H$ the Fourier norm on uniform residues will be
+$O_n(H^{-2n})$. Paying a density loss of order $H^2$ on top of
+this would leave the exponent $8-2n+2=0$ in the dyadic sum at
+$n=5$. We exploit the fact that rows of the kernel repeat.
+
+In this subsection $\alpha=a^{-1}b$ denotes a rational frequency,
+and $q$ is its additive order. Write $2a=cA$ with $c\ge1$ integral
+and $A\in\LL$ primitive
 as an integral four-tuple. Then $q\mid 2N(a)$ since
-$2\bar a b\in\LL$, so $q\le 2H^2$. Its two-primary part $q_2$
-satisfies $q_2\le2c^2$, more precisely $q_2\le2c_2^2$ where
-$c_2$ denotes the two-primary part of $c$. Indeed the sum of four
-squares of a primitive tuple has two-adic valuation at most two.
-With one or three odd entries it is odd, with two it is twice
-an odd number, and with four it is four modulo eight.
+$2\bar a b\in\LL$, so $q\le 2H^2$.
 
 On uniform residues the kernel
 $\e(\alpha\cdot h(\xi,\eta))$ only depends in its first variable
@@ -675,43 +826,52 @@ quotient, each with uniform probability, has norm
 $[\LL:K_\alpha]^{-n/2}\le 2^{n/2}H^{-2n}$. Indeed the distinct
 rows are orthogonal characters of the second group.
 
-\begin{lemma}
-For $\tau=\nu_j$ or $\nu$, the law of the first residue quotient
-$\xi\bmod K_\alpha^n$ has density at most $C_n3^{\omega(q)}c^2$
-relative to uniform probability there.
+\begin{lemma}[Density on the row quotient]\label{lem:row}
+For $\tau=\nu_j$ or $\nu$, the law of $\xi\bmod K_\alpha^n$
+has density at most $C_n3^{\omega(q)}c$ relative to uniform
+probability on this quotient.
 \end{lemma}
 \begin{proof}
-The quotient splits into local factors by the Chinese remainder
-theorem. At two use the full residue estimate, costing at most
-$2^{s+1}q_2\le2^{s+2}c_2^2$. At odd $p\mid q$, the inclusions
-$2\LL a\subseteq K_\alpha\subseteq\OO a$ give
-$K_{\alpha,p}=\LL_p a=p^h\LL_p A$ with $h=v_p(c)$.
-Let $e=v_p(q)$ and write $j'$ for the smaller of $e$ and
-the prescribed precision at $p$ (zero at an unrestricted prime,
-$e$ for the limiting law). For $j'>0$ the law modulo $p^e$
-is uniform conditioned on \eqref{eq:mask} at precision $p^{j'}$,
-by the equal counts. Its density costs at most $3p^{j'}$.
-If $h\ge j'$ this is already at most $3p^h$.
-
-Suppose $h<j'$ and choose a coset for the first quotient.
-Within that coset condition the uniform law further on
-$g=h(v,x)$ modulo $p^e$. Only unit values of $g$ need be considered.
-Choose $b\in\LL_p$ such that $L=2\re(A\bar g b)$ is a unit.
-Indeed $A$ is nonzero modulo $p$, right multiplication by $\bar g$
-is invertible, and the real-part pairing is nonsingular modulo $p$.
-For $t\in\Z_p$ translate $x$ by $p^h t\,v b A$. This preserves
-the coset since the increment belongs to $K_{\alpha,p}^n$.
-It preserves $g$ since $Q(v)=0$, so it permutes the finite fiber.
-Also
+First take the exact chart law $\nu$ and reduce modulo $q$.
+The case $q=1$ is immediate. By the Chinese remainder theorem
+the local vectors $v$ give a single vector, again called $v$,
+modulo $q$. We have $Q(v)=0$, and every point $x$ of the support
+satisfies
 \[
- Q(x+p^h t\,v b A)= Q(x)+p^h t\,L\pmod {p^e}.
+ Q(x)=0,\qquad g=h(v,x)\ \text{is a unit}.
 \]
-The identity follows by expanding the norm, using cyclic invariance
-of the real part and again $Q(v)=0$. Averaging over uniform $t$
-shows that the probability of the required norm congruence is at
-most $p^{-(j'-h)}$, including when $h=0$. Multiplying by the
-initial density bound costs at most $3p^h$. The product of the
-local estimates proves the lemma.
+A single translation argument works for the entire modulus,
+including its two-primary part.
+
+Fix a row, that is, a coset $S$ of $K_\alpha^n$ modulo $q$.
+We show that at most the fraction $2c/q$ of $S$ can satisfy
+the two displayed conditions. Since the four entries of $A$
+have greatest common divisor one, B\'ezout's identity gives
+$E\in\LL$ with $\re(AE)=1$. For each unit $g$ take
+$B_g=(\bar g)^{-1}E$ modulo $q$. For any admissible $x\in S$
+and integer $t$ set
+\[
+        x_t=x+ct\,v B_g A .
+\]
+The increment belongs to $K_\alpha^n$ because $cA=2a$ and
+$2\LL a\subseteq K_\alpha$. Nullity of $v$ gives
+$h(v,x_t)=g$. Expanding the norm and using cyclic invariance of
+the real part gives
+\[
+ Q(x_t)=2ct\,\re(\bar g B_g A)=2ct\pmod q.
+\]
+For $0\le t<\lceil q/(2c)\rceil$ these values are distinct.
+Thus $x_t$ determines $t$ and $g$, and subtracting the increment
+recovers $x$. This injection into $S$ proves the fraction bound.
+Multiplying by the full density bound $C_n3^{\omega(q)}q$ and
+absorbing the factor two proves the assertion for $\nu$.
+
+Finally, the finite cylinder law $\nu_j$ is obtained by adding to a
+sample from $\nu$ independent Haar noise in the kernel of reduction
+modulo $M_j=\prod_{p\le j}p^j$. Indeed the chart is uniform on its
+image at that precision, and the noise makes each lift uniform.
+Projection to the row quotient sends this convolution to an average
+of translates, which cannot increase the largest atom.
 \end{proof}
 
 Applying this lemma on the row side and the full residue bound on
@@ -720,8 +880,14 @@ the column side gives, for any $0\le\lambda\le\mu\otimes\tau$,
  |I_\alpha(t;\lambda)|\ll_{n,\epsilon}
  (1+|t|)^{-2n}H^{-2n+1+\epsilon}c.
 \]
-Indeed each side contributes the square root of its density bound
-by Cauchy--Schwarz, since the mass is at most one. Here
+Indeed average the density of $\lambda$ over the fibers of the
+row projection on one side and of reduction modulo $q$ on the other,
+retaining the real variable. Both conditional averages are bounded
+by one. Written as densities with respect to the corresponding
+uniform probabilities, they have squared $L^2$ norms at most the
+respective density bounds, since each has mass at most one. The
+operator bound therefore costs a factor at most
+$C_n 3^{\omega(q)}\sqrt{cq}\le C_n3^{\omega(q)}c\sqrt q$. Here
 $C^{\omega(q)}\ll_\epsilon q^\epsilon$ for each fixed $C$,
 by separating finitely many small primes. Use this estimate with
 $\epsilon/2$ since $q\le 2H^2$. The real transform uses Plancherel
@@ -735,7 +901,7 @@ $n\ge5$ and $0<\epsilon<1$.
 
 This proves the uniform bound needed to pass to the limiting
 Fourier identity. With the preceding minor-arc and local changes,
-the real-incidence, diagonal and density-point arguments are
+the real-incidence, diagonal and null-set removal arguments are
 exactly those of the general transfer.
 
 \paragraph{Which finite sets are asserted to work?}
@@ -756,28 +922,62 @@ One can check independence
 on the vector list using only the four integer components of
 $h(x,y)$. The thresholds in this assertion are ineffective.
 
-\paragraph{Scope.}
-The bounds concern finite sets. The proof does not give useful
-cardinality estimates. The quaternionic numerical bound uses
-the case of lines in Corollary 12 of \cite{shadow}. We prove that case in
-Theorem~\ref{thm:rank-one-cap}. For the asymptotic estimate
-alone one can instead use the weaker bound $O(n^2/4^n)$ of Korsky
-\cite[Lemma 2.1]{K}, by inner regularity and lifting a projective
-set to the unit sphere. For comparison with Euclidean transfer of
-measurable obstructions see Davies \cite{D}.
-The accompanying
-\href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
-checks denominator arithmetic, local chart identities, a projected
-residue bound, the cap integral and the geometric deduction for all
-$44+k$. The finite conclusion remains conditional in Lean. In particular,
-the analytic transfer and quaternionic cap inequality have yet to be
-fully formalized. Alexander Kolpakov directed the investigation.
-OpenAI Codex assisted with proof discovery, checks, formalization and writing.
+\clearpage
+\section*{Scope and formal verification}
+The numerical bound uses Theorem~\ref{thm:rank-one-cap}, a case of
+\cite[Corollary 12]{shadow}. The asymptotic estimate alone also follows
+from the weaker bound $O(n^2/4^n)$ of Korsky \cite[Lemma 2.1]{K},
+by inner regularity and lifting a projective set to the unit sphere.
+For related transfer results on Euclidean distances see Davies \cite{D}.
 
+In order five the
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/HurwitzEquality.lean}{Lean theorem \texttt{measurable\_transfer}}
+proves the following equality without a cap estimate. For a finite
+nonempty set $V\subset\LL^5\setminus\{0\}$ let $i(V)$ be the
+largest size of a subset with no orthogonal pair. Then
+\[
+ \inf_V i(V)/|V| =
+ \sup\{\sigma_S(E): E\subset S^{19}\text{ measurable, with no orthogonal pair}\},
+\]
+where $\sigma_S$ is uniform probability. A common random quaternionic
+isometry sends an expected $|V|\sigma_S(E)$ normalized vectors into $E$.
+Conversely the limiting argument works at any threshold above the
+supremum. Taking compact subsets and then adjoining all unit right
+multiples preserves independence, so the supremum equals $\alpha$.
+The vectors in $V$ are distinct, but some may represent the same line.
+Lean proves both limits, including Lemma~\ref{lem:row}, local positivity,
+\eqref{eq:real} for bounded marks and the recovery in Section~\ref{sec:recover}.
+
+\paragraph{Group parameters in the formalization.}
+In Section~\ref{sec:diag} use the coordinates of \eqref{eq:chart} with product
+\[
+       (z,t)(w,b)=(z+w,t+b+4\im h(z,w)).
+\]
+Bilinearity gives associativity, inversion is negation, and translations
+preserve product Haar probability. For $(V,T)=(z,t)(w,b)^{-1}$,
+\eqref{eq:heis} reads $h(X_p(z,t),X_p(w,b))=-2Q(V)-T$. In
+Section~\ref{sec:five} include the local units as a direct factor.
+The factors $\bar r,r'$ preserve the zero congruence, hence it
+depends only on the group difference.
+
+The theorem
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/HurwitzOrderFive.lean}{\texttt{quaternionic\_order\_five}}
+deduces the $52+k$ bound from one remaining hypothesis in Lean,
+the upper bound $5/256$ for compact independent families of lines in
+$\HH^5$. Appendix~\ref{sec:cap-proof} gives the mathematical proof.
+
+\paragraph{Contributions.}
+Alexander Kolpakov directed the investigation. OpenAI Codex assisted
+with proof discovery, checks and formalization, and drafted the text.
+
+\begingroup\small
 \begin{thebibliography}{9}
 \bibitem{D} J. Davies.
 \href{https://arxiv.org/abs/2610.12301}{Measurable obstructions for
 unmeasurable colourings} (2026).
+\bibitem{real44} A. Kolpakov.
+\href{https://hexagonmath.org/abs/2612.08623v1}{A finite counterexample
+to Borsuk's conjecture in dimension 44} (2026).
 \bibitem{K} S. Korsky.
 \href{https://hexagonmath.org/abs/2612.04156v1}{Quaternionic projections
 and the Borsuk number} (2026).
@@ -793,6 +993,7 @@ shadow bounds over real, complex and quaternionic spaces}, version 1.0 (2026), C
 \href{https://arxiv.org/abs/2612.36563}{Lower bounds for Borsuk numbers
 from complex and quaternionic projective caps} (2026).
 \end{thebibliography}
+\endgroup
 \clearpage
 \appendix
 \input{cap-proof}

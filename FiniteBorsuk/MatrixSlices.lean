@@ -131,15 +131,15 @@ theorem stage_from_slices {q t J d : ℕ} {c : ℝ}
       (∫ x in E, g (π (b,x)) ∂σ) ≤
         2 * Real.exp (-(c * ((svCount q t : ℝ) * cols q t))) * ∫ x, g (π (b,x)) ∂σ)
     (hinv : ∀ P : ProbabilityMeasure (Y × Bool), P.map Prod.fst = μ →
-      Integrable (pair K P) (spectral d) ∧ ∀ j,
+      Integrable (pair K P) (spectral d) → ∀ j,
         (∫ b, ∫ p, density P (π (b.1,p.1)) * density P (π (b.2,p.2))
           ∂κ ∂coupling ρ (η j)) =
           ∫ z, (cutoff d j).indicator (pair K P) z ∂spectral d) :
     Stage q t c := by
   have e := arcs.estimates (fun j r i => not_forbidden_self hI (hX j r i)) hminor hmajor
   refine stage_from_estimates hM hI hr L hX g hg e η 1 ρ hlocal hpos ?_
-  intro P hP
-  obtain ⟨hK, hformula⟩ := hinv P hP
+  intro P hP hK
+  have hformula := hinv P hP hK
   let F := fun z => density P (π z)
   let W := fun z => g (π z)
   let a := 2 * Real.exp (-(c * ((svCount q t : ℝ) * cols q t)))
