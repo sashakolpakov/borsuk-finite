@@ -1,0 +1,28 @@
+name: Verify Lean proofs
+on:
+  push:
+    branches: [main]
+    paths: ['**.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'check.py', '.github/workflows/lean.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B check.py
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+      - run: lake env lean AxiomAudit.lean

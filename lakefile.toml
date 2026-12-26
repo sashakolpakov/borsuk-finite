@@ -1,6 +1,6 @@
 name = "finite44"
 version = "0.1.0"
-defaultTargets = ["Reduction", "Quaternionic"]
+defaultTargets = ["FiniteBorsuk"]
 
 [[require]]
 name = "mathlib"

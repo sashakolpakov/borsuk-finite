@@ -23,6 +23,14 @@ and proves an unrestricted bound of 52 in dimension 44. The step that
 needs checking here is the transfer to finite sets with exact diameter
 edges. None of the drafts determines the first dimension of failure.
 
+## What the literature search found
+
+Read the [three mathematical reviews and priority search](audit/README.md).
+The proposed contribution in each case is a transfer to finite families
+with exact diameter edges. The search found no previous proof of these
+finite conclusions. It cannot certify priority. The matrix
+draft was written within days of Korsky's preprint. The reviews are AI-assisted.
+
 ## How to check the arguments
 
 Start with the scalar paper for the simplest transfer proof. Then
@@ -73,18 +81,27 @@ lake env lean AxiomAudit.lean
 local formulas on deterministic samples at all primes through 31.
 These calculations do not establish the limiting arguments.
 
-[Reduction.lean](Reduction.lean) proves the real projector distance
-formula, the embedding into Euclidean 44-space, the strict numerical
-cap comparison, and the deduction of the 46-part lower bound from
-an explicit finite approximation hypothesis.
-[Quaternionic.lean](Quaternionic.lean) proves the corresponding
-52-part deduction for five-dimensional quaternionic vectors, including
-the metric and dimension arguments. Its hypothesis asks for a nonempty
-finite family of nonzero vectors for every positive $\varepsilon$,
-with independence ratio below $5/256+\varepsilon$.
-The audit prints both hypotheses and the axioms used. The analytic
-transfer and cap proofs are written mathematics. The full theorems
-have not been machine checked or peer reviewed.
+## What Lean proves
+
+The entry point is [FiniteBorsuk.lean](FiniteBorsuk.lean).
+[AxiomAudit.lean](AxiomAudit.lean) prints the signatures of the conditional
+results and checks every theorem declaration imported from this project
+and the vendored cap library against an allowlist of propositional
+extensionality, classical choice and quotient soundness. Hypotheses are
+visible in theorem types, so a clean axiom audit does not discharge them.
+
+| Part | Machine checked | Remaining work |
+| --- | --- | --- |
+| Shared transfer | [Exact torus count](FiniteBorsuk/Torus.lean), [marked samples](FiniteBorsuk/Marked.lean), [two weak limits and dominated convergence](FiniteBorsuk/Transfer.lean), [uniform control of all independent sublists](FiniteBorsuk/Incidence.lean) under the stated estimates | Construct the actual lattice samples, prove equidistribution, bound the frequency integrals through both limits, and identify them with real incidence |
+| [Real proof](audit/real.md) | [Local frames](FiniteBorsuk/RealPadic.lean), [positive local mass](FiniteBorsuk/RealHaar.lean), [translation continuity](FiniteBorsuk/RealSlices.lean), [finite character inversion](FiniteBorsuk/RealCharacters.lean), [zero incidence and the real order-nine cap](FiniteBorsuk/DoubleCap.lean), [conditional conclusion](FiniteBorsuk/RealApplication.lean) | Prove the estimates and the inversion formula for the actual real samples. The general rational-line theorem also needs the distinct-line argument. |
+| [Quaternionic proof](audit/quaternionic.md) | [Denominators](FiniteBorsuk/Hurwitz.lean), [Dirichlet approximation](FiniteBorsuk/HurwitzApprox.lean), [local frames](FiniteBorsuk/HurwitzFive.lean), [residue density bound](FiniteBorsuk/HurwitzDensity.lean), [cap integral](FiniteBorsuk/CapIntegrals.lean) | Complete the local and analytic estimates and prove the quaternionic projective cap inequality. Evaluating the integral alone does not imply the inequality. |
+| Both projector families | [Real embedding](Reduction.lean), [quaternionic embedding](Quaternionic.lean), [extra dimensions and colors](FiniteBorsuk/AugmentGeometry.lean), [conditional conclusions for all k](FiniteBorsuk/AugmentApplications.lean) | Produce finite lists satisfying the analytic hypotheses |
+| [Matrix proof](audit/matrices.md) | [Null chart](FiniteBorsuk/MatrixChart.lean), [residue Fourier estimate](FiniteBorsuk/MatrixFourier.lean), [determinant estimate](FiniteBorsuk/MatrixDecay.lean), [weighted transfer](FiniteBorsuk/MatrixTransfer.lean), [metric reduction](FiniteBorsuk/Matrix.lean), [conditional growth for all sufficiently large dimensions](FiniteBorsuk/MatrixGrowth.lean) | Instantiate the analytic transfer and Gaussian bound and supply the matrix family, including the external singular-value theorem |
+
+The real argument uses an adapted [subset of LeanShadow](third_party/LeanShadow/README.md)
+under its Apache 2.0 license. This verifies the needed real cap theorem by
+a different proof from the shared appendix. No such library is assumed for
+the other two arguments.
 
 To rebuild the PDFs, keep the shared appendix alongside both sources.
 

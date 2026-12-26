@@ -1,4 +1,4 @@
-import Quaternionic
+import FiniteBorsuk
 
 #print Finite44.Counterexample
 #check Finite44.reduction_of_approximation
@@ -16,3 +16,65 @@ import Quaternionic
 #print axioms Finite44.Quaternionic.reduction_nat
 #print axioms Finite44.Quaternionic.reduction
 #print axioms Finite44.Quaternionic.reduction_of_approximation
+
+open FiniteBorsuk
+
+#print Augment.Obstruction
+#print axioms Augment.augment
+#print axioms Torus.count
+#print axioms Transfer.two_limits
+#print axioms Transfer.finite_bound
+#print axioms Transfer.Inputs.proportion
+#check Transfer.real_augmented_from_estimates
+#check Transfer.quaternionic_augmented_from_estimates
+#print axioms Transfer.real_augmented_from_estimates
+#print axioms Transfer.quaternionic_augmented_from_estimates
+
+#print axioms ShadowVerification.DoubleCap.double_cap_bound
+#print axioms RealCap.strict
+#print axioms RealCap.radial_bound
+#print axioms RealTransfer.exists_system
+#print axioms RealTransfer.System.neighborhood_mass
+#print axioms RealTransfer.System.Mark.zero_on_slices
+#print axioms RealTransfer.System.Mark.character_sum
+#print axioms RealTransfer.System.Inversion.bound
+#check RealTransfer.System.real_from_inversion
+#print axioms RealTransfer.System.real_from_inversion
+
+#print axioms quaternionicCap
+#print axioms Hurwitz.dirichlet
+#print axioms Hurwitz.order_bound
+#print axioms Hurwitz.Chart.local_input_ge_five
+#print axioms Hurwitz.Chart.density_bound
+
+#print axioms MatrixChart.Coord.firstOrder_surjective
+#print axioms MatrixModel.determinant_lower
+#print axioms MatrixModel.residue_operator_bound
+#print axioms Transfer.weighted_proportion
+#check MatrixModel.stage_from_estimates
+#print axioms MatrixModel.stage_from_estimates
+#print MatrixModel.Stage
+#check MatrixModel.asymptotic
+#print axioms MatrixModel.asymptotic
+
+/- A successful audit says which axioms the checked proofs depend on.
+   A hypothesis of a conditional theorem is not an axiom. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let modules := env.header.moduleNames
+  let mut total : Nat := 0
+  let mut lib : Nat := 0
+  for (n, info) in env.constants do
+    unless info.isTheorem || info.isAxiom do continue
+    let some idx := env.getModuleIdxFor? n | continue
+    let mod := modules[idx.toNat]!
+    let vendor := Name.isPrefixOf `LeanShadow mod
+    unless vendor || Name.isPrefixOf `FiniteBorsuk mod ||
+      mod == `Reduction || mod == `Quaternionic do continue
+    for ax in ← Lean.collectAxioms n do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "{n} uses unexpected axiom {ax}"
+    if vendor then lib := lib + 1 else total := total + 1
+  unless total > 0 && lib > 0 do throwError "Missing declarations"
+  logInfo m!"Axiom audit passed for {total} project and {lib} LeanShadow theorem declarations."
