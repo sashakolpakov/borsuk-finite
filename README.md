@@ -20,9 +20,9 @@ The [complex projective draft](complex.pdf) gives
 $b_{\mathrm{fin}}(48+k)\ge65+k$ using Gaussian integers.
 This proof is mathematical and has no Lean verification yet.
 The [lower-dimensional investigations](research/README.md)
-give colorings and bounds on independent sets in several families.
-The smallest dimension with a counterexample in this repository
-remains 44.
+include [57,600 explicit points in dimension 42](research/e8_pair.md).
+Whether they require at least 44 colors is open. The smallest dimension
+with a counterexample in this repository remains 44.
 
 The separate real projector paper, proving a 46-part lower bound,
 appeared on Hexagon on 26 December 2026.

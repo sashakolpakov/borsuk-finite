@@ -11,6 +11,20 @@ of failure remains 44, where the [Lean theorem](../FiniteBorsuk/Finite52.lean)
 gives 52 parts. The new complex paper and the arguments in this directory
 are research drafts with separate checks. They are outside the Lean proof.
 
+## Finite searches below dimension 44
+
+The [pair of $E_8$ roots](e8_pair.md) gives 57,600 explicit points
+of affine dimension 42. Whether they require 44 colors remains open.
+A [verified independent set](e8_independent.txt) has size 1,338.
+The [matching](e8_pair.py) and [extension check](e8_extension.cpp)
+prove an upper bound of 1,338 for independent sets containing 59
+specified vertices. See also the
+[three-point relaxation](e8_moments.md).
+
+The [finite character search](finite_scan.md) covers 6,636 trials
+at dimensions 4 through 43, including 168 at dimension 30. Every
+sampled example in that search admits at most $d+1$ colors.
+
 ## Which findings are upper bounds?
 
 Join a pair when its distance is the diameter. A coloring with at most
@@ -85,7 +99,7 @@ python3 -B research/balanced_caps.py
 python3 -B research/balanced_independent.py
 ~~~
 
-The remaining check uses Arb ball arithmetic through
+The balanced-section check uses Arb ball arithmetic through
 [python-flint](https://pypi.org/project/python-flint/0.9.0/). It runs
 the quadrature and spectral tail checks internally, with one thread.
 
