@@ -1,0 +1,16 @@
+{
+  "commit": "a8cb74dae4ceedfe35a20eb86a3a433ecd490498",
+  "identifier": "2612.08623",
+  "pdf": "https://hexagonmath.org/pdf/2612.08623v1",
+  "proofCommit": "ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe",
+  "publishedPdfSHA256": "6b644046eee5402fcfe0aa16173bf5c8eb93a404e1a1c59f9e0df77957e6fe1a",
+  "receivedAt": "2026-12-26 19:43:20",
+  "record": "https://hexagonmath.org/abs/2612.08623v1",
+  "repository": "https://github.com/sashakolpakov/borsuk-finite",
+  "source": "https://hexagonmath.org/src/2612.08623v1",
+  "sourceTreeSha256": "8cee348e1e26058d72a76355f558dc84986a5a0cf2ee325dfb8ea470e552cc56",
+  "status": "published",
+  "texSHA256": "cd717b559ee940791d3bef3fd0795749902d5f0dbcdf3a341ad35b4d70e217a7",
+  "title": "A finite counterexample to Borsuk's conjecture in dimension 44",
+  "versionId": "2612.08623v1"
+}

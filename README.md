@@ -11,11 +11,18 @@ The proof in dimension 44 is an existence proof. It gives no usable
 point count. The stronger quaternionic estimate and the asymptotic
 estimate below are research drafts with partial Lean proofs.
 
-Drafts dated 26 December 2026. Here $b_{\mathrm{fin}}(d)$
+The real projector paper appeared on Hexagon on 26 December 2026.
+Read [the paper](https://hexagonmath.org/abs/2612.08623v1) or download
+the [published PDF](https://hexagonmath.org/pdf/2612.08623v1) and
+[TeX source](https://hexagonmath.org/src/2612.08623v1).
+The [publication record](audit/finite44-hexagon.json) identifies the
+submitted revision and file hashes.
+
+Here $b_{\mathrm{fin}}(d)$
 is the largest number of parts of strictly smaller diameter needed
 by a finite set of positive diameter in Euclidean dimension $d$.
 
-| Manuscript | Result in the draft | What the proof uses |
+| Manuscript | Result | What the proof uses |
 | --- | --- | --- |
 | [Real projectors](finite44.pdf) · [source](finite44.tex) | $b_{\mathrm{fin}}(44+k)\ge46+k$. For $n\ge7$, distinct rational lines in $\mathbb R^n$ attain the measurable independence ratio in the limit | A separate scalar proof, with no quaternionic approximation step |
 | [Quaternionic projectors](quaternionic.pdf) · [source](quaternionic.tex) | $b_{\mathrm{fin}}(44+k)\ge52+k$ for every integer $k\ge0$ | Orthogonality of lines in $\mathbb H^5$, the Hurwitz order and a projective cap bound proved in the appendix |
@@ -28,7 +35,7 @@ of points from a compact example can lose that obstruction.
 finite dimension-63 construction from the compact dimension-9 example
 and proves an unrestricted bound of 52 in dimension 44. The step that
 needs checking here is the transfer to finite sets with exact diameter
-edges. None of the drafts determines the first dimension of failure.
+edges. None of the papers determines the first dimension of failure.
 
 ## What the literature search found
 
@@ -165,6 +172,9 @@ the other two arguments.
 ## Rebuilding the manuscripts
 
 Keep the shared appendix alongside both projective papers.
+For the single-file Hexagon source of [version 1](https://github.com/sashakolpakov/borsuk-finite/tree/a8cb74dae4ceedfe35a20eb86a3a433ecd490498), replace the line
+`\input{cap-proof}` in `finite44.tex` with the contents of `cap-proof.tex`,
+using a single trailing newline.
 
 ~~~sh
 for paper in finite44 quaternionic matrices
