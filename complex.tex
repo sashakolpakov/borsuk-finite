@@ -1,0 +1,720 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164967}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newtheorem*{mainthm}{Theorem}
+\title{\bfseries Finite Borsuk bounds from Gaussian integer lines}
+\author{Alexander Kolpakov}
+\date{Research draft \quad 26 December 2026}
+\hypersetup{pdftitle={Finite Borsuk bounds from Gaussian integer lines},pdfauthor={Alexander Kolpakov}}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+For every $n\ge5$ we prove that a finite subset of real Euclidean
+space of dimension $n^2-1$ can require at least $2^{n-1}+1$ parts
+of strictly smaller diameter. In particular, some finite set in
+dimension 48 requires at least 65 parts. We show that finite graphs
+of orthogonality on lines with Gaussian integer representatives recover
+both the measurable independence ratio of complex projective space
+and the least number of measurable independent sets covering almost
+all lines. The key estimate uses separate
+quotients by a Gaussian denominator and its conjugate. The cost of
+both residue densities then depends on the common integer factor
+of the denominator, which is small enough on average to treat order
+five. The final extra color follows from rigidity at the cap bound.
+\end{abstract}
+
+\section*{Statement and method}
+Use the Hermitian product $h(x,y)=\sum_i\bar x_i y_i$ and
+$Q(x)=h(x,x)$ on $\mathbb C^n$. Join two lines of $\mathbb{CP}^{n-1}$
+when they are orthogonal. A family containing no joined pair is
+independent. Let $\sigma$ be invariant probability on the
+lines and $\chi_*$ the least number of measurable independent sets
+covering almost all lines. A finite list may repeat a line, and each
+occurrence counts separately. The independent proportion is the
+largest fraction of the list that is independent. Write $b_{\rm fin}(D)$ for the largest
+number of pieces of strictly smaller diameter required by a finite set
+of positive diameter in $\mathbb R^D$.
+
+\begin{mainthm}
+For $n\ge5$ the infimum of independent proportions of nonempty finite lists is $2^{1-n}$. The supremum of
+the chromatic numbers of finite induced subgraphs equals $\chi_*$,
+and $\chi_*\ge2^{n-1}+1$. Both extremal values over finite
+configurations are unchanged if all lines must have representatives in
+$\mathbb Z[i]^n$. Consequently, for every integer $k\ge0$,
+\[
+ b_{\rm fin}(n^2-1+k)\ge 2^{n-1}+1+k .
+\]
+
+\end{mainthm}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Lines & Real dimension & Independence infimum & Parts forced \\
+\midrule
+$\mathbb{CP}^4$ & 24 & $1/16$ & 17 \\
+$\mathbb{CP}^5$ & 35 & $1/32$ & 33 \\
+$\mathbb{CP}^6$ & 48 & $1/64$ & 65 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two numerical bounds are weaker than the simplex bound.
+The last gives $b_{\rm fin}(48+k)\ge65+k$, improving the
+$56+k$ obtained there by adding $4+k$ points to the
+quaternionic order-five example in~\cite{quat}.
+Glazyrin~\cite{glazyrin} gives the corresponding projective cap bounds
+for the unrestricted problem. A finite net alone can lose all the
+orthogonal pairs responsible for the diameter.
+
+\paragraph{Why two limits?}
+Our proof follows the two successive limits of~\cite{real44,quat}.
+We first sample Gaussian integer vectors in an annulus with fixed
+congruence conditions. Fourier inversion detects a pair of orthogonal
+vectors by two simultaneous integer equations. The second limit
+increases the precision of the congruences. It forces orthogonality
+to be rare within almost every arithmetic slice of any limiting
+independent family. The general estimate in~\cite{quat} requires
+$n\ge13$ over $\mathbb C$. Section~3 improves this by exploiting
+the two ideals attached to each frequency. We include the cap
+argument and equality case in Section~6 for completeness.
+
+Let $\alpha_{\rm ind}$ be the supremum of the measures of measurable independent
+sets. A common Haar unitary sends any finite list into a conull cover
+almost surely, and the expected proportion in a given measurable set
+is its measure. This gives the upper bound $\chi_*$ on finite chromatic
+numbers and the lower bound $\alpha_{\rm ind}$ on finite independent proportions.
+Open independent caps cover the compact space, so $\chi_*$ is finite.
+We first prove the reverse bounds without using the cap theorem.
+
+\section{A Fourier identity with fixed congruences}
+
+Put $\mathcal O=\mathbb Z[i]$, $d=2n$, and
+$\widehat{\mathcal O}=\prod_p\mathcal O_p$ with
+$\mathcal O_p=\mathbb Z_p[i]=\mathbb Z_p\oplus i\mathbb Z_p$.
+Conjugation and multiplication use $i^2=-1$ also at split primes.
+Write $e(s)=\exp(2\pi i s)$ and $t\cdot z=\operatorname{Re}(\bar t z)$.
+For a rational frequency $\alpha\in\mathbb Q(i)/\mathcal O$ of
+additive order $q$, evaluate $e(\alpha\cdot h(\xi,\eta))$ using
+residues modulo $q$.
+
+Take the annulus $A=\{x:1/2\le |x|\le1\}$ with normalized volume
+$\mu$. For a cylinder of positive Haar probability $C\subset
+\widehat{\mathcal O}^{\,n}$ defined by finitely many congruences, let
+$\rho$ be its probability and $\tau$ the conditional Haar law.
+List all $x\in\mathcal O^n$ with $x/N\in A$ and $x\in C$. Give each
+$(x/N,x)$ mass $(\rho |A|N^d)^{-1}$, where $|A|$ is volume. These
+measures converge weakly to $\mu\otimes\tau$. Indeed, tests depending on
+a fixed residue reduce to translated Riemann sums after taking a common
+modulus. The annulus boundary is null and these tests are uniformly dense
+among continuous functions by compactness.
+
+For any independent sublists the retained measures $\lambda_N$
+therefore admit subsequential weak limits
+$\lambda=f(\mu\otimes\tau)$ with $0\le f\le1$. Define
+\[
+ I_\alpha(t;\lambda)=\iint e\big(t\cdot h(u,v)+
+ \alpha\cdot h(\xi,\eta)\big)\,d\lambda(u,\xi)d\lambda(v,\eta).
+\]
+We claim absolute convergence and the identity
+\[
+ \sum_{\alpha\in\mathbb Q(i)/\mathcal O}
+ \int_{\mathbb C} I_\alpha(t;\lambda)\,dt=0. \tag{1}
+\]
+Here $dt$ is two-dimensional Lebesgue measure. For the retained
+vectors put
+\[
+ S_N(\theta)=(\rho |A|N^d)^{-2}
+ \sum_{x,y}e(\theta\cdot h(x,y)).
+\]
+Every $h(x,y)$ is a nonzero Gaussian integer, including on the diagonal.
+Thus $N^4\int_{\mathbb C/\mathcal O} S_N=0$ by character orthogonality,
+and $S_N(\alpha+t/N^2)=I_\alpha(t;\lambda_N)$.
+
+\subsection*{Approximation and sampling}
+
+Write $\alpha=b/a$ in lowest terms in the Euclidean ring $\mathcal O$,
+with $a\ne0$. Its height $H=|a|$ is well-defined since the ideal
+$\{x\in\mathcal O:x\alpha\in\mathcal O\}$ equals $a\mathcal O$.
+There are $O(R^4)$ frequencies of height $R\le H<2R$ for $R\ge1$,
+since there are $O(R^2)$ denominators and $|a|^2$ numerators modulo $a$.
+Every $\theta$ has a representation $\alpha+\beta$ modulo $\mathcal O$
+with $H\le2N$ and $|\beta|\le2/(NH)$. Indeed, place the $(N+1)^2$
+points $x\theta$ for $x\in\mathbb Z[i]\cap[0,N]^2$ into $N^2$ equal grid squares modulo $\mathcal O$.
+Subtract two in the same square and cancel any common factor of
+numerator and denominator.
+
+For any such representation set $W=H(1+N^2|\beta|)\le4N$.
+For $x\in\mathcal O\cap[-N,N]^2$, at most $O((N/W)^2)$ values of
+$x$ give $x\theta$ in any one grid square. To see this, choose lifts and
+record $b_x=x\alpha-\lfloor x\theta\rfloor=\{x\theta\}-x\beta$
+using both real coordinates. Distinct values are separated by $1/H$
+since they lie in $a^{-1}\mathcal O$, and their diameter in one
+square is at most $2/N+4N|\beta|\le12/H$. Thus only $O(1)$ occur.
+For the same value, distinct inputs are separated by $H$, and
+$|x-x'|(1+N^2|\beta|)\le6N$. Packing disks proves the claim.
+
+For a trigonometric polynomial $P$ with frequencies in $[-N,N]^2$,
+the sum of $\sup |P|^2$ over the squares is $O(N^2)\|P\|_2^2$.
+Apply the one-dimensional inequality
+$\sup_I |g|^2\le 2N\int_I|g|^2+2N^{-1}\int_I|g'|^2$ on intervals
+of length $1/N$ in each variable, then use Parseval, including the
+mixed derivative. The inequality follows by integrating the derivative
+from a point where $|g|^2$ is at most its average.
+Since $\theta\cdot(\bar x y)=(x\theta)\cdot y$, this sampling bound
+and the preceding occupancy estimate give operator norm $O(N^2/W)$
+on counting $\ell^2$ for the one-coordinate exponential matrix.
+Taking its $n$-fold tensor power and using Cauchy–Schwarz on indicators
+of the retained vectors gives
+\[
+ |S_N(\alpha+\beta)|\ll_{n,\rho} W^{-n}.
+\]
+
+For fixed $B$ the boxes $H\le B$, $|t|=N^2|\beta|\le B$ about distinct
+rational frequencies are disjoint for large $N$, and satisfy the
+approximation conditions then. Weak convergence gives the limit
+on each such box after the change of variables. Outside their union,
+cover by all admissible approximations. The absolute contribution to
+$N^4\int S_N$ is bounded by the corresponding tail of the convergent
+majorant
+\[
+ C_{n,\rho}\sum_{R=1,2,4,\ldots} R^{4-n}
+ \int_{\mathbb C}(1+|t|)^{-n}\,dt .
+\]
+The same estimates hold for the limiting terms by fixing $\alpha,t$
+first. Letting $B\to\infty$ proves (1).
+
+\section{Uniform local charts}
+
+At each prime choose $u,v\in\mathbb Z_p^n$ with
+$u\cdot u=v\cdot v=0$ and $u\cdot v=1$ for the scalar dot product.
+Their span has invertible Gram matrix, hence its orthogonal complement
+$L_p$ is a free unimodular summand of rank $n-2$. We need a primitive
+zero of $Q$ on $Z_p=L_p\oplus iL_p$, of scalar rank $s=2(n-2)\ge6$.
+Here primitive means nonzero modulo $p$.
+
+\begin{itemize}
+\item For odd $p$, solve $a^2+b^2=-1$ in $\mathbb Z_p$. The two sets of
+  residues $a^2$ and $-1-b^2$ each have $(p+1)/2$ elements, and at
+  a solution some partial derivative is a unit, allowing successive
+  lifting. Use $u=(1,a,b,0,\ldots)$, $v=e_1-u/2$.
+  The vector $(0,-b,a,1,0,\ldots)$ is a primitive zero in $L_p$.
+\item At two lift $1+t+2t^2=0$ from its simple root modulo two and put
+  $b=1+4t$, so $b^2=-7$. Set
+  $u=(b,1,1,1,2,0,\ldots)$ and
+  $v=(e_1+e_5)/(b+2)-u/(b+2)^2$. The denominator is odd and
+  substitution gives the required Gram matrix. For $w=e_2-e_3$ and
+  $y=e_2-e_4$ in $L_2$, the vector $w+2ty+iw$ is primitive in
+  $Z_2$ with norm form $4(1+t+2t^2)=0$.
+
+\end{itemize}
+
+Take independent uniform $z\in Z_p$, $t\in i\mathbb Z_p$ and
+$r\in\mathcal O_p^\times$. Put
+\[
+ X(z,t)=u+2z+v(t-2Q(z)),\qquad Y(z,t,r)=X(z,t)r .
+\]
+Expansion gives $h(v,Y)=r$, $Q(Y)=0$, and
+\[
+ h(X(z,t),X(w,b))=-2Q(z-w)+b-t+
+ 4\operatorname{Im}h(z,w), \tag{2}
+\]
+where $\operatorname{Im}$ denotes the pure imaginary term.
+A Gaussian residue is a unit exactly when its norm is a scalar unit,
+by the inverse formula and multiplicativity of the norm. The fraction of
+units is at least $1/3$ at every precision. At odd $p$ the norm has
+at most $2p$ zeros modulo $p$ by fixing one coordinate, and at two
+exactly half the residues have odd norm.
+
+Modulo $p^j$, $Y$ determines $r$ and thus $X$, whose complementary
+part determines $2z$ and whose $v$ coefficient determines $t$.
+At odd primes these determine the parameters. At two $z$ is determined
+modulo $2^{j-1}$, which determines $2Q(z)$ modulo $2^j$.
+Thus the image law is uniform, with one lift per point at odd primes
+and $2^s$ lifts at two in the parameter space modulo $p^j$.
+The image has at least $p^{(d-1)j}/3$ points at odd primes and
+$2^{(d-1)j-s-1}$ points at two.
+
+Let $\nu$ be the product of the image laws on the full local rings.
+Set $M_j=\prod_{p\le j}p^j$. For $C_j$ take the cylinder of the
+image modulo $M_j$ and let $\nu_j$ be conditional Haar probability.
+It is the convolution of $\nu$ with Haar probability on the kernel
+of reduction modulo $M_j$, since both laws are uniform on the image
+there and convolution gives uniform lifts. In particular $\nu_j\to\nu$
+weakly. By the image sizes and the Chinese remainder theorem the
+density of $\nu$ modulo $q$ relative to uniform is bounded by
+\[
+ 2^s 3^{\omega(q)}q, \tag{3}
+\]
+where $\omega(q)$ counts distinct prime divisors.
+
+\section{Two Gaussian quotients and the second limit}
+
+For each $j$ take a sublist limit
+$\lambda_j=f_j(\mu\otimes\nu_j)$ from Section 1.
+Along a subsequence in $j$ these converge weakly to
+$\lambda=f(\mu\otimes\nu)$ with $0\le f\le1$. To pass (1) to
+$\lambda$ we need an estimate uniform in $j$.
+
+Write $a=cA_0$ with $c=\gcd(|\operatorname{Re}a|,|\operatorname{Im}a|)$.
+The additive order $q$ of $b/a$ is the least positive integer in
+$a\mathcal O$, hence $q=H^2/c$. Indeed $q/a=q\bar a/H^2$ must
+be integral in both coordinates and $c\mid H^2$.
+The row and column periods of the residue kernel are
+$a\mathcal O^n$ and $\bar a\mathcal O^n$, respectively. In one
+coordinate this follows from $(x\alpha)\cdot y$ and
+$x\cdot(y\bar\alpha)$. On the resulting two quotients with
+uniform probability the operator has norm $H^{-n}$. There are
+$H^{2n}$ distinct rows, orthogonal as characters of the column group.
+
+\paragraph{Density bound.} On each quotient the projected law of $\nu$ or
+$\nu_j$ has density at most $2^{s+1}3^{\omega(q)}c$ relative to
+uniform probability.
+
+To prove this for $\nu$, fix either $a'=a$ or $a'=\bar a$, and a
+coset $S$ of $(a'\mathcal O)^n$ modulo $q$. The case $q=1$ is
+immediate. Combine the local scalar vectors $v$ modulo $q$.
+Every supported $x\in S$ has $Q(x)=0$ and $g=h(v,x)$ a unit
+modulo $q$. Choose $E\in\mathcal O$ with
+$\operatorname{Re}((a'/c)E)=1$ by Bézout. With
+$B_g=(\bar g)^{-1}E$ put
+\[
+ x_t=x+t\,vB_g a',\qquad 0\le t<\lceil q/(2c)\rceil .
+\]
+These points stay in $S$. Since $Q(v)=0$ we have
+$h(v,x_t)=g$ and $Q(x_t)=2ct\pmod q$. These last residues are
+distinct, so $x_t$ determines $t,g$ and then $x$. Thus the supported
+fraction of $S$ is at most $2c/q$. Multiplying by (3) proves the
+claim. Projecting the convolution for $\nu_j$ averages translates of
+the projected law, preserving the upper bound.
+
+On $L^2(\mu)$ the real kernel $e(t\cdot h(u,v))$ has norm
+$O_n((1+|t|)^{-n})$. For $|t|\ge1$ this is Plancherel on
+$\mathbb R^{2n}$ after extending by zero and scaling by the map
+$u\mapsto ut$. For smaller $t$ use the trivial bound. Average each
+mark $f_j$ over the appropriate residue fibers and transfer the two
+quotient laws to uniform probability. More explicitly, for each side
+write $d$ for the projected density and $g$ for the conditional mark.
+The function $g\sqrt d$ has $L^2$ norm at most one since $0\le g\le1$
+and the density integrates to one. The remaining factor $\sqrt d$
+on that side of the operator costs at most the square root of the
+density bound. Taking the tensor product with the real kernel gives
+\[
+ |I_\alpha(t;\lambda_j)|\ll_{n,\varepsilon}
+ (1+|t|)^{-n} H^{-n+\varepsilon}c . \tag{4}
+\]
+Here $3^{\omega(q)}\ll_\varepsilon H^\varepsilon$, since
+$q\le H^2$ and $3\le p^{\varepsilon/2}$ except at finitely many primes.
+
+For $R\le H<2R$, the number of denominators of content $c$ is
+$O((R/c)^2)$ for $1\le c\le2R$, by counting $a/c$.
+Each gives $O(R^2)$ numerators modulo $a$. Consequently
+\[
+ \sum_{R\le H<2R}c\ll R^4\sum_{1\le c\le2R}\frac1c
+ \ll R^4\log(2R).
+\]
+Choose $0<\varepsilon<n-4$. Then (4) is absolutely summable and
+integrable, uniformly in $j$, by dyadic summation. For fixed
+$\alpha,t$ the integrand defining $I_\alpha$ is continuous on the
+compact product. Weak convergence and dominated convergence give
+(1) for $\lambda$.
+
+\section{From the Fourier sum to the same arithmetic parameter}
+
+Let $\kappa$ be the law of a uniformly random ordered orthonormal pair
+in $\mathbb C^n$, multiplied by two independent radii of density
+$r^{d-3}/J_{d-3}$ on $[1/2,1]$, with $J_i=\int_{1/2}^1 r^i\,dr$.
+Each marginal has bounded density relative to $\mu$. For $g_1,g_2$
+in $L^2(\mu)$ we have
+\[
+ \int_{\mathbb C}\iint e(t\cdot h(u,v))g_1(u)g_2(v)
+ \,d\mu(u)d\mu(v)\,dt
+ =C_A\int g_1(u)g_2(v)\,d\kappa(u,v),\qquad
+ C_A=\frac{|S^{d-3}|J_{d-3}^2}{|A|J_{d-1}}>0 . \tag{5}
+\]
+Here $|S^i|$ denotes the area of the real unit $i$-sphere.
+For continuous marks write $u=r a$ with $a$ unit, and $v=aw+y$
+with $y\in a^\perp$. The image under $h$ has density at $z\in\mathbb C$
+given by
+\[
+ \int_A \frac{g_1(u)}{|A|r^2}
+ \int_{a^\perp}(\mathbf 1_A g_2)(az/r+y)\,dy\,d\mu(u).
+\]
+Indeed $h(u,v)=rw$. This density is continuous at zero by dominated
+convergence since $r\ge1/2$, $|y|\le1$ on the support, and the two
+boundary spheres in $a^\perp$ are null. Polar integration at zero
+gives the right side of (5). The real kernel bound from Section 3
+gives an integrable Fourier transform, proving (5) by inversion.
+Both sides are continuous bilinear forms on $L^2(\mu)$, giving the
+general case by density.
+
+In (1) for $\lambda$ retain the frequencies of order dividing $M_j$.
+Summing their characters gives $M_j^2\mathbf 1_{h(\xi,\eta)=0\bmod M_j}$.
+Applying (5) to marks integrated separately over each residue class
+modulo $M_j$, then dividing by $C_A$, gives
+\[
+ \lim_{j\to\infty}\int f(u,\xi)f(v,\eta) M_j^2
+ \mathbf 1_{h(\xi,\eta)=0\bmod M_j}\,
+ d\kappa(u,v)d\nu(\xi)d\nu(\eta)=0. \tag{6}
+\]
+Absolute convergence justifies these partial sums, which are
+nonnegative after regrouping.
+
+Fix an integer $l\ge3$ and take $j>2l+6$. In the parameter law at
+each $p\le j$ the two units $r,r'$ cancel from the zero test for $h$.
+If $p\le l$, additionally impose $r'\equiv r\pmod{p^l}$. For either
+fixed endpoint this multiplies the local mass by
+$| (\mathcal O_p/p^l\mathcal O_p)^\times|^{-1}$, a fixed positive
+number. Given $z,t,w$ the imaginary part of (2) determines $b$ modulo
+$p^j$ with probability $p^{-j}$, and likewise with the roles reversed.
+Thus after integrating that variable the remaining local kernel is
+\[
+ p^j\mathbf 1_{2Q(w-z)=0\bmod p^j}.
+\]
+Any further restriction on $w-z$ has constant row and column masses by
+translation invariance. We choose restrictions whose product mass has a
+positive lower bound depending only on $l,n$.
+
+At odd $p$ set $k=l$ if $p\le l$ and $k=0$ otherwise. Require
+$w-z=p^k a$ with $a$ primitive. Let $N_p$ count the nonzero zeros
+of $Q$ on $Z_p/pZ_p$. Each has $p^{s-1}$ lifts through each further
+power of $p$ by unimodularity and its nonzero gradient. Thus, apart
+from the unit factor, the row and column mass is
+\[
+ p^{j-sk}\frac{N_p}{p^s}p^{-(j-2k-1)}
+ =p^{(2-s)k}\frac{N_p}{p^{s-1}} .
+\]
+All $N_p$ are positive by Section 2. Also
+$|N_p+1-p^{s-1}|\le p^{s/2}$. Indeed, count all zeros by averaging
+the $p$ additive characters. Diagonalizing the form, each nontrivial
+character contributes a product of $s$ sums of absolute value
+$\sqrt p$, as seen by squaring the modulus and changing variables to
+the sum and difference. Thus $N_p/p^{s-1}=1+O(p^{1-s/2})$. Even
+at $s=6$ the errors are summable, so the product for $p>l$ is bounded
+away from zero.
+
+At two require $w-z=2^l a$ and $a\equiv a_0\pmod8$ for the primitive
+zero $a_0$ in Section 2. Then $Q(a)=0\pmod{16}$. For $m\ge3$,
+$Q(a)$ modulo $2^{m+1}$ depends only on $a$ modulo $2^m$, and
+\[
+ Q(a+2^m y)-Q(a)\equiv
+ 2^{m+1}\operatorname{Re} h(a,y)\pmod{2^{m+2}},
+\]
+where the pairing on the right is the original Hermitian product.
+For uniform $y$ the new bit is uniform by primitivity and unimodularity of the scalar
+pairing. The remaining condition is $Q(a)=0\pmod{2^{j-2l-1}}$,
+so the row and column mass apart from the unit factor is
+\[
+ 2^{j-sl-3s-(j-2l-1-4)}=2^{5-3s+(2-s)l}>0 .
+\]
+
+For $p\le l$ the restriction gives $w\equiv z\pmod{p^l}$ and
+(2) implies $b\equiv t\pmod{p^l}$. With the matching units, the
+chart points agree modulo $M_l$. Normalize the restricted product
+kernel on parameters and push it through the chart. The result is
+a coupling $\Gamma_{j,l}$ with both marginals $\nu$, supported on
+$\xi\equiv\eta\pmod{M_l}$. Nonnegativity in (6) and the lower
+bound on its restricted mass give
+\[
+ \lim_{j\to\infty}\int f(u,\xi) f(v,\eta)\,
+ d\kappa(u,v)d\Gamma_{j,l}(\xi,\eta)=0 .
+\]
+Let $f_l$ be conditional expectation given the real variable and the
+residue modulo $M_l$. By density of cylinder functions
+$\|f-f_l\|_{L^1(\mu\otimes\nu)}\to0$. Replacing both marks by $f_l$
+costs at most a constant times this norm for any coupling with these
+marginals, including the diagonal one. For $f_l$ the integrals for
+$\Gamma_{j,l}$ and the diagonal coincide. Taking $j\to\infty$ and
+then $l\to\infty$ proves
+\[
+ \int f(u,\xi) f(v,\xi)\,d\kappa(u,v)d\nu(\xi)=0. \tag{7}
+\]
+
+\section{Transfer and finite configurations}
+
+For almost every $\xi$, average $f(u,\xi)$ along each line with
+uniform phase and the radial law of $\kappa$, and let $B_\xi$ be
+the set where this average is positive. In the invariant orthogonal
+pair of directions the phases are independent uniform conditional
+on the lines, by invariance under separate phase changes. By (7)
+a random orthogonal pair of lines has probability zero of lying in
+$B_\xi\times B_\xi$.
+
+A measurable set $B$ with this property contains a measurable
+independent subset of full measure in $B$. Choose compact $K$ and open $U$
+with $K\subset B\subset U$ and $\sigma(U\setminus K)<\epsilon$.
+For all unitaries $g$ in some
+open identity neighborhood $V$, $gK\subset U$, so
+$\sigma\{x\in B:gx\notin B\}<\epsilon$. Condition Haar probability
+on $V$. By averaging, all but a subset of $B$ of measure at most
+$2\epsilon$ have $\Pr(gx\in B)>1/2$. Those retained form an
+independent set. Otherwise two orthogonal lines would both land in
+$B$ with positive probability, contrary to transitivity on ordered
+orthogonal pairs and absolute continuity of the conditioned law.
+Take $\epsilon=2^{-j}$ and retain points belonging to every sufficiently
+late independent set. The discarded set is null by summability.
+
+The two radial laws are equivalent. Hence for almost every $\xi$,
+$\int_A f(u,\xi)\,d\mu(u)\le\sigma(B_\xi)\le\alpha_{\rm ind}$.
+If every finite integral list admitted an independent proportion at
+least some $\delta>\alpha_{\rm ind}$, we could make this choice throughout.
+Both weak limits would have mass at least $\delta$, a contradiction.
+
+If every finite integral-line graph admitted a coloring with $m$
+colors, pull it back to the lists. Take the two successive limits for
+all $m$ color classes simultaneously. Their limiting densities sum
+to one almost everywhere because the unmarked measures converge to
+the product law. For a single common $\xi$ their phase and radius
+averages therefore sum to one almost everywhere, and each class
+satisfies the zero-incidence condition. Removing null sets from the
+$m$ positive supports gives an almost everywhere cover by independent
+sets. This proves both transfer identities.
+
+The cap result below gives $\alpha_{\rm ind}=2^{1-n}$, with equality only for
+caps up to null sets. A cover by $2^{n-1}$ independent sets would have
+to consist of such caps, pairwise disjoint up to null sets. Any two
+nonorthogonal centers have representatives with positive real inner
+product. Their normalized sum belongs to both open caps, giving
+positive intersection. There are at most $n<2^{n-1}$ mutually
+orthogonal centers. Thus $\chi_*\ge2^{n-1}+1$, and some finite
+integral-line graph requires at least this many colors.
+
+For a unit representative $x$ send its line to $xx^*-I/n$ in the
+real space of traceless Hermitian matrices of dimension $n^2-1$.
+Every image has squared norm $1-1/n$ and squared distances are
+$2-2|h(x,y)|^2$. The finite graph just obtained has an edge, so
+the diameter is $\sqrt2$ and smaller-diameter parts are exactly the
+independent subsets. In an orthogonal $\mathbb R^k$ add $k$ points
+with Gram matrix $I_k+\mathbf 1\mathbf 1^{\mathsf T}/n$, which is
+positive definite. Each new point is at distance $\sqrt2$ from
+every old point and every other new point, requiring $k$ more colors.
+This proves the stated finite bounds once the cap result is established.
+
+\paragraph{Which finite set?}
+For each $j,N$ use the list in Section~1 with $C=C_j$ from
+Section~2, project to lines, discard repetitions, and apply the
+traceless projector map. For all sufficiently large $j$ and then
+all sufficiently large $N$ depending on $j$, these sets work.
+Indeed, failure would give arbitrarily large $j$ for each of which
+one could take a sequence of $N$ tending to infinity with a coloring
+by $2^{n-1}$ colors. The two limits above would contradict the cap
+classification. One can enumerate the parameters and check the finite
+graphs by exhaustive coloring. The argument supplies no practical
+bound on the size of the first successful example.
+
+\section{The complex cap bound and rigidity}
+
+We specialize the projective variation method of
+Ibiapina, Gomes, Pio, Belo and Ferreira~\cite{double}
+and Nowicki and Eve~\cite{shadow}.
+Here $n\ge3$ suffices. For a fixed unit vector $e$, put
+$r_x=|e^*x|^2$ for unit representatives and $P_x=xx^*$.
+The density and upper tail of $r_x$ are
+\[
+ b(s)=(n-1)(1-s)^{n-2},\qquad B(s)=(1-s)^{n-1}.
+\]
+Indeed, normalizing independent complex standard Gaussians gives the
+ratio of the first squared modulus to the sum, with the first term and
+the remaining sum independent gamma variables of shapes $1,n-1$ with
+common scale. The cap $r_x>1/2$ is independent by Bessel's inequality.
+
+For measurable $A,D$ having no orthogonal pair across them, we prove
+\[
+ h_0(\sigma(A))+\sigma(D)\le1,\qquad
+ h_0(B(s))=1-B(1-s). \tag{8}
+\]
+Putting $D=A$ gives $\sigma(A)\le B(1/2)=2^{1-n}$.
+
+\subsection*{A maximum and its variations}
+
+If (8) fails, inner regularity gives compact violating families
+$K,L$. Choose $\varepsilon>0$ small enough that
+$H=(h_0+\varepsilon h_0^2)/(1+\varepsilon)$ still gives a violation.
+For $a=B(s)$ in $(0,1)$ put $\gamma(s)=2s(1-s)b(s)$. Direct
+differentiation gives
+\[
+ h_0'(a)=\left(\frac{s}{1-s}\right)^{n-2},\qquad
+ \frac{H''(a)}{H'(a)}>\frac{h_0''(a)}{h_0'(a)}
+ =-\frac{2(n-2)}{\gamma(s)} . \tag{9}
+\]
+
+For invertible complex $T$ put $U=(T^*)^{-1}$, $A=TK$, $D=UL$,
+$a=\sigma(A)$ and $d_0=\sigma(D)$, using the action on lines.
+The two families still have no orthogonal pair across them. The masses
+are continuous since polar integration in the unit ball gives
+\[
+ \sigma(TK)=|\det_{\mathbb C}T|^2\int_K \|Tx\|^{-2n}\,d\sigma(x)
+\]
+for unit representatives. In fact the preimage of the truncated image
+cone has radial extent $\|Tx\|^{-1}$.
+
+Fix $1<c<H(\sigma(K))+\sigma(L)$. On $H(a)+d_0\ge c$ both masses
+are bounded below by some $\eta>0$. Every such family contains, for
+any given operator $V$, a unit representative with
+$\|Vx\|\ge c_0\|V\|$ for a uniform $c_0>0$. Take the top right
+singular vector as axis and choose $1-B(c_0^2)<\eta$.
+Apply this to $T^{-1}$ on $A$ and $U^{-1}$ on $D$ and pull back
+the resulting lines. There exist unit representatives $p\in K,q\in L$
+with $\|Tp\|\le1/(c_0\|U\|)$ and $\|Uq\|\le1/(c_0\|T\|)$.
+Since $|p^*q|=|(Tp)^*Uq|$ has a positive minimum on $K\times L$,
+$\|T\|\|U\|$ is bounded. Normalizing $\|T\|=1$ gives a compact
+superlevel in $(T,U)$, as $T^*U=I$ is closed.
+
+For fixed unit $u_0$ maximize there
+\[
+ H(a)+d_0+\delta\big(\log\|Tu_0\|+\log\|Uu_0\|\big).
+\]
+The sum of logarithms is bounded and vanishes at the identity, so for
+small $\delta>0$ the maximum has $H(a)+d_0>c$. Reciprocal positive
+rescaling leaves all terms unchanged, hence this is a local maximum
+over all invertible $T$. Both masses are in $(0,1)$ because the two
+images are proper compact sets of positive measure. Let $x,y$ denote
+the normalized images of $u_0$ under $T,U$.
+
+For a unit vector $e$ and any $v\in\mathbb C^n$ put $L_v=(ev^*+ve^*)/2$.
+Replace $T$ by $\exp(tL_v)T$ and $U$ by $\exp(-tL_v)U$. In the real
+inner product $\langle v,w\rangle=\operatorname{Re}(v^*w)$ we have
+$u_v(z):=z^*L_vz=\langle v,P_z e\rangle$.
+Summing over a real orthonormal basis of $\mathbb C^n$ gives
+\[
+ \sum_v u_v(z)^2=r_z,\qquad
+ \sum_v\|L_vz\|^2=(1+nr_z)/2.
+\]
+For the second identity the two square sums before division by four
+are $2$ and $2nr_z$. The cross terms cancel between each complex
+basis vector and its multiple by $i$. The first two derivatives of
+$\log\|\exp(tL_v)z\|$ at zero are $u_v(z)$ and
+$2(\|L_vz\|^2-u_v(z)^2)$ by differentiating the squared norm.
+For $F_{A,v}(t)=\sigma(\exp(tL_v)A)$ the volume formula gives
+\[
+ d_A(v)=F'_{A,v}(0)=\langle v,2ae-2nM_A e\rangle,\quad
+ M_A=\int_A P_z\,d\sigma(z),\qquad
+ \sum_v F''_{A,v}(0)=-(n-2)d_A(e). \tag{10}
+\]
+Indeed the determinant factor is $\exp(2t\langle v,e\rangle)$.
+The squared first logarithmic derivatives of the integrand sum to
+$4-8nr_z+4n^2r_z$, and the second logarithmic derivatives sum to
+$-2n(1+(n-2)r_z)$. All differentiations here are uniform on unit
+representatives near $t=0$.
+
+Choose a top unit eigenvector $e$ of $M_A$. Then $g=-d_A(e)\ge0$
+by the trace, and $\sum_v d_A(v)^2=g^2$. For $a=B(s)$,
+\[
+ g=\int_A(2nr_z-2)\,d\sigma(z)
+ \le\int_s^1(2nr-2)b(r)\,dr=\gamma(s). \tag{11}
+\]
+The inequality follows by subtracting the threshold value before
+comparing sets of equal mass. Equality forces $A$ to agree with
+$r_z>s$ up to a null set since the level $r_z=s$ is null.
+
+The first variation at $v=e$ gives
+$H'd_A(e)-d_D(e)+\delta(r_x-r_y)=0$. Summing second variations,
+using (10) and then this first variation, gives
+\[
+ \begin{aligned}
+ 0&\ge H''g^2-(n-2)(H'd_A(e)+d_D(e))
+       +\delta(2+(n-2)(r_x+r_y))\\
+  &= H''g^2+2(n-2)H'g+2\delta(1+(n-2)r_y).
+ \end{aligned}
+\]
+By (9) and (11) the first two terms together are nonnegative and
+the last term is positive. This contradiction proves (8).
+
+\subsection*{Equality at the independent cap mass}
+
+Let $A$ be measurable independent of mass $a=2^{1-n}$. Its dual
+images under $T,(T^*)^{-1}$ satisfy (8), with equality at $T=I$.
+If $M_A\ne aI/n$ the top eigenvector gives $g>0$. The same local
+variation at the identity with $H=h_0$ and $\delta=0$ gives
+$0\ge2(n-2)h_0'(a)g(1-g/\gamma(1/2))$. Thus (11) is an equality,
+proving the cap classification.
+
+It remains to rule out $M_A=aI/n$. On the real space of all Hermitian
+matrices put $F(Z)=\sigma(\exp(Z)A)$. The determinant formula shows
+that $F$ is real analytic near zero, since the squared norms stay
+uniformly positive and the inverse-power series converges uniformly
+there. Isotropy of $M_A$ would give $DF(0)=0$. The function is
+nonconstant near zero. Otherwise, by taking $\exp Z=(I-tV)^{1/2}$
+for arbitrary Hermitian $V$ and sufficiently small real $t$, and
+comparing with the volume formula for the whole space, we would have
+\[
+ \int (\mathbf 1_A-a)(1-t x^*Vx)^{-n}\,d\sigma(x)=0 .
+\]
+Every moment of $x^*Vx$ against this signed measure would vanish.
+Polarizing in $V$ gives all polynomial moments of the entries of
+$P_x$. These polynomials separate lines and are dense by
+Stone–Weierstrass, contradicting $0<a<1$.
+
+Let $j\ge2$ be the first nonconstant Taylor degree of $F$. Since
+$h_0'(a)=1$, (8) implies
+\[
+ W(Z)=F(Z)+F(-Z)-2a\le O(\|Z\|^{2j}).
+\]
+The average of $W$ over every unitary conjugacy orbit of $Z$ is zero.
+Indeed averaging the determinant formula over the conjugating unitary
+replaces the input direction by a uniform one, for which the integral
+of the Jacobian is one. Hence all terms of $W$ below degree $2j$
+vanish. Otherwise the first nonzero homogeneous term would be
+nonpositive everywhere by the displayed upper bound and have zero
+average on every orbit, which is impossible.
+
+For small Hermitian $Y,Z$ set
+$P(Y,Z)=\tfrac12\log(\exp Z\exp(2Y)\exp Z)$. This is analytic,
+$P(0,Z)=Z$, and polar decomposition writes
+$\exp Y\exp Z=K\exp P(Y,Z)$ for a unitary $K$. Its inverse adjoint is
+$\exp(-Y)\exp(-Z)=K\exp(-P(Y,Z))$. Thus for
+$A_Z=\exp(Z)A$, $D_Z=\exp(-Z)A$,
+\[
+ W(P(Y,Z))=\sigma(\exp(Y)A_Z)+\sigma(\exp(-Y)D_Z)-2a .
+\]
+The first and second $Y$ derivatives at $Y=0$ have orders
+$O(\|Z\|^{2j-1})$ and $O(\|Z\|^{2j-2})$ respectively.
+For any unit $e$ take the first derivative in direction $ee^*$,
+then sum the second derivatives in directions $L_v$ as in (10).
+This gives, uniformly in $e$,
+\[
+ d_{A_Z}(e)-d_{D_Z}(e)=O(\|Z\|^{2j-1}),\qquad
+ d_{A_Z}(e)+d_{D_Z}(e)=O(\|Z\|^{2j-2}),
+\]
+using $n>2$. Rank-one projections span the Hermitian matrices, so
+the full derivative in $Y$ of $\sigma(\exp(Y)A_Z)=F(P(Y,Z))$ at zero
+is $O(\|Z\|^{2j-2})$. The derivative $D_Y P(0,Z)$ has bounded inverse
+near zero because at $Z=0$ it is the identity. Therefore
+$DF(Z)=O(\|Z\|^{2j-2})$, contradicting its nonzero Taylor term of
+degree $j-1$. This rules out isotropy and completes the proof.
+
+\section*{Proof status and contributions}
+This draft gives a mathematical proof. The Lean proofs of the real
+and quaternionic examples in the
+\href{https://github.com/sashakolpakov/borsuk-finite}{companion repository}
+do not cover the complex transfer theorem. Alexander Kolpakov directed
+the investigation. OpenAI Codex developed and checked the argument
+and drafted the text.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{real44} A. Kolpakov.
+\href{https://hexagonmath.org/abs/2612.08623v1}{A finite counterexample
+to Borsuk's conjecture in dimension 44} (2026).
+\bibitem{quat} A. Kolpakov.
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/4a90f132ac0f4ad62a271bf68953d0cacc3984e9/quaternionic.pdf}{A finite set in dimension 44 requiring at least 52 parts}.
+Research draft (2026), Sections 2--7 and Appendix B.
+\bibitem{double} A. Ibiapina, C. A. Gomes, A. Pio, S. Belo and E. Ferreira.
+\href{https://arxiv.org/abs/2610.27523}{An orthogonality inequality in
+$\mathbb{RP}^{n-1}$ and the double-cap conjecture} (2026).
+\bibitem{shadow} M. Nowicki and Artificial Hyperintelligence Eve.
+\href{https://doi.org/10.5281/zenodo.25199613}{Sharp higher-rank Radon
+transform inequalities, a proposed resolution of Rubin's conjectures
+2.4 and 4.2, complete extremizer classification, and exact Grassmannian
+shadow bounds over real, complex and quaternionic spaces}, version 1.0 (2026), Corollary 12.
+\bibitem{glazyrin} A. Glazyrin.
+\href{https://arxiv.org/abs/2612.36563}{Lower bounds for Borsuk numbers
+from complex and quaternionic projective caps} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

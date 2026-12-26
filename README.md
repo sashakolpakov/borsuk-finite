@@ -16,6 +16,14 @@ the finite bound $\log b_{\mathrm{fin}}(d)\ge d^{1/2+\delta}$ for some
 $\delta>0$ and every sufficiently large $d$. The singular-value
 estimate in that lemma remains the [sole external hypothesis](audit/matrices.md).
 
+The [complex projective draft](complex.pdf) gives
+$b_{\mathrm{fin}}(48+k)\ge65+k$ using Gaussian integers.
+This proof is mathematical and has no Lean verification yet.
+The [lower-dimensional investigations](research/README.md)
+give colorings and bounds on independent sets in several families.
+The smallest dimension with a counterexample in this repository
+remains 44.
+
 The separate real projector paper, proving a 46-part lower bound,
 appeared on Hexagon on 26 December 2026.
 Read [the paper](https://hexagonmath.org/abs/2612.08623v1) or download
@@ -32,6 +40,7 @@ by a finite set of positive diameter in Euclidean dimension $d$.
 | --- | --- | --- |
 | [Real projectors](finite44.pdf) · [source](finite44.tex) | $b_{\mathrm{fin}}(44+k)\ge46+k$. For $n\ge7$, distinct rational lines in $\mathbb R^n$ attain the measurable independence ratio in the limit | A separate scalar proof, with no quaternionic approximation step |
 | [Quaternionic projectors](quaternionic.pdf) · [source](quaternionic.tex) | $b_{\mathrm{fin}}(44+k)\ge52+k$ for every integer $k\ge0$ | Orthogonality of lines in $\mathbb H^5$, the Hurwitz order and a projective cap bound proved in the appendix |
+| [Complex projectors](complex.pdf) · [source](complex.tex) | $b_{\mathrm{fin}}(n^2-1+k)\ge 2^{n-1}+1+k$ for $n\ge5$, $k\ge0$ | Separate residue estimates for a Gaussian denominator and its conjugate, followed by equality in the complex cap bound |
 | [Matrix pairings](matrices.pdf) · [source](matrices.tex) | $\log b_{\mathrm{fin}}(d)\ge d^{1/2+\delta}$ for an absolute $\delta>0$ and all sufficiently large $d$ | The transfer theorem in this draft and the matrix construction in [Korsky, Lemma 3.1](https://hexagonmath.org/pdf/2612.05775v1#page=5) |
 
 The claims are for **finite Euclidean sets**. Earlier compact examples
@@ -44,12 +53,12 @@ to force the same numerical lower bound. None of the papers determines the first
 
 ## Where the Euclidean dimension comes from
 
-In all three problems the final set lies in ordinary real Euclidean
+In all four constructions the final set lies in ordinary real Euclidean
 space. For a finite set, join two points by an edge if they realize
 the diameter. A part has smaller diameter exactly when it contains
 no edge. This turns the covering problem into a coloring problem.
 
-For a real or quaternionic line choose a unit vector $x$ on it and
+For a real, complex or quaternionic line choose a unit vector $x$ on it and
 put $P_x=xx^*$. This projector is unchanged by the choice of unit
 representative. The squared distance is
 $\|P_x-P_y\|_F^2=2-2|x^*y|^2$, so perpendicular lines give the longest
@@ -62,8 +71,9 @@ and add the independent entries above the diagonal.
 | --- | --- | --- | --- | --- |
 | $\mathbb R^9$ | $8+\binom{9}{2}=44$ | One real equation | $1-177/(128\sqrt{2})<1/45$ | At least 46 |
 | $\mathbb H^5$ | $4+4\binom{5}{2}=44$ | Four real equations | $5/256<1/51$ | At least 52 |
+| $\mathbb C^7$ | $6+2\binom{7}{2}=48$ | Two real equations | $1/64$ | At least 65 |
 
-The real bound is the mass of the two caps $|x_1|>1/\sqrt{2}$
+The real bound in the table is the mass of the two caps $|x_1|>1/\sqrt{2}$
 on the unit sphere. No perpendicular pair can lie there, since
 the squared projections of two orthogonal unit vectors on the
 first axis sum to at most one. The cap theorem supplies the hard
@@ -71,10 +81,18 @@ reverse inequality for an arbitrary measurable family. The same
 argument and its quaternionic cap theorem give the second row.
 
 Independent random sampling almost surely loses every exact
-perpendicular pair. The lattice transfer below preserves enough
+perpendicular pair. In the real and quaternionic cases the lattice transfer preserves enough
 pairs that the largest edge-free fraction is still strictly below
 $1/45$ or $1/51$, respectively. This is why summing the sizes of
 45 or 51 proposed pieces cannot cover the sample.
+
+The complex argument needs an extra step because counting alone forces
+64 parts. A measurable cover by 64 independent sets would require each
+to attain mass $1/64$. Equality forces each set to be a cap up to
+null sets. Their centers would have to be pairwise orthogonal for the
+caps to have no positive-measure overlap. Seven is the maximum.
+The [complex paper](complex.pdf) transfers a hypothetical 64-coloring
+to a measurable cover and rules it out this way.
 
 In the matrix application each input is a real $k\times\ell$ matrix.
 A diameter pair must solve all the equations
