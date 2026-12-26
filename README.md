@@ -5,8 +5,11 @@
 allows the 45 proposed pieces to overlap. More generally, it proves
 $b_{\mathrm{fin}}(44+k)\ge 46+k$ for every integer $k\ge0$.
 
-The stronger quaternionic estimate and the asymptotic estimate below
-are research drafts with partial Lean proofs.
+The previous finite benchmark located in the [priority search](audit/README.md)
+was [Grinsztajn's 321-point example in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample).
+The proof in dimension 44 is an existence proof. It gives no usable
+point count. The stronger quaternionic estimate and the asymptotic
+estimate below are research drafts with partial Lean proofs.
 
 Drafts dated 26 December 2026. Here $b_{\mathrm{fin}}(d)$
 is the largest number of parts of strictly smaller diameter needed
@@ -92,6 +95,13 @@ import FiniteBorsuk.Finite44
 LEAN
 ~~~
 
+For a slower kernel replay of the compiled project and its vendored
+library, use Lean's checker after the build.
+
+~~~sh
+LEAN_NUM_THREADS=2 lake env leanchecker -v Reduction Quaternionic FiniteBorsuk LeanShadow
+~~~
+
 [check.py](check.py) evaluates both cap fractions exactly and checks
 local formulas on deterministic samples at all primes through 31.
 These calculations do not establish the limiting arguments.
@@ -104,8 +114,9 @@ and the vendored cap library against an allowlist of propositional
 extensionality, classical choice and quotient soundness. Hypotheses are
 visible in theorem types, so a clean axiom audit does not discharge them.
 
-[Read the audit output](audit/lean.txt) to see the exact theorem types
-and any remaining hypotheses. The [automated build](https://github.com/sashakolpakov/borsuk-finite/actions/workflows/lean.yml)
+[Read the audit output](audit/lean.txt) for the theorem types and any
+remaining hypotheses. The dimension-44 proof is in [the code at
+ec2e202](https://github.com/sashakolpakov/borsuk-finite/tree/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe). The [automated build](https://github.com/sashakolpakov/borsuk-finite/actions/workflows/lean.yml)
 reruns the Python checks, Lean compilation and axiom audit on proof changes.
 
 ### Real lines

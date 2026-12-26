@@ -10,13 +10,27 @@ specific attempts to find errors, citations, and the scope of the formal proofs.
 | [Quaternionic lines](quaternionic.md), $b_{\rm fin}(44)\ge52$ | [Glazyrin, pp. 1–2](https://arxiv.org/pdf/2612.36563#page=1) already obtains 52 in dimension 44 for unrestricted sets. [Nowicki and Eve, Corollary 12](https://doi.org/10.5281/zenodo.25199613) supply the projective cap inequality. | Does transfer of four simultaneous bilinear zeros work all the way down to quaternionic order five? |
 | [Matrix pairings](matrices.md), $\log b_{\rm fin}(d)\ge d^{1/2+\delta}$ eventually for some $\delta>0$ | [Korsky](https://hexagonmath.org/pdf/2612.05775v1) gives this growth for compact sets. [Akhiiarov et al.](https://arxiv.org/abs/2610.39460v3) give finite constructions on the square-root scale. | Can one transfer the weighted Gaussian obstruction to a finite sample with exact matrix pairings? The paper also relies on Korsky's Lemma 3.1. |
 
-For a fixed dimension the strongest of the two proposed bounds here is 52.
-The reason to retain the real argument is the separate rational-line theorem
-and its lower analytic complexity. The lowest-dimensional *finite*
-benchmark located in this search was
-[Grinsztajn's construction in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample).
-Dimension 44 would improve that benchmark. No explicit 44-dimensional point
-list or feasible bound on its size is provided.
+## Checked conclusion and comparison
+
+[The real proof](../FiniteBorsuk/Finite44.lean) establishes the existence
+of a finite counterexample in dimension 44. The theorem
+`FiniteBorsuk.finite_dim_44` in the [axiom report](lean.txt) rules out
+even covers by 45 overlapping pieces of strictly smaller diameter.
+A partition with fewer pieces can be extended to an indexed cover by
+45 pieces by adding empty sets. Each has diameter zero. The theorem
+fixes the diameter of the original set at $\sqrt 2$.
+
+[Grinsztajn's construction in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample)
+uses 321 points. The [optimization problems index](https://teorth.github.io/optimizationproblems/constants/28a.html)
+and [MathWorld](https://mathworld.wolfram.com/BorsuksConjecture.html)
+both listed that finite benchmark when checked on 26 December 2026.
+The dimension drops by 19 for existence. The proof in dimension 44 gives
+no practical point count or list of coordinates, so the explicit small
+configuration in 63 retains a different advantage.
+
+The quaternionic argument aims for the larger lower bound of 52 in
+dimension 44. This and the asymptotic estimate still have unproved
+hypotheses in Lean. The real proof does not settle either of them.
 
 ## Public repository check
 
