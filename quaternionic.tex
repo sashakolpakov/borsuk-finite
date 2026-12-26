@@ -1013,10 +1013,12 @@ measure is at most $5/256$. The same bound holds for right lines.
 \end{theorem}
 
 \begin{proof}
-For a unit vector $e$ put $r_z=|e^*z|^2$. Normalizing a real Gaussian
-vector gives the ratio of the first four squared coordinates to the
-sum of all twenty, after rotating $e$ to the first axis. The two sums of squares are independent
-gamma variables with shapes $2,8$ and common scale. Thus $r_z$
+For a unit vector $e$ put $r_z=|e^*z|^2$. Take $e$ as the first
+quaternionic axis and normalize a standard Gaussian vector in $\R^{20}$
+to obtain $z$. Let $X,Y$ be the sums of squares of its first four
+and remaining sixteen coordinates before normalization. They are
+independent gamma variables of shapes $2,8$ and common scale.
+Thus $r_z=X/(X+Y)$
 has beta density $f(r)=72r(1-r)^7$ and upper tail
 $B(s)=(1-s)^8(1+8s)$. The cap $r_z>1/2$ is independent by Bessel's
 inequality and has mass $B(1/2)=5/256$.
