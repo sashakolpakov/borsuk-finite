@@ -436,4 +436,140 @@ FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_form.{u_1, u_2} {X : Type u_1} [M
                   z ∂MatrixModel.spectral T.h) :
   MatrixModel.Stage q t c
 'FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 3643 project and 1519 LeanShadow theorem declarations.
+'FiniteBorsuk.MatrixModel.Gauss.laplace_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.laplace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.heat_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.positive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.standard_det_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.standard_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.spectrum_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.MatrixModel.Gauss.Spread : {k m : ℕ} → (Fin m → MatrixModel.Mat k k) → ℕ → Prop :=
+fun {k m} A r =>
+  ∀ W ∈ Submodule.span ℝ (Set.range A), 2 * ∑ i with ↑i < r, MatrixModel.Gauss.svSq W i ≤ ∑ i, ∑ j, W i j ^ 2
+FiniteBorsuk.MatrixModel.Gauss.gaussian_independent {k ℓ m r J : ℕ} {A : Fin m → MatrixModel.Mat k k} (hr : 0 < r)
+  (hs : MatrixModel.Gauss.Spread A r) (ord : ∀ h ≤ m, MatrixModel.Gauss.Orders h (r * ℓ) J)
+  {K : Set (MatrixModel.Mat k ℓ)} (hK : IsCompact K) (hrow : ∀ x ∈ K, MatrixModel.Gauss.RowBound x)
+  (hi : ∀ x ∈ K, ∀ y ∈ K, ¬MatrixModel.Forbidden A x y) :
+  (MatrixModel.Gauss.standard k ℓ).real K ≤ Real.exp (-(MatrixModel.Gauss.rate * (↑r * ↑ℓ)))
+'FiniteBorsuk.MatrixModel.Gauss.gaussian_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.eventual_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.rowDomain_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.rowDomain_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.realBox_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.compact_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.Geometry.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.chart_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.point_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.Split.local_mass {k h b : ℕ} (A : MatrixModel.Pivot.Equations k h) {c : ℝ} (hc : 0 < c)
+  (U : Set (MatrixModel.Split.Base k b)) (hu : IsOpen U) (h₀ : 1 ∈ U) :
+  ∃ a, 0 < a ∧ ∀ᶠ (j : ℕ) in Filter.atTop, a ≤ (MatrixModel.Split.incidence A b c j).real U
+'FiniteBorsuk.MatrixModel.Split.local_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.Layout.exists_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.Encoder.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.Model.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_of_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.split_grid_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Characters.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Characters.spectral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.pair_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.Layout.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Slices.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Slices.Inversion.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.real_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.pair_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.split_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.MatrixModel.Slices.Inversion.{u_2, u_4} : {X : Type u_2} →
+  [inst : MeasurableSpace X] →
+    {B : Type u_4} →
+      [inst_1 : MeasurableSpace B] →
+        MeasureTheory.Measure X →
+          MeasureTheory.Measure (X × X) → MeasureTheory.Measure B → (B → X × X → ℝ) → ℝ → Prop :=
+fun {X} [MeasurableSpace X] {B} [MeasurableSpace B] σ κ τ W c =>
+  ∀ (f g : X → ℝ),
+    Measurable f →
+      Measurable g →
+        (∀ (x : X), f x ∈ Set.Icc 0 1) →
+          (∀ (x : X), g x ∈ Set.Icc 0 1) →
+            MeasureTheory.Integrable (fun β => ∫ (p : X × X), f p.1 * g p.2 * W β p ∂σ.prod σ) τ ∧
+              ∫ (β : B), ∫ (p : X × X), f p.1 * g p.2 * W β p ∂σ.prod σ ∂τ = c * ∫ (p : X × X), f p.1 * g p.2 ∂κ
+structure FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities {u q t : ℕ} {hq : 2 ^ u = q + 1}
+  {B : MatrixModel.Signed.BinaryForm u t} (T : MatrixModel.Signed.Presentation q t (MatrixModel.Signed.generators hq B))
+  (S : MatrixModel.Pivot.Mesh.SplitGrid (MatrixModel.rows q t) (MatrixModel.cols q t)) : Type
+number of parameters: 7
+fields:
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.E : Set (MatrixModel.Pivot.Row (MatrixModel.cols q t))
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.μ : MeasureTheory.ProbabilityMeasure
+      (MatrixModel.Pivot.Row (MatrixModel.cols q t))
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.measurable : MeasurableSet self.E
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.pos : MeasureTheory.volume self.E ≠ 0
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.finite : MeasureTheory.volume self.E ≠ ⊤
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.dist : ↑self.μ =
+      (MeasureTheory.volume self.E)⁻¹ • MeasureTheory.volume.restrict self.E
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.C : ℝ
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.cost : 0 ≤ self.C
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.rect : MatrixModel.Pivot.Mesh.Rectangles S.A
+      (MatrixModel.cols q t - 2 * MatrixModel.rows q t) self.E self.μ self.C
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.κ : MeasureTheory.Measure
+      (MatrixModel.Pivot.Mesh.Space (MatrixModel.rows q t) (MatrixModel.cols q t) ×
+        MatrixModel.Pivot.Mesh.Space (MatrixModel.rows q t) (MatrixModel.cols q t))
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.pairProb : MeasureTheory.IsProbabilityMeasure self.κ
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.ambient : ∃ Γ,
+      MeasureTheory.IsFiniteMeasure Γ ∧
+        MatrixModel.Gauss.DensityBounds MeasureTheory.volume Γ
+            (MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t))
+            (MatrixModel.Gauss.collision (MatrixModel.Signed.generators hq B)) ∧
+          (Γ.restrict
+                (MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t) ×ˢ
+                  MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t))).AbsolutelyContinuous
+            self.κ
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.c : ℝ
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.scale : 0 < self.c
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.inversion : MatrixModel.Slices.Inversion
+      (MatrixModel.Gauss.uniform (MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t))) self.κ
+      MeasureTheory.volume (MatrixModel.Pivot.Mesh.cosine T.M S.R) self.c
+constructor:
+  FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.mk {u q t : ℕ} {hq : 2 ^ u = q + 1}
+    {B : MatrixModel.Signed.BinaryForm u t}
+    {T : MatrixModel.Signed.Presentation q t (MatrixModel.Signed.generators hq B)}
+    {S : MatrixModel.Pivot.Mesh.SplitGrid (MatrixModel.rows q t) (MatrixModel.cols q t)}
+    (E : Set (MatrixModel.Pivot.Row (MatrixModel.cols q t)))
+    (μ : MeasureTheory.ProbabilityMeasure (MatrixModel.Pivot.Row (MatrixModel.cols q t))) (measurable : MeasurableSet E)
+    (pos : MeasureTheory.volume E ≠ 0) (finite : MeasureTheory.volume E ≠ ⊤)
+    (dist : ↑μ = (MeasureTheory.volume E)⁻¹ • MeasureTheory.volume.restrict E) (C : ℝ) (cost : 0 ≤ C)
+    (rect : MatrixModel.Pivot.Mesh.Rectangles S.A (MatrixModel.cols q t - 2 * MatrixModel.rows q t) E μ C)
+    (κ :
+      MeasureTheory.Measure
+        (MatrixModel.Pivot.Mesh.Space (MatrixModel.rows q t) (MatrixModel.cols q t) ×
+          MatrixModel.Pivot.Mesh.Space (MatrixModel.rows q t) (MatrixModel.cols q t)))
+    (pairProb : MeasureTheory.IsProbabilityMeasure κ)
+    (ambient :
+      ∃ Γ,
+        MeasureTheory.IsFiniteMeasure Γ ∧
+          MatrixModel.Gauss.DensityBounds MeasureTheory.volume Γ
+              (MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t))
+              (MatrixModel.Gauss.collision (MatrixModel.Signed.generators hq B)) ∧
+            (Γ.restrict
+                  (MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t) ×ˢ
+                    MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t))).AbsolutelyContinuous
+              κ)
+    (c : ℝ) (scale : 0 < c)
+    (inversion :
+      MatrixModel.Slices.Inversion
+        (MatrixModel.Gauss.uniform (MatrixModel.Gauss.realBox (MatrixModel.rows q t) (MatrixModel.cols q t))) κ
+        MeasureTheory.volume (MatrixModel.Pivot.Mesh.cosine T.M S.R) c) :
+    MatrixModel.Pivot.Mesh.Identities T S
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.Identities.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_from_split {u q : ℕ} (hq : 2 ^ u = q + 1) (hp : 1 ≤ q)
+  (hsv :
+    ∀ᶠ (t : ℕ) in Filter.atTop,
+      ∃ B, MatrixModel.Gauss.Spread (MatrixModel.Signed.generators hq B) (MatrixModel.svCount q t))
+  (hg :
+    ∀ᶠ (t : ℕ) in Filter.atTop,
+      ∀ (B : MatrixModel.Signed.BinaryForm u t)
+        (T : MatrixModel.Signed.Presentation q t (MatrixModel.Signed.generators hq B))
+        (S : MatrixModel.Pivot.Mesh.SplitGrid (MatrixModel.rows q t) (MatrixModel.cols q t)),
+        Nonempty (MatrixModel.Pivot.Mesh.Identities T S)) :
+  ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_from_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 4248 project and 1519 LeanShadow theorem declarations.

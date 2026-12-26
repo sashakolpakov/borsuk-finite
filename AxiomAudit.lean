@@ -206,6 +206,47 @@ open FiniteBorsuk
 #check MatrixModel.Pivot.Mesh.stage_from_form
 #print axioms MatrixModel.Pivot.Mesh.stage_from_form
 
+#print axioms MatrixModel.Gauss.laplace_moments
+#print axioms MatrixModel.Gauss.laplace_bound
+#print axioms MatrixModel.Gauss.heat_identity
+#print axioms MatrixModel.Gauss.positive_moment
+#print axioms MatrixModel.Gauss.standard_det_sq
+#print axioms MatrixModel.Gauss.standard_det_bound
+#print axioms MatrixModel.Gauss.spectrum_of_matrix
+#print MatrixModel.Gauss.Spread
+#check MatrixModel.Gauss.gaussian_independent
+#print axioms MatrixModel.Gauss.gaussian_independent
+#print axioms MatrixModel.Gauss.eventual_independent
+#print axioms MatrixModel.Gauss.rowDomain_mass
+#print axioms MatrixModel.Gauss.rowDomain_boundary
+#print axioms MatrixModel.Gauss.realBox_rank
+#print axioms MatrixModel.Gauss.compact_independent
+#print axioms MatrixModel.Gauss.Geometry.weighted
+#print axioms MatrixModel.Split.chart_pair
+#print axioms MatrixModel.Split.point_count
+#print axioms MatrixModel.Split.onto
+#check MatrixModel.Split.local_mass
+#print axioms MatrixModel.Split.local_mass
+#print axioms MatrixModel.Split.Layout.exists_grid
+#print axioms MatrixModel.Pivot.Mesh.Encoder.matching
+#print axioms MatrixModel.Pivot.Mesh.Model.stage
+#print axioms MatrixModel.Pivot.Mesh.asymptotic_of_models
+#print axioms MatrixModel.Pivot.Mesh.split_grid_exists
+#print axioms MatrixModel.Characters.phase_sum
+#print axioms MatrixModel.Characters.spectral_sum
+#print axioms MatrixModel.Pivot.Mesh.pair_signal
+#print axioms MatrixModel.Split.Layout.phase_sum
+#print axioms MatrixModel.Slices.rectangles
+#print axioms MatrixModel.Slices.Inversion.restrict
+#print axioms MatrixModel.Pivot.Mesh.real_restrict
+#print axioms MatrixModel.Pivot.Mesh.pair_projection
+#print axioms MatrixModel.Pivot.Mesh.split_formula
+#print MatrixModel.Slices.Inversion
+#print MatrixModel.Pivot.Mesh.Identities
+#print axioms MatrixModel.Pivot.Mesh.Identities.model
+#check MatrixModel.Pivot.Mesh.asymptotic_from_split
+#print axioms MatrixModel.Pivot.Mesh.asymptotic_from_split
+
 /- A successful audit says which axioms the checked proofs depend on.
    A hypothesis of a conditional theorem is not an axiom. -/
 open Lean in

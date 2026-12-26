@@ -9,8 +9,8 @@ The previous finite benchmark located in the [priority search](audit/README.md)
 was [Grinsztajn's 321-point example in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample).
 The proof in dimension 44 is an existence proof. It gives no usable
 point count. The [quaternionic manuscript](quaternionic.pdf) gives the
-proof of the 52-part bound. The asymptotic matrix result still has a
-partial formalization.
+proof of the 52-part bound. The asymptotic matrix result remains
+[conditional in Lean](audit/matrices.md).
 
 The separate real projector paper, proving a 46-part lower bound,
 appeared on Hexagon on 26 December 2026.
@@ -37,6 +37,49 @@ of points from a compact example can lose that obstruction.
 finite dimension-63 construction from the compact dimension-9 example
 and proves an unrestricted bound of 52 in dimension 44. Our transfer retains enough exact diameter edges in a finite set
 to force the same numerical lower bound. None of the papers determines the first dimension of failure.
+
+## Where the Euclidean dimension comes from
+
+In all three problems the final set lies in ordinary real Euclidean
+space. For a finite set, join two points by an edge if they realize
+the diameter. A part has smaller diameter exactly when it contains
+no edge. This turns the covering problem into a coloring problem.
+
+For a real or quaternionic line choose a unit vector $x$ on it and
+put $P_x=xx^*$. This projector is unchanged by the choice of unit
+representative. The squared distance is
+$\|P_x-P_y\|_F^2=2-2|x^*y|^2$, so perpendicular lines give the longest
+distance $\sqrt{2}$. Subtracting $I/n$ puts the projectors in the
+real vector space of traceless Hermitian matrices without changing
+distances. Count the real diagonal entries, remove one for the trace,
+and add the independent entries above the diagonal.
+
+| Lines | Real dimensions after taking projectors | Orthogonality condition | Fraction bound in the continuous problem | Parts forced on some finite set |
+| --- | --- | --- | --- | --- |
+| $\mathbb R^9$ | $8+\binom{9}{2}=44$ | One real equation | $1-177/(128\sqrt{2})<1/45$ | At least 46 |
+| $\mathbb H^5$ | $4+4\binom{5}{2}=44$ | Four real equations | $5/256<1/51$ | At least 52 |
+
+The real bound is the mass of the two caps $|x_1|>1/\sqrt{2}$
+on the unit sphere. No perpendicular pair can lie there, since
+the squared projections of two orthogonal unit vectors on the
+first axis sum to at most one. The cap theorem supplies the hard
+reverse inequality for an arbitrary measurable family. The same
+argument and its quaternionic cap theorem give the second row.
+
+Independent random sampling almost surely loses every exact
+perpendicular pair. The lattice transfer below preserves enough
+pairs that the largest edge-free fraction is still strictly below
+$1/45$ or $1/51$, respectively. This is why summing the sizes of
+45 or 51 proposed pieces cannot cover the sample.
+
+In the matrix application each input is a real $k\times\ell$ matrix.
+A diameter pair must solve all the equations
+$\langle A_j,XY^\top\rangle_F=0$. A quadratic map makes the sum of
+the squares of these pairings an inner product. Normalization then
+gives unit vectors in $\mathbb R^{d_0\ell^2}$, where $d_0$ is the
+rank of the kernel matrix. Keeping that rank small relative to the
+Gaussian independence estimate is what allows the exponent in the
+[conditional large-dimension bound](audit/matrices.md) to exceed $1/2$.
 
 ## What the literature search found
 
@@ -213,18 +256,30 @@ matrices with $\ell$ columns to a Euclidean unit sphere in dimension
 $(4q^2-2q)^t\ell^2$. Distances are at most $\sqrt 2$, with equality
 exactly when every pairing vanishes.
 
-[MatrixApplication](FiniteBorsuk/MatrixApplication.lean) proves `stage_from_form`.
-It uses the [compact state and kernel](FiniteBorsuk/MatrixState.lean),
-[grid limits](FiniteBorsuk/MatrixRiemann.lean) and
-[Fourier estimates](FiniteBorsuk/MatrixStages.lean) to produce the
-weighted sample in a single stage. The hypotheses still include the
-chart distributions and coordinate formulas,
-positive local masses, the incidence identity, and a Gaussian bound
-on almost every slice. The [matrix audit](audit/matrices.md) describes
-the remaining work, including the dependence on Korsky's singular-value
-estimate. [MatrixGrowth](FiniteBorsuk/MatrixGrowth.lean) derives the
-asymptotic lower bound given such stages for all sufficiently large
-parameters.
+[MatrixIndependent](FiniteBorsuk/MatrixIndependent.lean) proves the
+Gaussian bound `gaussian_independent` from the singular-value condition
+on the span. For the application, the [numerical conditions](FiniteBorsuk/MatrixOrders.lean)
+hold eventually. Every compact independent family in the prescribed
+row domain then has Gaussian probability at most $\exp(-r\ell/1048576)$.
+Lean proves that [the domain](FiniteBorsuk/MatrixRealBox.lean) has
+probability at least $1/2$ when $k>0$ and $\ell\ge256k$.
+
+For $8\mid\ell$ the [split chart](FiniteBorsuk/MatrixSplitChart.lean)
+and [its compatible readings](FiniteBorsuk/MatrixSplitEncoder.lean)
+give the finite congruence classes. A [finite count](FiniteBorsuk/MatrixSplitCount.lean)
+proves [positive mass near the identity](FiniteBorsuk/MatrixSplitMass.lean),
+including at even moduli. [MatrixProjection](FiniteBorsuk/MatrixProjection.lean)
+reduces the marked incidence identity to real inversion by summing the
+finite characters and averaging on residue classes.
+
+[MatrixSplitModel](FiniteBorsuk/MatrixSplitModel.lean) combines these results
+with [grid limits](FiniteBorsuk/MatrixRiemann.lean), [Fourier estimates](FiniteBorsuk/MatrixStages.lean)
+and [growth between stages](FiniteBorsuk/MatrixGrowth.lean) in
+`asymptotic_from_split`. Its [remaining hypotheses](audit/matrices.md)
+are the existence of Korsky's binary forms with the singular-value
+bound, the coordinate representation and uniform domination for the
+Fourier estimates, the local incidence estimates and real Fourier
+inversion on the box.
 
 The quaternionic and matrix proofs use [dominated convergence](FiniteBorsuk/Dominated.lean)
 to obtain integrability of the final marked limit from the uniform

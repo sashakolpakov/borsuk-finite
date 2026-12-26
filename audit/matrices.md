@@ -4,7 +4,7 @@ Reviewed against [matrices.tex](../matrices.tex) and Samuel Korsky’s [Hexagon 
 
 ## Finding
 
-I found no fatal mathematical error in the transfer argument or the application **conditional on the singular-value input**. The construction has three separate dependencies. The analytic transfer needs a rational space of pairings and the column inequalities in Theorem 1. The Gaussian independence bound needs the singular-value estimate. The metric construction needs a positive semidefinite sum of Kronecker squares with controlled rank, together with the identity in the span. Lean proves the transfer implication under explicit analytic assumptions, the metric reduction and the numerical passage to all sufficiently large dimensions. It does not yet supply a family realizing all these assumptions.
+**The finite super-square-root bound remains conditional in Lean.** [MatrixSplitModel](../FiniteBorsuk/MatrixSplitModel.lean) derives it from Korsky’s singular-value input and a package of three additional requirements for the split grid. These are uniform domination in rectangular coordinates, local estimates for a real incidence measure, and a real inversion identity for bounded functions on the box. The Gaussian independence estimate from spread, the arithmetic local mass lower bound, the finite character projection and the geometric reduction now have proofs in Lean. The last section below gives the exact quantifiers and normalization.
 
 The finite extension is the most plausible new contribution. A priority claim should be qualified by “to the best of our knowledge.” There is no conclusion here that the finite and unrestricted Borsuk numbers are equal, or that either grows exponentially in the dimension.
 
@@ -15,7 +15,9 @@ The finite extension is the most plausible new contribution. A priority claim sh
 * [Davies](https://arxiv.org/abs/2610.12301) studies forbidden Euclidean distances, including multiple distances of rational squared lengths. [The euclidean-chromatic-transfer repository](https://github.com/outsidetext/euclidean-chromatic-transfer) is also relevant to the finite approximation methodology. Neither of the statements I located gives the weighted compact-domain matrix theorem. Translation-invariant fixed distances and simultaneous bilinear zeros have different incidence relations. The finite graphs in [the geometric fractional chromatic approach](https://arxiv.org/abs/2605.28709) should also be distinguished from a bound on unrestricted independent subsets in one finite configuration.
 * I searched indexed arXiv full text, Hexagon, the open web and GitHub repository metadata and READMEs for combinations of Borsuk, finite sets, compact sets, Korsky, his identifier 2612.05775, bilinear orthogonality, and transfer. I found no earlier public proof of the finite super-square-root conclusion. [One related repository](https://github.com/SatoriYoukai/borsuk-spherical-sets) concerns orthogonality and low-dimensional spherical sets. The search does not establish priority over unindexed, private, differently titled or simultaneous work. In particular the interval after Korsky’s deposit is only four days.
 
-## Checks of the transfer
+## Checks of the manuscript’s transfer argument
+
+These checks concern the prime-by-prime construction in the paper. The formal application uses the split chart described below.
 
 1. **Full-rank locus and density points.** For fixed full-row-rank Y the map sending H to HYᵀ is onto by a left inverse of Yᵀ. The corresponding argument with X fixed gives both submersions. Compact support allows the same finite atlas to control the marginals. At an incidence point in K² the cutoff is identically one locally. In a radius-t ball the incidence mass is bounded below at order t^(2n−h), while points with either coordinate exceptional account for o(t^n) times O(t^(n−h)). This also treats a loop. Take Borel versions of the limiting densities, clipped to [0,1] and zero outside K. The bounded marginals make the choice immaterial. Lebesgue differentiation and inner regularity then justify the supremum over compact independent subsets.
 
@@ -41,53 +43,115 @@ For the fourth-power bound the difference of independent Gaussians has variance 
 
 The draft’s smaller column count improves the exponent from the choice ℓ=k⁴, but is optional for an existence theorem. One can retain Korsky’s longer choice and his original Gaussian domain to remove the net estimate, applying the same transfer argument with a smaller positive exponent.
 
-## Lean coverage
+## What Lean proves
 
-* [Matrix.lean](../FiniteBorsuk/Matrix.lean) proves the reduction from a weighted finite sample to a finite subset of a Euclidean unit sphere. It obtains BᵀB=M from positive semidefiniteness and proves the dimension of the product of the ranges of B is rank(M)·ℓ². It proves the Gram identity, the equivalence between vanishing on the generators and their span, and distance √2 exactly for forbidden pairs. Pulling back a cover works with overlapping pieces and repeated images.
-* [MatrixSigned](../FiniteBorsuk/MatrixSigned.lean) and [MatrixSignedSpan](../FiniteBorsuk/MatrixSignedSpan.lean) construct the signs and generators, prove integrality and sum the diagonal generators to $2^tI$. [MatrixSignedKernel](../FiniteBorsuk/MatrixSignedKernel.lean) identifies the Kronecker sum with the block Gram matrix. [MatrixSignedGram](../FiniteBorsuk/MatrixSignedGram.lean) bounds its rank by the count of distinct shifts. [MatrixSignedRank](../FiniteBorsuk/MatrixSignedRank.lean) proves the reverse bound by exhibiting an invertible diagonal submatrix.
-* [MatrixWords](../FiniteBorsuk/MatrixWords.lean) computes the shift count by factoring the sum over coordinates. [MatrixPresentation](../FiniteBorsuk/MatrixPresentation.lean) specializes to any binary bilinear form on $(\mathbb F_2^u)^t$. It proves the exact rank $(4q^2-2q)^t$ for $q=2^u-1$, and constructs pivot equations for positive $q$. [MatrixDiameter](../FiniteBorsuk/MatrixDiameter.lean) gives a common map from all nonzero matrices to the unit sphere in dimension $(4q^2-2q)^t\ell^2$, with distances bounded by $\sqrt 2$ and equality exactly for forbidden pairs.
-* [MatrixGrowth.lean](../FiniteBorsuk/MatrixGrowth.lean) defines the explicit parameters k, ℓ, r, d₀ and the unnormalized Gaussian weights. The predicate `Stage q t c` requires the family, its matrix properties, and weighted samples with independence ratio at most 2 exp(−c rℓ)+ε for each ε>0. The factor 2 allows for the conditioning on K. Given these inputs for all sufficiently large t with a fixed q≥1 and c>0, `FiniteBorsuk.MatrixModel.asymptotic` produces a fixed δ>0 and, in every sufficiently large dimension d, a finite spherical set requiring more than ⌊exp(d^(1/2+δ))⌋ smaller pieces. The exponent, floors and passage between consecutive dimensions are proved. This theorem has an explicit hypothesis. Neither the availability nor the rationality of the samples is proved by it.
-* [MatrixChart.lean](../FiniteBorsuk/MatrixChart.lean) proves the coordinate group law, the exact difference and null identities, the chart equality criterion over commutative rings, and surjectivity of the linear term over fields of characteristic zero when a left inverse of HVᵀ is supplied. It also proves constant row and column sums for functions of the group difference in finite groups. This leaves the local bases, congruence measure construction, Jacobian lifting and uniform local mass estimates to be supplied for arbitrary matrix sizes.
-* [MatrixDecay.lean](../FiniteBorsuk/MatrixDecay.lean) proves the numerical determinant product bound from a nonnegative list with a set of largest entries satisfying the half-energy condition. Identifying the list with the squared singular values and evaluating the Gaussian characteristic function remain separate steps.
-* [MatrixTransfer.lean](../FiniteBorsuk/MatrixTransfer.lean) proves `Transfer.weighted_proportion` and `MatrixModel.stage_from_estimates`. For a compact space of marked samples and continuous weight g, the test (mark−δ)g has negative empirical average exactly when the marked weight is less than δ times the total. Subtracting δ times the unmarked integral from both sides of the limiting slice estimate makes the generic two-limit proof applicable. This derives the finite Stage hypothesis from the shared [Estimates and Incidence](../FiniteBorsuk/Incidence.lean) conditions, a positive limiting integral, agreement of g with the Gaussian weights on sample points, the local mass condition, and the matrix conditions. In particular this deduction does not assume any bound on the finite independence ratio.
-* [MatrixFourier.lean](../FiniteBorsuk/MatrixFourier.lean) proves a Parseval identity, the operator estimate in terms of the image cardinality of an additive character map, the two density losses, and the matrix bound with exponent b/2 after taking a square root. A short alternative to the prime-by-prime rank argument works here. If D is a linear combination of the pivot entries modulo q, the size m of the one-column image annihilates every entry of the matrix by Lagrange’s theorem. Thus q divides Dm and q≤Dm. The b-column bound follows by taking products of representatives. The theorem `residue_operator_bound` assumes gcd(q,a₁,…,aₕ)=1, the pivot equalities, invertibility of H, and a density bounded between 0 and C. It obtains the required combination by Bézout, uses coordinate probes to distinguish characters over ℤ/qℤ, and gives the squared norm bound C²(D/q)^b after normalizing the sums. The identity `phase_formula` uses A=B(a)ᵀ and Hᵀ, which equals H in the draft. Its two matrix arguments are given as lists of columns. [MatrixShift](../FiniteBorsuk/MatrixShift.lean) treats shifts and [MatrixLaw](../FiniteBorsuk/MatrixLaw.lean) passes to marked laws under explicit assumptions on the rectangular coordinates.
+The most specific implication is [`Pivot.Mesh.asymptotic_from_split`](../FiniteBorsuk/MatrixSplitModel.lean). Fix $q\ge 1$ with $q+1=2^u$. Write
 
-* [Sampling.lean](../FiniteBorsuk/Sampling.lean) proves the tensorized scalar minor arc estimate with frozen variables and bounded complex weights. The pivot reduction and the summation over all the other coordinates are checked in [MatrixPivot](../FiniteBorsuk/MatrixPivot.lean) and [MatrixGrid](../FiniteBorsuk/MatrixGrid.lean).
-* [MatrixHolder.lean](../FiniteBorsuk/MatrixHolder.lean) checks the Hölder step on the product of a set with itself. From bounds $e^{-D}$ and $2^{h/2}$ on the two exponential moments and $1024h\le D$, the probability squared is at most $e^{-D/2050}$. The moment estimates are hypotheses.
-* [MatrixSlices.lean](../FiniteBorsuk/MatrixSlices.lean) uses the common [compact group argument](../FiniteBorsuk/GroupSlices.lean), reducing the weighted slice condition to a measurable-set inequality and an inversion formula.
+$$
+k=[q(q+1)]^t,\qquad \ell=8(q+1)^{2t},\qquad
+r=\left\lfloor(2q)^t e^{-t/(8q)}\right\rfloor,\qquad
+d_0=(4q^2-2q)^t.
+$$
 
-### From the integer grid to the Gaussian sample
+Under the hypotheses detailed below, Lean proves that some fixed $\delta>0$ works for **every sufficiently large integer $d$**. There exists a finite subset of the unit sphere in $\mathbb R^d$ of diameter $\sqrt 2$ that no family of $\lfloor\exp(d^{1/2+\delta})\rfloor$ sets of strictly smaller diameter covers. [`NeedsMore`](../FiniteBorsuk/Matrix.lean) allows overlapping pieces. The formal result is conditional. The manuscript also treats rational spaces and continuous weights in the general transfer theorem under its stated column inequalities. The Lean implication here specializes to the Gaussian application.
 
-* [MatrixBasis](../FiniteBorsuk/MatrixBasis.lean) produces an integral basis with pivot entries from a rational family. [MatrixDissection](../FiniteBorsuk/MatrixDissection.lean) partitions the frequency torus. [MatrixFrequency](../FiniteBorsuk/MatrixFrequency.lean) proves integrability of the two bounds in the dimensions used by the application.
-* [MatrixMesh](../FiniteBorsuk/MatrixMesh.lean) proves counts and Riemann convergence at fixed factorial modulus on bounded regions of positive volume and null boundary. [MatrixRiemann](../FiniteBorsuk/MatrixRiemann.lean) gives the two weak limits when the proposed target has the stated finite projections.
-* [MatrixTensor](../FiniteBorsuk/MatrixTensor.lean), [MatrixMajor](../FiniteBorsuk/MatrixMajor.lean) and [MatrixStages](../FiniteBorsuk/MatrixStages.lean) combine the finite character bound with Plancherel on one real row. [Dominated](../FiniteBorsuk/Dominated.lean) shows that the final marked limit is integrable, so inversion is needed only for integrable kernels.
-* [MatrixState](../FiniteBorsuk/MatrixState.lean) specifies the compact cube, the inverse limit of the residues, the weight, and the marked kernel. [MatrixScale](../FiniteBorsuk/MatrixScale.lean) allows an arbitrary positive box radius and proves `stage_from_box`. [MatrixApplication](../FiniteBorsuk/MatrixApplication.lean) combines this with the binary generators. Its `stage_from_form` accepts any pivot presentation of their span. The theorem `Signed.presentation_exists` supplies one for every positive $q$ of the prescribed form.
+### Verified steps
 
-### What remains to prove in Lean
+**Generators and diameter.** For every binary bilinear form, [MatrixSignedSpan](../FiniteBorsuk/MatrixSignedSpan.lean) and [MatrixPresentation](../FiniteBorsuk/MatrixPresentation.lean) construct integral generators whose real span contains the identity. [MatrixSignedKernel](../FiniteBorsuk/MatrixSignedKernel.lean), [MatrixSignedGram](../FiniteBorsuk/MatrixSignedGram.lean), [MatrixSignedRank](../FiniteBorsuk/MatrixSignedRank.lean) and [MatrixWords](../FiniteBorsuk/MatrixWords.lean) prove that the Kronecker sum is positive semidefinite and has exact rank $d_0$. [MatrixDiameter](../FiniteBorsuk/MatrixDiameter.lean) realizes the forbidden pairs as precisely the pairs at distance $\sqrt 2$ in a common spherical image of all nonzero matrices in dimension $d_0\ell^2$. The [finite reduction](../FiniteBorsuk/Matrix.lean) permits repetitions in the sample and coincidences in the image. [MatrixBasis](../FiniteBorsuk/MatrixBasis.lean) and `Signed.presentation_exists` supply an integral pivot presentation of the span with $1\le h\le(q+1)^{2t}$ equations.
 
-The algebraic construction works for every binary form. The Gaussian argument needs a choice with Korsky's singular-value bound and the moment estimates. For the chosen chart one must identify the finite projections of the target law, supply the rectangular coordinate representations of the level measures and their uniform domination, and prove the local mass bound, the incidence formula and the weighted estimate on almost every slice. The written proof of the general transfer theorem covers more weight functions than the formal Gaussian application.
+**Gaussian independence.** The implication from singular-value spread to the compact independent-set bound is formalized in [`Gauss.gaussian_independent`](../FiniteBorsuk/MatrixIndependent.lean). For $r>0$, the required numerical inequalities `Orders` and the spread condition, every compact independent family satisfying $XX^\top\preceq 2\ell I$ has standard Gaussian mass at most
 
-## Matching the slice variables to the Gaussian application
+$$
+\exp(-r\ell/1048576).
+$$
 
-To instantiate `stage_from_box` one needs the following normalization. Use the compact set $K$ of the
-Gaussian application, uniform probability $\sigma=dX/|K|$ on $K$,
-and the unnormalized Gaussian weight. The spectral dimension is
-$h=\dim E$ with the integral pivot basis of the paper. It can be
-smaller than the number of original generators. On the incidence
-manifold let $m=\Gamma(K^2)$. This is finite by compactness. It is
-positive because $\ell\ge 2k$ allows $\sqrt{\ell}$ times two different
-disjoint coordinate frames of $k$ rows in $\mathbb R^\ell$. Their
-pair is in the interior of $K^2$, has $XY^\top=0$, and is a regular
-point of the incidence equations.
+The proof uses the following results.
 
-Use $\kappa=\Gamma|_{K^2}/m$. For the phase kernel with no prefactor
-and two uniform inputs, extend the two functions by zero outside $K$
-in the real inversion formula. The cutoff is one on $K$, and the
-bounded marginals make the representatives immaterial. Hence the real
-factor multiplying the $\kappa$-integral in the original coordinates is $m/|K|^2$.
-The formal grid uses the coordinates $X/R,Y/R$ for $K\subseteq[-R,R]^n$.
-The real pairing acquires a factor $R^{-2}$, and changing the $h$ real
-frequency variables gives $R^{2h}m/|K|^2$. Include this last factor in
-$\eta_j$ along with the factor $(j!)^h$ on the group differences
-satisfying the zero congruence. The Gaussian weight then occurs only
-in the one-point integrals measuring the size of a selected set.
+* [MatrixCoordinates](../FiniteBorsuk/MatrixCoordinates.lean) constructs orthogonal coordinates and a positive separation for a compact independent set. [MatrixCauchy](../FiniteBorsuk/MatrixCauchy.lean) and [MatrixCauchyNormal](../FiniteBorsuk/MatrixCauchyNormal.lean) apply Cauchy–Schwarz twice. [MatrixQuadratic](../FiniteBorsuk/MatrixQuadratic.lean) supplies the Gaussian determinant identity. [MatrixDetSpectrum](../FiniteBorsuk/MatrixDetSpectrum.lean) identifies the factors with the actual squared singular values. [MatrixDetDecay](../FiniteBorsuk/MatrixDetDecay.lean) and [MatrixDetMoments](../FiniteBorsuk/MatrixDetMoments.lean) give the resulting decay and absolute moment bounds.
+* [MatrixHeat](../FiniteBorsuk/MatrixHeat.lean) evaluates the Gaussian Fourier integral. [MatrixDamping](../FiniteBorsuk/MatrixDamping.lean) proves flatness at zero. [MatrixTaylor](../FiniteBorsuk/MatrixTaylor.lean) uses dominated convergence to prove vanishing through the highest available moment and bounds the remainder for all positive parameters. [MatrixHeatMatrix](../FiniteBorsuk/MatrixHeatMatrix.lean), [MatrixHeatPositive](../FiniteBorsuk/MatrixHeatPositive.lean) and [MatrixGauss](../FiniteBorsuk/MatrixGauss.lean) combine the positive and negative exponential moments. [`eventual_orders`](../FiniteBorsuk/MatrixOrders.lean) proves the numerical conditions with $J=\lfloor r\ell/16\rfloor$ for every $h\le\ell$ once $t$ is large.
+
+**Real domain and weighted estimates.** The Lean domain [`realBox`](../FiniteBorsuk/MatrixRealBox.lean) and the manuscript use the interval $\ell I/4\preceq XX^\top\preceq 2\ell I$. [MatrixHeatRows](../FiniteBorsuk/MatrixHeatRows.lean) proves compactness, full row rank for $\ell>0$ and Gaussian mass at least $1/2$ for $k>0$ and $\ell\ge256k$. [MatrixBoundary](../FiniteBorsuk/MatrixBoundary.lean) proves null boundary. [MatrixWeights](../FiniteBorsuk/MatrixWeights.lean) proves the weighted-uniform identity, absolute continuity of the Gaussian law and the eventual size inequalities. [MatrixRescaling](../FiniteBorsuk/MatrixRescaling.lean) checks the normalized change of scale to the unit box.
+
+Given the ambient measure bounds below, [MatrixDensitySlice](../FiniteBorsuk/MatrixDensitySlice.lean) passes from a measurable set of zero pair mass to compact independent subsets using density points. With spread, [`Geometry.weighted`](../FiniteBorsuk/MatrixAnalytic.lean) bounds the weighted proportion of every measurable $F$ with $\kappa(F\times F)=0$ by $2\exp(-r\ell/1048576)$. The factor two accounts for the mass of the box. This derives the measurable-set estimate used on the slices.
+
+**Split arithmetic construction.** The application has $8\mid\ell$. The manuscript and Lean use a second chart that exploits this divisibility. Put $b=\ell/2-k$. [MatrixSplitFrame](../FiniteBorsuk/MatrixSplitFrame.lean) uses four squares and compactness to obtain matrices $H_j$ of size $\ell/2$ compatible modulo $j!$ and satisfying $H_j H_j^\top=-I$. [MatrixSplitChart](../FiniteBorsuk/MatrixSplitChart.lean) uses two $k\times b$ blocks $Z,W$ and an unrestricted $k\times k$ matrix $T$. Writing $D(g)=T-T^\top-4ZW^\top$ for $g=(Z,W,T)$, the encoded frames satisfy
+
+$$
+X(g)X(g')^\top=2D(gg'^{-1}).
+$$
+
+[MatrixSplitTower](../FiniteBorsuk/MatrixSplitTower.lean) supplies the compact group of compatible residues and its Haar probability $\rho$. [MatrixSplitEncoder](../FiniteBorsuk/MatrixSplitEncoder.lean) and [MatrixEncoder](../FiniteBorsuk/MatrixEncoder.lean) supply the allowed residue sets, their compatibility and the limiting law's finite projections. `split_grid_exists` constructs a grid for $k>0$, $\ell\ge256k$ and $8\mid\ell$.
+
+The **local mass lower bound is proved** for this chart. For $m\mid n$ positive and any additive map $L$ from square matrices modulo $n$ to $(\mathbb Z/n)^h$, [MatrixSplitCount](../FiniteBorsuk/MatrixSplitCount.lean) and [MatrixSplitCountPoint](../FiniteBorsuk/MatrixSplitCountPoint.lean) give a fraction at least $1/(n^h m^{2kb+k^2})$ satisfying $L(2D(g))=0$ and $g=1\bmod m$. Fixing $W$ makes the constraints additive in $(Z,T)$, so the kernel has size at least the group order divided by the target order. This includes even $n$. For a pivot presentation $T_0$, let $L_j$ reduce its $h$ equations modulo $j!$. [MatrixSplitMass](../FiniteBorsuk/MatrixSplitMass.lean) defines
+
+$$
+\eta_j=c(j!)^h\,\rho\big|_{\{g:L_j(2D(g_j))=0\}}.
+$$
+
+For any $c>0$, if an open neighborhood $U$ contains the kernel of projection to level $i$, then $\eta_j(U)\ge c/(i!)^{2kb+k^2}$ for every $j\ge i$. Such a level exists for every identity neighborhood. The manuscript also gives a local lifting argument for its prime-by-prime chart when the divisibility condition is unavailable.
+
+**Passage to a finite set.** [MatrixMesh](../FiniteBorsuk/MatrixMesh.lean) and [MatrixRiemann](../FiniteBorsuk/MatrixRiemann.lean) prove the grid counts and weak limits. [Sampling](../FiniteBorsuk/Sampling.lean), [MatrixPivot](../FiniteBorsuk/MatrixPivot.lean), [MatrixGrid](../FiniteBorsuk/MatrixGrid.lean), [MatrixDissection](../FiniteBorsuk/MatrixDissection.lean) and [MatrixFrequency](../FiniteBorsuk/MatrixFrequency.lean) prove the lattice estimates, torus decomposition and summability bounds. [MatrixFourier](../FiniteBorsuk/MatrixFourier.lean) bounds the finite character operator by counting the image of its additive map. [MatrixShift](../FiniteBorsuk/MatrixShift.lean), [MatrixTensor](../FiniteBorsuk/MatrixTensor.lean), [MatrixMajor](../FiniteBorsuk/MatrixMajor.lean) and [MatrixLaw](../FiniteBorsuk/MatrixLaw.lean) combine this estimate with Plancherel on one real row under the rectangular hypotheses below.
+
+**Arithmetic projection.** [MatrixSignal](../FiniteBorsuk/MatrixSignal.lean) replaces the selected pair law by a product of two densities. [MatrixCharacters](../FiniteBorsuk/MatrixCharacters.lean) enumerates the rational frequencies whose denominators divide $j!$. [MatrixSplitWave](../FiniteBorsuk/MatrixSplitWave.lean) sums their phases to $(j!)^h$ times the indicator of the congruence event on the difference of the two group parameters. At each fixed real frequency this event is a finite union of disjoint rectangles. [MatrixRectangularInversion](../FiniteBorsuk/MatrixRectangularInversion.lean) averages each density over the appropriate residue fibers. [MatrixProjection](../FiniteBorsuk/MatrixProjection.lean) then derives the full marked identity from the real inversion hypothesis below. Only finite sums cross the real frequency integral.
+
+[Dominated](../FiniteBorsuk/Dominated.lean) gives integrability at the marked limit. [GroupSlices](../FiniteBorsuk/GroupSlices.lean) and [MatrixSlices](../FiniteBorsuk/MatrixSlices.lean) use the local mass estimate and the incidence identity to pass to slices. [`Model.stage`](../FiniteBorsuk/MatrixModel.lean) then produces finite weighted samples with independence ratio at most $2\exp(-r\ell/1048576)+\varepsilon$ for every $\varepsilon>0$. [MatrixGrowth](../FiniteBorsuk/MatrixGrowth.lean) handles floors, a fixed positive exponent increment, and the passage between consecutive dimensions.
+
+## Explicit hypotheses of `asymptotic_from_split`
+
+[MatrixSplitModel](../FiniteBorsuk/MatrixSplitModel.lean) takes **two eventual assumptions** in addition to $2^u=q+1$ and $q\ge1$. Both concern all sufficiently large $t$ for that fixed $q$. Their quantifiers differ.
+
+1. **`hsv`, the Korsky input.** For each such $t$ there must exist a bilinear form $B$ on $(\mathbb F_2^u)^t$ for which every matrix $V$ in the real span of the signed generators satisfies $2\sum_{i\le r}s_i(V)^2\le\|V\|_F^2$, with the singular values in decreasing order. This is [`Gauss.Spread`](../FiniteBorsuk/MatrixIndependent.lean). The manuscript invokes Korsky for sufficiently large $q$ of the indicated form. The Lean implication takes the existence of suitable forms as a hypothesis even at a fixed $q$.
+2. **`hg`, the grid identities.** For each such $t$, **every** binary form $B$, **every** pivot presentation $T_0$ of its generators and **every** `SplitGrid` $S$ of these dimensions must admit an `Identities T₀ S` witness. The proof applies this assumption to one chosen form, presentation and grid. The witness has three substantive requirements, detailed below. Its measures and constants may depend on these data.
+
+### `rect` — uniform domination in rectangular coordinates
+
+Choose one measurable $E\subseteq\mathbb R^\ell$ of finite positive volume, its uniform probability $\mu$, and one nonnegative real constant $C_0$. [`Rectangles`](../FiniteBorsuk/MatrixState.lean) uses width $a=\ell-2k=2b$. For **every** grid level $j$, **every** positive modulus $n$ and **every** pair of row indices $r_1,r_2$, it requires the following representation of the unmarked level law $\nu_j=(\texttt{coding}\ S.A).\texttt{level}\ j$.
+
+* There is an auxiliary probability space $(U,\alpha)$ and two measurable maps into the compact state space. Each takes as input an auxiliary variable, a uniform $a\times k$ matrix over $\mathbb Z/n$, and an independent row with law $\mu$. Each pushforward of this product law, multiplied by $C_0$, must dominate $\nu_j$ as a measure. The maps and auxiliary law may vary with $j,n,r_1,r_2$. The constant and row law are common to all these choices.
+* On $E$ the left and right real outputs replace row $r_1$ and row $r_2$ respectively in matrices depending only on their auxiliary variables. For every pair of auxiliary values $u,v$, all residue inputs $i,j'$ and every pair of rows in $E$, the residue Gram matrix modulo $n$ must have the [`shifted`](../FiniteBorsuk/MatrixShift.lean) form
+  $$
+  L_{u,v}(i)+R_{u,v}(j')+
+  (2i^\top+P_u)H^\top(2j'+Q_v^\top).
+  $$
+  Here $H$ is an invertible $a\times a$ matrix modulo $n$, $P_u,Q_v$ are $k\times a$ matrices and the first two terms are arbitrary single-input corrections.
+
+Here is a way to account for even moduli in this representation. In the split coordinates of the manuscript write the two halves as $(A,Y_+)$ and $(B,Y_-)H$, and put $S=A+B$ and $Y=(Y_+,Y_-)$. Before the independent level noise is added, $S=2I$ and $Y=2\Phi(Z,W)$, where $\Phi(Z,W)=(Z+W,Z-W)$. The signs in the pairing give the unit middle matrix $\operatorname{diag}(I_b,-I_b)$.
+
+Draw the original chart parameters and independent noise as auxiliary variables. Draw a fresh uniform matrix $i$ as above. If $i^\top$ belongs to the image of $\Phi$ modulo $n$, choose a lift of one preimage and translate $(Z,W)$ by that lift before recomputing the full chart, with the same $T$ and noise. For each such $i$ the full output has exactly the original arithmetic law by translation invariance of product Haar measure. The good fraction is at least $2^{-2kb}$ because the image contains all multiples of two. For any other $i$ simply add a lift of $2i^\top$ to $Y$ in the transformed coordinates, leaving the other blocks unchanged. For every $i$ the output has the same $S$ as the auxiliary input, and its $Y$ increases by $2i^\top$ modulo $n$. In the cross term $A(S')^\top+S(A')^\top-S(S')^\top$ only one fresh index occurs in each summand. This gives the two separate correction functions and the required mixed term. The good fraction gives domination even for the full coherent readings.
+
+For the real part one can use the uniform law of the unit cube, exposing the specified row and drawing all other rows independently. Its restriction to the rescaled region, divided by that region's probability, is the real grid law. The product of this reciprocal probability and $2^{2kb}$ is a common domination constant. Turning this construction into a Lean witness is still open.
+
+### `ambient` — the local incidence estimates
+
+Write $K=\texttt{realBox}\ k\ \ell$ and $N=k\ell$. Choose a probability measure $\kappa$ on pairs of real matrices. There must exist a finite measure $\Gamma$ on the same space with $\Gamma|_{K^2}\ll\kappa$ and the following [`DensityBounds`](../FiniteBorsuk/MatrixDensitySlice.lean). At each forbidden pair $(X,Y)\in K^2$ there are an integer $d'\ge0$ and constants $c_1,C_1>0$ such that for all sufficiently small positive $s$, writing $B_X,B_Y$ for the closed balls of radius $s$,
+
+$$
+\begin{aligned}
+\Gamma(B_X\times B_Y)&\ge c_1s^{N+d'},\\
+\Gamma(A\times B_Y)&\le C_1s^{d'}|A| &&(A\subseteq B_X),\\
+\Gamma(B_X\times A)&\le C_1s^{d'}|A| &&(A\subseteq B_Y).
+\end{aligned}
+$$
+
+The upper bounds apply to every measurable $A$ as indicated. The parameters may depend on the pair. The submersion argument in the manuscript suggests $d'=N-h$. Lean proves the density-point deduction from these estimates. Constructing such measures compatibly with the next identity is still required.
+
+### `inversion` and the real pairing
+
+Choose a fixed $c>0$ for the arithmetic measures $\eta_j$ above and use **the same $\kappa$** as in `ambient`. Write $\sigma$ for uniform probability on $K$, $R$ for the grid radius and $F$ for the vector of the $h$ pivot equations on $XY^\top$. For all measurable $f,g$ on the real matrix space taking values in $[0,1]$, put
+
+$$
+H_{f,g}(\beta)=\int f(X)g(Y)\cos(2\pi\beta\cdot F(X/R,Y/R))\,d\sigma(X)d\sigma(Y).
+$$
+
+The [real inversion hypothesis](../FiniteBorsuk/MatrixRealInversion.lean) requires $H_{f,g}$ to be absolutely integrable on $\mathbb R^h$ and
+
+$$
+\int_{\mathbb R^h} H_{f,g}(\beta)\,d\beta
+=c\int f(X)g(Y)\,d\kappa(X,Y).
+$$
+
+The reduction from the two-mark law to this real statement is proved for every factorial level and every integrable marked transform with the prescribed marginal.
+
+### Proposed normalization for the remaining identity
+
+For the manuscript's incidence measure take $m=\Gamma(K^2)$ and $\kappa=\Gamma|_{K^2}/m$. For $\ell\ge2k$ two disjoint coordinate frames scaled by $\sqrt\ell$ give a regular incidence point in the interior of $K^2$. The local lower bound gives $m>0$. The unscaled inversion factor for two uniform inputs is $m/|K|^2$. The grid evaluates the real pairing at $X/R,Y/R$, dividing it by $R^2$. Changing the $h$ frequency variables therefore suggests $c=R^{2h}m/|K|^2$. The Gaussian weight appears only in the one-point size integrals. This calculation explains the intended choice of constants and leaves the existence of the `Identities` witness open.

@@ -417,6 +417,130 @@ $x+P_u(x,y)\equiv0\bmod p^{s+C_p}$. The box has fixed positive probability and c
 inside the required subgroup. This proves the desired lower bound.
 In particular $\nu(C_m)>0$ for every $m$.
 
+\subsection{A split chart when \texorpdfstring{$8\mid\ell$}{8 divides the column count}}\label{sec:split}
+
+For the column counts in Section~\ref{sec:application} there is a
+shorter proof of the arithmetic assertions in
+Sections~\ref{sec:chart}--\ref{sec:arth}. It counts solutions by
+linear equations over finite rings. For this subsection only write
+$\ell=2(k+b)$. Thus $2b$ is the middle block width $\ell-2k$
+used above and the required decay in \eqref{arith} is $q^{-b}$.
+
+Choose $H\in M_{k+b}(\zh)$ with $HH\tran=-I$. Indeed, for
+$M_j=j!$, write $M_j-1=a^2+c^2+d^2+f^2$ by the four-square theorem.
+The rows of
+\[
+ \begin{pmatrix}
+ a&-c&-d&-f\\ c&a&-f&d\\ d&f&a&-c\\ f&-d&c&a
+ \end{pmatrix}
+\]
+are orthogonal with squared length $M_j-1$. Since $4\mid k+b$,
+repeated diagonal blocks give an integral solution modulo $M_j$.
+Pass to a subsequence stabilizing modulo each fixed factorial by
+successive extraction and diagonalization. The limits define $H$,
+whose inverse is $-H\tran$.
+
+\paragraph{A group of parameters.}
+Over $\zh$ or any residue quotient take triples $g=(Z,W,T)$ with
+$Z,W$ of size $k\times b$ and $T$ an arbitrary $k\times k$ matrix.
+Use the product
+\[
+ gg'=(Z+Z',W+W',T+T'+4Z'W\tran).
+\]
+Bilinearity of the last summand gives associativity. The identity is
+zero and $g^{-1}=(-Z,-W,-T+4ZW\tran)$. On the profinite group $G$
+product Haar probability in the entries is invariant under both
+translations, as is clear on finite quotients. Set
+\[
+ C(g)=T-T\tran-4ZW\tran,\qquad P=(I,2Z),\qquad Q=(C(g),2W).
+\]
+Define the frame $X(g)=(P+Q,(P-Q)H)$. It has full row rank over
+each $\Q_p$ since its two blocks recover $P$ by taking half the
+sum after multiplying the second block by $-H\tran$.
+Expanding with $HH\tran=-I$ gives
+\[
+ \begin{aligned}
+ X(g)X(g')\tran
+   &=2(P(Q')\tran+Q(P')\tran)\\
+   &=2\big(C(g)+C(g')\tran+4W(Z')\tran+4Z(W')\tran\big)\\
+   &=2C(g(g')^{-1}).
+ \end{aligned}
+\]
+In particular every frame is null.
+
+Modulo any integer, equality of two frames is precisely equality of
+$C$, $2(Z+W)$ and $2(Z-W)$. These readings determine $4Z$ and $4W$.
+Consequently equality persists under common right translation, since
+\[
+ C(gy)=C(g)+C(y)-4W Z_y\tran-4Z W_y\tran.
+\]
+The converse follows by translating back. Thus the finite readings
+have equal-sized fibers, and equality of readings depends only on
+$g(g')^{-1}$. No division by two is needed. Write $\mu$ for the law
+of $X(g)$ on its compact image $X(G)$. It is uniform on the image
+at each modulus. The map need not be injective, since adding a
+symmetric matrix to $T$ leaves every reading unchanged. Pull the
+functions in Section~\ref{sec:transfer} back along $X$ and push
+pair measures forward along $(X,X)$. In the grid construction one tests membership by
+enumerating the triples modulo $M_j$ and retaining their distinct
+images. The law $\mu_j$ is that of $X(g)+M_j U$ for independent Haar
+$U\in\zh^n$, so $\mu_j\to\mu$ weakly.
+
+\paragraph{Uniform Fourier decay.}
+Work modulo the denominator $q$ of $\theta=a_0/q$. For a sample
+$z=(z_1,z_2)$ from either law, write
+\[
+ z_1=(A,Y_+),\quad -z_2 H\tran=(B,Y_-),\quad
+ S=A+B,\quad Y=(Y_+,Y_-),\quad J=\diag(I_b,-I_b).
+\]
+On the chart $S=2I$ and $Y=(2(Z+W),2(Z-W))$. The added Haar noise
+remains product Haar before multiplication by $M_j$ under this
+invertible change of coordinates. Thus $S$ and $Y$ are independent
+for both laws. The chart law of $Y$ is uniform on an additive image
+containing all multiples of four, by taking $Z=V+V'$ and $W=V-V'$.
+Its density relative to uniform probability is at most $4^{2kb}$,
+and convolution with the noise preserves this bound.
+
+For two independent samples,
+\[
+ z(z')\tran=A(S')\tran+S(A')\tran-S(S')\tran+YJ(Y')\tran.
+\]
+Fix $S,S'$. The first three terms give separate phase factors in
+the endpoints. Absorb them into the two test functions and take
+conditional expectations given $Y,Y'$ at the respective endpoints.
+This contracts their conditional $L^2$ norms. For uniform $Y,Y'$
+the squared norm of the remaining operator is the reciprocal of
+the image size of $Y\mapsto B(a_0)\tran YJ$, since multiplication
+by the adjoint averages over its kernel with the ambient uniform
+normalization. For each prime power $p^s\Vert q$ some $a_{0,i}$ is
+a unit there, so the pivot $Da_{0,i}$ gives at least
+$p^s/\gcd(p^s,D)$ values per column. The Chinese remainder theorem
+and the $2b$ independent columns give norm at most $(D/q)^b$.
+Inserting the square root of the density on each side and integrating
+the conditional norms by Cauchy--Schwarz proves the bound
+$4^{2kb}(D/q)^b$. Hence \eqref{sum} holds since $b>h+1$.
+
+\paragraph{Mass near the diagonal.}
+Use the same definition of $\nu_j$ as above, now on $X(G)^2$. As there,
+the summable Fourier bound gives a weak limit $\nu$. Both the
+congruence on $F$ and the event $C_m$ of equal readings modulo $M_m$
+depend only on the group difference. This difference is Haar when
+either endpoint is fixed. Thus both marginals of $\nu_j|_{C_m}$ are
+its mass times $\mu$.
+
+Put $N=M_j$ and $d=M_m$ with $j\ge m$. Write $(Z,W,T)$ for the
+uniform difference modulo $N$. For $C_m$ it suffices that the triple
+vanish modulo $d$. The event $W\equiv0\pmod d$ costs a factor
+$d^{-kb}$. For each such $W$, the homomorphism of additive groups
+\[
+ (Z,T)\longmapsto
+ \big(L(2(T-T\tran-4ZW\tran))\bmod N,\ Z\bmod d,\ T\bmod d\big)
+\]
+has image of size at most $N^h d^{kb+k^2}$. Its kernel therefore has
+relative size at least the reciprocal. Including the normalization
+$N^h$ gives $\nu_j(C_m)\ge d^{-(2kb+k^2)}$. Since $C_m$ is clopen,
+the bound and the marginal identities pass to $\nu$, as required.
+
 \section{Weighted lattice sums}\label{sec:grid}
 
 We give a uniform estimate allowing arbitrary choices of independent
@@ -523,12 +647,14 @@ to $\Z^n$. This is constant on its positive support. The finite sample is
 \[
  V_{j,N}=\{X/N\in K:X\in\Z^n,\ W_j(X)>0\}.
 \]
-To test membership in the grid, use the basis at each $p\mid M_j$
+For the general chart, test membership using the basis at each $p\mid M_j$
 to write the integer matrix in blocks $(A,Z,C)$. Modulo
 $p^{v_p(M_j)}$ require $A=I_k$, $Z$ even if $p=2$, and
 $C+\tfrac12 ZHZ\tran$ skew with zero diagonal. These tests
 characterize the local image by construction. At two one can use
-any even lift of the middle block to evaluate the quadratic term. For fixed $j$,
+any even lift of the middle block to evaluate the quadratic term.
+For the split chart of Section~\ref{sec:split}, use the distinct
+images of the triples instead. For fixed $j$,
 \[
  N^{-n}\sum_{X/N\in K} W_j(X)\delta_{(X/N,X)}
  \ \longrightarrow\ \ind_K(X)\,dX\,d\mu_j(z).
@@ -566,8 +692,13 @@ We claim that
 \end{equation}
 For a finite sum over $q\mid M_j$, the right side with $\nu_j$
 in place of $\nu$ is exactly that sum by \eqref{coarea} and character
-orthogonality. One may first average $f$ over the residue classes
-modulo $M_j$ here. To pass to $\nu$, approximate $f$ in
+orthogonality. Indeed, at each $\beta$ summing the characters
+gives $M_j^h$ times the indicator of the congruence. The indicator
+is constant on each pair of residue classes modulo $M_j$. On
+each such rectangle average $f$ in the two classes separately,
+apply \eqref{coarea} to the two resulting functions of the real
+variable and sum. Only a finite sum is interchanged with the
+$\beta$ integral. To pass to $\nu$, approximate $f$ in
 $L^1(dX\,d\mu)$ by continuous functions valued in $[0,1]$ on a box
 containing the support of $\rho$ times $G$. The error on the right
 is uniformly bounded by a constant times the approximation error
@@ -658,30 +789,39 @@ We adapt the proof of \cite[Lemma 2.1]{K} to
 $\ell=8(q+1)^{2t}$ columns. Both $k$ and $h$ are at most $\ell/8$,
 so this choice meets the transfer hypotheses for large $t$ and
 reduces the ambient dimension compared with $\ell=k^4$.
-We will show that for some fixed $c>0$ the Gaussian probability of
-every compact independent subset of our domain is at most
-$\exp(-cr\ell)$. Let $X$ be a matrix with
-independent standard Gaussian entries and let
+We will show that every compact independent subset of our domain
+has Gaussian probability at most $\exp(-cr\ell)$ with
+$c=1/1048576$. Let $X$ have independent standard Gaussian entries
+and put
 \[
-  K=\{X:\norm{XX\tran/\ell-I}_{\rm op}\le1/2\}.
+  K=\{X:(\ell/4)I\preceq XX\tran\preceq 2\ell I\}.
 \]
-This compact set has full row rank throughout. Its boundary lies on
-the union of the zero sets of $\det(XX\tran/\ell-cI)$ for
-$c=1/2,3/2$, so has measure zero. Moreover $\mathbb P(X\in K)\ge1/2$
-for sufficiently large $t$. Indeed take a $1/4$-net of the unit
-sphere of size at most $9^k$ by packing balls of radius $1/8$ about
-a maximal separated set. For any symmetric matrix $S$, comparing
-a maximizing unit vector with the nearest net point gives
-$\norm{S}_{\rm op}\le2\max_v|v\tran Sv|$ over the net.
-For any fixed unit $v$, $V=\norm{X\tran v}^2$ has moment generating
-function $(1-2s)^{-\ell/2}$. Applying Markov's inequality at
-$s=1/20$ and $s=-1/20$ gives
-$\mathbb P(|V/\ell-1|>1/4)\le2e^{-\ell/200}$.
-For example the upper and lower tail bounds are respectively
-$e^{-\ell/16}(9/10)^{-\ell/2}$ and
-$e^{3\ell/80}(11/10)^{-\ell/2}$.
-The union bound over the net tends to zero since
-$\ell/k=8(1+1/q)^t$.
+The inequalities bound the eigenvalues of $XX\tran$, so $K$ is
+compact and consists of matrices of full row rank. Its boundary lies
+in the two polynomial zero sets $\det(XX\tran/\ell-aI)=0$ for
+$a=1/4,2$. Neither polynomial vanishes at zero, so the boundary has
+measure zero.
+
+We have $\mathbb P(X\in K)\ge1/2$ whenever $\ell\ge256k$, which
+eventually holds since $\ell/k=8(1+1/q)^t$. To see this, take a
+maximal $1/8$-separated set on the unit sphere in $\R^k$. It is a
+$1/8$-net of size at most $17^k$ by packing balls of radius $1/16$
+inside a ball of radius $17/16$. For a fixed unit vector $v$,
+$V=\norm{X\tran v}^2$ is a sum of $\ell$ independent standard
+Gaussian squares. Its moment generating function is
+$(1-2s)^{-\ell/2}$ for $s<1/2$. Markov's inequality at $s=1/4$
+and $s=-1/2$ gives
+\[
+ \mathbb P(V>3\ell/2)\le e^{-3\ell/8}2^{\ell/2},\qquad
+ \mathbb P(V<\ell/2)\le e^{\ell/4}2^{-\ell/2}.
+\]
+Each bound is at most $e^{-\ell/40}$. The probability that any
+net point fails either test is at most $2\cdot17^ke^{-\ell/40}\le1/2$.
+If all pass, comparing a maximizing vector with its nearest net
+point gives $M=\norm{X\tran}_{\rm op}\le\sqrt{3\ell/2}+M/8$.
+Thus $M^2\le96\ell/49<2\ell$. For every unit $u$ the same
+comparison gives $\norm{X\tran u}\ge\sqrt{\ell/2}-\sqrt{2\ell}/8
+\ge\sqrt{\ell/4}$. This proves the assertion.
 
 Let $P_E$ denote orthogonal
 projection and $Y$ an independent copy of $X$. For every compact
@@ -734,26 +874,37 @@ The integral of the last product is $\pi^h$. Consequently
 $I(z)$ differs from a polynomial of degree $<J$ by at most
 $\pi^h z^J/J!$. Every coefficient must vanish by the decay at zero,
 so $|I(z)|\le\pi^h z^J/J!$ for every $z>0$.
-For $z=r\ell/512$, Stirling's bound gives
-$z^J/J!\le(ez/J)^J\le4^{-J}$ for large $k$. Also
-$h\log(r\ell)=o(r\ell)$ because $h\le \ell/8$,
-$\log(r\ell)=O_q(t)$ and $r$ grows exponentially in $t$. We obtain
+
+To make the rate explicit put $N=r\ell$, $z=J/32$ and
+$w=r\norm Z_F^2$. For sufficiently large $t$,
 \[
-  \mathbb E[\ind_A(X)\ind_A(Y)e^{-128\norm{Z}_F^2/\ell}]
-       \le \exp(-\Omega(r\ell)).
+  16J\le N\le32J,\qquad J\ge16384,\qquad
+  8192h\le J,\qquad h\log(\pi J/32)\le J .
 \]
-For $X\in K$ the conditional Gaussian covariance of $Z$ is at most
-$2\ell I$ on $E$, as follows by testing against $T\in E$ and using
-$\norm{T\tran X}_F^2\le 2\ell\norm T_F^2$. Diagonalizing this covariance shows
-that each of the $h$ conditional Gaussian coordinates contributes
-at most $(1-2\cdot 2\ell/(8\ell))^{-1/2}=\sqrt2$ to the exponential
-moment with positive exponent. Thus
+Indeed $h\le\ell/8$, $\log N=O_q(t)$ and $r$ grows exponentially
+in $t$. The term of degree $J$ in the exponential series gives
+$z^J/J!\le16^{-J}e^{16z}\le e^{-3J/2}$. Hence
 \[
- \mathbb E[\ind_A(X)\ind_A(Y)e^{\norm{Z}_F^2/(8\ell)}]\le 2^{h/2}.
+ \mathbb E[\ind_A(X)\ind_A(Y)e^{-w/(4z)}]
+ \le (\pi z)^{h/2} z^J/J! \le e^{-J}.
 \]
-H\"older with weights $1/1025$ and $1024/1025$
-cancels the exponents. Since $h=o(r\ell)$, we get
-$\mathbb P(X\in A)^2\le\exp(-\Omega(r\ell))$, uniformly in $A$.
+For $X\in K$ the conditional covariance of $Z$ is at most
+$2\ell I$ on $E$, by testing against $T\in E$ and using
+$\norm{T\tran X}_F^2\le 2\ell\norm T_F^2$. Drop the indicator of
+$Y$ and diagonalize this covariance. Each Gaussian coordinate
+contributes a factor at most $(1-4\ell/(8\ell))^{-1/2}=\sqrt2$,
+so
+\[
+ \mathbb E[\ind_A(X)\ind_A(Y)e^{w/(8N)}]\le 2^{h/2}.
+\]
+If $w\le J^2/16$, then $w/(4z)\le J/2$. Otherwise
+$w/(8N)\ge J/4096$. Splitting according to these two events gives
+\[
+ \mathbb P(X\in A)^2
+ \le e^{-J/2}+2^h e^{-J/4096}
+ \le 2e^{-J/8192}\le e^{-J/16384}.
+\]
+Taking square roots and using $J\ge N/32$ proves the claimed bound.
 
 \subsection*{Passage to a finite Euclidean set}
 \begin{corollary}\label{growth}
@@ -827,13 +978,28 @@ box of radius $DRN$. This gives a common frequency parametrization with the scal
 estimate in each coordinate.
 
 The theorem
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixApplication.lean}{\texttt{stage\_from\_form}}
-gives the finite Gaussian sample assuming the chart laws and local
-masses, the incidence identity and the Gaussian bound on almost
-every slice. The latter uses Korsky's singular-value estimate.
-The
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixGrowth.lean}{\texttt{asymptotic}}
-theorem assumes such stages for all sufficiently large $t$.
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixIndependent.lean}{\texttt{gaussian\_independent}}
+proves the Gaussian bound with $c=1/1048576$ from the spectral
+condition \eqref{sv} and the stated numerical conditions.
+Lean also proves the size, boundary and mass estimates for $K$.
+For the column counts in the application it constructs the split
+chart of Section~\ref{sec:split}, proves uniformity on the finite
+images and gives a lower bound on the mass of each fixed
+neighborhood of the identity. The
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixProjection.lean}{arithmetic projection}
+reduces the marked incidence formula at every factorial precision
+to a real integral identity.
+
+The formal result
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixSplitModel.lean}{\texttt{asymptotic\_from\_split}}
+is conditional. It assumes the existence of binary forms satisfying
+\eqref{sv}. Three further requirements remain for the chosen
+parameters. These are the coordinate representation and uniform
+measure domination for the Fourier estimates, the real local
+incidence bounds, and the normalized real part of \eqref{coarea}
+with absolute integrability for pairs of bounded measurable marks.
+The general transfer theorem for arbitrary weights has not been
+formalized in full.
 
 \paragraph{Normalization in the Gaussian application.}
 For the conditional theorem one uses probability measures.

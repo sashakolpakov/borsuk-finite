@@ -20,6 +20,11 @@ also rules out $51+k$ pieces in dimension $44+k$, for every $k\ge0$.
 The [separate real proof](../FiniteBorsuk/Finite44.lean) rules out $45+k$
 pieces in the same dimensions.
 
+The [matrix theorem](../FiniteBorsuk/MatrixSplitModel.lean) is conditional.
+Lean proves the Gaussian estimate from singular-value spread, the local
+mass bound and the arithmetic projection. The [matrix review](matrices.md)
+lists the remaining spectral, coordinate and real incidence hypotheses.
+
 [Grinsztajn's construction in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample)
 uses 321 points. The [optimization problems index](https://teorth.github.io/optimizationproblems/constants/28a.html)
 and [MathWorld](https://mathworld.wolfram.com/BorsuksConjecture.html)
