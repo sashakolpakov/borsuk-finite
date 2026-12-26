@@ -421,25 +421,26 @@ for all sufficiently large $j$. Consequently $F(0)=0$.
 \begin{proof}
 We may restrict to a neighborhood requiring $c_p\in p^{k_p}L_p$
 at finitely many primes, including two. Put $k_p=0$ elsewhere.
-At an odd prime the contribution for $j>2k_p$ is at least
+At any odd prime the last four coordinates lie in $L_p$.
+In these coordinates take $U=(a,b,1,0)$ and $W=(-b,a,0,1)$,
+using the solution of $a^2+b^2=-1$ fixed above. Both vectors are
+null and they are orthogonal to one another. Thus translating by
+a linear combination of them preserves $z\cdot U$ and $z\cdot W$.
+These two coordinates of a uniform $z\in L_p$ are independent
+uniform elements of $\Z_p$, as is seen by varying the last two
+entries of $z$ alone. With probability $1-p^{-2}$ one or both
+are units. On each such fiber take $V=U$ or $W$ with $z\cdot V$
+a unit. The translation $z\mapsto z+tV$ preserves conditional
+uniform measure and adds $2t(z\cdot V)$ to $Q(z)$. Averaging over
+uniform $t$ makes $Q(z)$ uniform at every finite precision.
+All the conditioning here can be done modulo $p^j$.
+Substituting $c_p=p^{k_p}z$ gives for $j>2k_p$ a contribution at least
 \[
- p^{-(m-2)k_p}\gamma_p,\qquad
- \gamma_p=p^{1-m}\#\{z\in L_p/pL_p:z\ne0,\ Q(z)=0\bmod p\}.
+ p^j p^{-mk_p}(1-p^{-2})p^{-(j-2k_p)}
+   = p^{-(m-2)k_p}(1-p^{-2}).
 \]
-In fact substitute $c_p=p^{k_p}z$, keep only nonzero zeros modulo
-$p$ and lift to precision $j-2k_p$. Each such zero has $p^{m-1}$
-lifts per digit, by nonsingularity of the gradient. Multiplying the
-resulting probability by $p^j$ gives the claimed contribution.
-
-We have $\gamma_p\ge1-p^{1-m}-p^{1-m/2}>0$.
-To see this, diagonalize the form over $\F_p$ and count its zeros by
-additive characters. The zero frequency gives $p^{m-1}$ and
-each nonzero frequency has unnormalized sum of magnitude $p^{m/2}$.
-For a single nonzero diagonal coefficient this follows by squaring
-the absolute value of the sum and using the invertible change to
-the difference and sum of two variables. Subtract the zero vector
-and normalize to obtain the estimate. Since $m\ge5$, the product
-of these lower bounds over all odd primes is positive.
+The product of $1-p^{-2}$ over the odd primes is strictly positive,
+since $\sum_p p^{-2}$ converges.
 
 At two take $k=k_2$ and restrict $c_2$ to $2^k(z_0+4w)$, $w\in L_2$,
 using the vector $z_0$ above. Then

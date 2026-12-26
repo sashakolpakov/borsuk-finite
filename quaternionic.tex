@@ -396,9 +396,9 @@ constructed above. Require $w-z=2^k a$ with $a\equiv a_0\bmod8$.
 Then $Q(a)=0\bmod16$ automatically. Each increase in precision
 of this last condition costs a factor $1/2$. Indeed $Q(a)\bmod
 2^{h+1}$ is determined by $a\bmod 2^h$, and for $h\ge3$
-the next bit of $Q(a+2^h y)$ depends on the nonzero linear
-functional $\langle a,y\rangle\bmod2$, since the underlying
-pairing is unimodular. Thus the row mass is
+we have $Q(a+2^h y)-Q(a)\equiv 2^{h+1}\langle a,y\rangle
+\bmod 2^{h+2}$. The bit at $2^{h+1}$ is therefore unbiased,
+since $a$ is primitive and the pairing is unimodular. Thus the row mass is
 \[
  2^{j-sk-3s-(j-2k-1-4)}=2^{5-3s+(2-s)k}>0 .
 \]
@@ -612,11 +612,8 @@ complement, $Z_p$ for four copies of $L_p$, of rank $s=4(n-2)$.
 The pairing on these summands is unimodular. At odd $p$, take
 $u=(1,a,b,0,\ldots)$, $v=e_1-u/2$, $a^2+b^2=-1$.
 This uses solvability by counting squares modulo $p$ and then
-lifting a nonzero partial derivative. The complement $L_p$ of
-rank at least three has a nonzero null vector modulo $p$ by
-diagonalization and the same counting argument on two weighted
-squares with a third coordinate fixed at one. Such a vector lifts
-to a primitive null vector over $\Z_p$.
+lifting a nonzero partial derivative. In the complement $L_p$ the
+vector $(0,-b,a,1,0,\ldots)$ is primitive and null.
 At $p=2$ choose $t$ solving $1+t+2t^2=0$ by lifting modulo two
 and put $b=1+4t$, so $b^2=-7$. Set
 \[
@@ -680,7 +677,7 @@ rows are orthogonal characters of the second group.
 
 \begin{lemma}
 For $\tau=\nu_j$ or $\nu$, the law of the first residue quotient
-$\xi\bmod K_\alpha^n$ has density at most $C_n6^{\omega(q)}c^2$
+$\xi\bmod K_\alpha^n$ has density at most $C_n3^{\omega(q)}c^2$
 relative to uniform probability there.
 \end{lemma}
 \begin{proof}
@@ -697,27 +694,24 @@ by the equal counts. Its density costs at most $3p^{j'}$.
 If $h\ge j'$ this is already at most $3p^h$.
 
 Suppose $h<j'$ and choose a coset for the first quotient.
-Its conditional uniform probability in \eqref{eq:mask} is zero
-if it contains no solution. Otherwise fix one solution $x$.
-The uniform measure on this coset comes from
-$x+p^h B A$ with $B$ uniform in $\LL_p^n$.
-For $h>0$ the norm condition, after dividing by $p^h$, is
+Within that coset condition the uniform law further on
+$g=h(v,x)$ modulo $p^e$. Only unit values of $g$ need be considered.
+Choose $b\in\LL_p$ such that $L=2\re(A\bar g b)$ is a unit.
+Indeed $A$ is nonzero modulo $p$, right multiplication by $\bar g$
+is invertible, and the real-part pairing is nonsingular modulo $p$.
+For $t\in\Z_p$ translate $x$ by $p^h t\,v b A$. This preserves
+the coset since the increment belongs to $K_{\alpha,p}^n$.
+It preserves $g$ since $Q(v)=0$, so it permutes the finite fiber.
+Also
 \[
- 2\re\sum_i\bar x_i B_i A+p^h Q(B A)=0\bmod p^{j'-h}.
+ Q(x+p^h t\,v b A)= Q(x)+p^h t\,L\pmod {p^e}.
 \]
-Its linear part modulo $p$ is nonzero. Indeed take $B_i=v_i b$
-and vary $b\in\LL_p$. The resulting functional is
-$2\re(A\overline{h(v,x)}\, b)$, nonzero modulo $p$ since $A$ is
-primitive, $h(v,x)$ a unit, and the real-part pairing is nonsingular.
-Thus the probability is $p^{-(j'-h)}$ by digit lifting.
-For $h=0$ the polynomial $Q(x+B A)$ has the same nonzero linear
-part modulo $p$, so has at most proportion $2/p$ of zeros there
-by the elementary degree bound for polynomials over finite fields.
-At each such zero satisfying the unit condition the derivative
-is nonzero by the preceding argument with $x+B A$ in place of $x$.
-The probability of both conditions is therefore at most $2p^{-j'}$.
-Multiplying by the initial density bound costs at most $6p^h$
-in either case. The product of the local estimates proves the lemma.
+The identity follows by expanding the norm, using cyclic invariance
+of the real part and again $Q(v)=0$. Averaging over uniform $t$
+shows that the probability of the required norm congruence is at
+most $p^{-(j'-h)}$, including when $h=0$. Multiplying by the
+initial density bound costs at most $3p^h$. The product of the
+local estimates proves the lemma.
 \end{proof}
 
 Applying this lemma on the row side and the full residue bound on
