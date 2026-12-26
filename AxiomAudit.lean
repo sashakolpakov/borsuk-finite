@@ -51,7 +51,18 @@ open FiniteBorsuk
 #print axioms RealTransfer.System.integral_argument
 #print axioms RealTransfer.System.arcBound_integrable
 #print axioms RealTransfer.System.Boxes.build
-#check RealTransfer.System.real_from_formula
+#print axioms RealTransfer.bilinear_plancherel_normalized
+#print axioms RealTransfer.System.lattice_card
+#print axioms RealTransfer.System.boxes
+#print axioms RealTransfer.System.kernel_entries
+#print axioms RealTransfer.System.tendsto_of_digit_limits
+#print axioms RealTransfer.System.congruence_limit
+#print axioms RealTransfer.System.radii_ac
+#print RealTransfer.System.Riemann
+#print RealTransfer.System.Major
+#print RealTransfer.System.Formula
+#check RealTransfer.System.real_nine
+#print axioms RealTransfer.System.real_nine
 #print axioms RealTransfer.System.real_from_formula
 #print axioms RealTransfer.System.real_from_inversion
 
