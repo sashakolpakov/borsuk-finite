@@ -765,13 +765,14 @@ alone one can instead use the weaker bound $O(n^2/4^n)$ of Korsky
 \cite[Lemma 2.1]{K}, by inner regularity and lifting a projective
 set to the unit sphere. For comparison with Euclidean transfer of
 measurable obstructions see Davies \cite{D}.
-The accompanying Lean file \texttt{Quaternionic.lean} proves the
-52-part conclusion from the existence, for each $\epsilon>0$, of a
-nonempty finite list of nonzero vectors in $\HH^5$ with independent
-proportion below $5/256+\epsilon$. The transfer and cap proofs are
-outside this formalization. Alexander Kolpakov directed the investigation.
-OpenAI Codex assisted with proof discovery, checks and writing.
-
+The accompanying
+\href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
+checks denominator arithmetic, local chart identities, a projected
+residue bound, the cap integral and the geometric deduction for all
+$44+k$. The finite conclusion remains conditional in Lean. In particular,
+the analytic transfer and quaternionic cap inequality have yet to be
+fully formalized. Alexander Kolpakov directed the investigation.
+OpenAI Codex assisted with proof discovery, checks, formalization and writing.
 
 \begin{thebibliography}{9}
 \bibitem{D} J. Davies.

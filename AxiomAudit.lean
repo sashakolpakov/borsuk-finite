@@ -22,6 +22,12 @@ open FiniteBorsuk
 #print Augment.Obstruction
 #print axioms Augment.augment
 #print axioms Torus.count
+#print axioms Transfer.pair_selected
+#print axioms Transfer.density_integral
+#print axioms Transfer.ArcData.estimates
+#print axioms GroupSlices.Mark.zero_on_slices_of_cutoff
+#print axioms Sampling.minor_arc_normalized
+#print axioms Sampling.minor_arc_frozen
 #print axioms Transfer.two_limits
 #print axioms Transfer.finite_bound
 #print axioms Transfer.Inputs.proportion
@@ -38,7 +44,15 @@ open FiniteBorsuk
 #print axioms RealTransfer.System.Mark.zero_on_slices
 #print axioms RealTransfer.System.Mark.character_sum
 #print axioms RealTransfer.System.Inversion.bound
-#check RealTransfer.System.real_from_inversion
+#print axioms RealTransfer.System.spectral_sum
+#print axioms RealTransfer.Arc.dissection_prod
+#print axioms RealTransfer.Arc.boxSum_bound
+#print axioms RealTransfer.System.center_den
+#print axioms RealTransfer.System.integral_argument
+#print axioms RealTransfer.System.arcBound_integrable
+#print axioms RealTransfer.System.Boxes.build
+#check RealTransfer.System.real_from_formula
+#print axioms RealTransfer.System.real_from_formula
 #print axioms RealTransfer.System.real_from_inversion
 
 #print axioms quaternionicCap
@@ -46,12 +60,20 @@ open FiniteBorsuk
 #print axioms Hurwitz.order_bound
 #print axioms Hurwitz.Chart.local_input_ge_five
 #print axioms Hurwitz.Chart.density_bound
+#print axioms Hurwitz.Family.summable_major
+#print axioms Hurwitz.both_integrable
+#print axioms Hurwitz.asymmetric_operator_bound
+#print axioms Hurwitz.Family.finite_bound
+#check Hurwitz.quaternionic_from_slices
+#print axioms Hurwitz.quaternionic_from_slices
 
 #print axioms MatrixChart.Coord.firstOrder_surjective
 #print axioms MatrixModel.determinant_lower
 #print axioms MatrixModel.residue_operator_bound
 #print axioms Transfer.weighted_proportion
-#check MatrixModel.stage_from_estimates
+#print axioms MatrixModel.mass_sq_le_exp
+#check MatrixModel.stage_from_slices
+#print axioms MatrixModel.stage_from_slices
 #print axioms MatrixModel.stage_from_estimates
 #print MatrixModel.Stage
 #check MatrixModel.asymptotic

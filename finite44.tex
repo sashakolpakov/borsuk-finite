@@ -602,14 +602,15 @@ $n(n+1)/2-1\le d$, so $n/\sqrt d\to\sqrt2$, and embed isometrically.
 \paragraph{Scope and verification.}
 The proof gives no practical size bound for the configuration.
 It uses the double-cap theorem only to evaluate the real independence
-ratio. The accompanying Lean file \texttt{Reduction.lean} proves
-the strict comparison with $1/45$ from the closed form and the
-deduction of the finite counterexample from the existence of finite
-families approximating that value from above. The transfer and
-the cap theorem are not formalized in this file.
+ratio. The accompanying
+\href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
+checks the dimension-nine spherical cap inequality using LeanShadow,
+the local diagonal bound, finite character inversion, and the geometric
+argument in all dimensions $44+k$. The deduction of the finite result
+is conditional on analytic inputs, including the lattice limits,
+Fourier estimates and real incidence formula.
 Alexander Kolpakov directed the investigation. OpenAI Codex assisted
-with proof discovery, checks and writing.
-
+with proof discovery, checks, formalization and writing.
 
 \begin{thebibliography}{9}
 \bibitem{D} J. Davies.

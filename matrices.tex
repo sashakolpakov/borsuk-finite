@@ -642,9 +642,14 @@ positive increment for $\delta$.
 The transfer theorem is independent of the external matrix
 construction. The last corollary uses Korsky's singular value estimate
 as stated in his preprint. We give no practical bound on the number of
-sample points. Alexander Kolpakov directed the investigation. OpenAI
-Codex assisted with proof discovery, checks and writing. This argument
-has not been formally verified.
+sample points. The accompanying
+\href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
+checks, among other steps, a finite matrix Fourier estimate, the
+weighted geometric reduction and the passage to all sufficiently large
+dimensions. The conclusion remains conditional in Lean on the required
+matrix families and sample estimates. Alexander Kolpakov directed the
+investigation. OpenAI Codex assisted with proof discovery, checks,
+formalization and writing.
 
 \begin{thebibliography}{9}
 \bibitem{D} J. Davies, \href{https://arxiv.org/abs/2610.12301}

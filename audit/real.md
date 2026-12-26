@@ -65,7 +65,27 @@ The theorem `System.neighborhood_mass` proves eventual positive mass for every o
 
 Take a compact metric space $\Omega$ with a Borel probability $\kappa$ and jointly measurable endpoint evaluations $f,g:B\times \Omega\to [0,1]$. In the intended application, $\Omega$ consists of ordered incident pairs and the two functions evaluate a slice density at their respective endpoints. Lean proves that for $G(b,b')=\int f(b,w)g(b',w)\,d\kappa(w)$, the function $c\mapsto \int G(b,b+c)\,db$ is continuous. The proof identifies it with an inner product in $L^2(db\otimes d\kappa)$ and uses continuity of translation of the second input. The theorem `System.Mark.zero_on_slices` then needs only the convergence to zero of the normalized pair integrals with the actual chart congruences. It yields $G(b,b)=0$ for almost every $b$. The constructor `System.Mark.incidence_data` also fits this result into the abstract two-limit argument with the spectral cutoff identity and slice mass bound as inputs. These declarations and `exists_system` print only propositional extensionality, classical choice and quotient soundness.
 
-The local proof leaves open the construction of the endpoint densities from the limiting law, the lattice equidistribution and frequency estimates, the inversion formula identifying the finite spectral cutoffs with the congruence pair integrals, and the removal of repeated lines. The [real application](../FiniteBorsuk/RealApplication.lean) treats the additional cap and mass comparison separately. The common projective appendix over all three fields remains a written argument here.
+## From the integer box to the obstruction
+
+The assumptions of [real_from_formula](../FiniteBorsuk/RealFormula.lean)
+are spelled out in [Boxes](../FiniteBorsuk/RealEstimates.lean) and its
+theorem signature. The proof takes the unmarked limits, a uniform estimate
+at those limiting laws and a per-character real inversion formula as
+inputs. The first limit permits a constant that depends on the fixed
+cylinder.
+
+* [Sampling](../FiniteBorsuk/Sampling.lean) proves the interval estimate, rational occupancy, Parseval and tensorization for an arbitrary subset of an integer interval. [RealMinor](../FiniteBorsuk/RealMinor.lean) treats weighted nine-dimensional boxes, including coincident frequencies at the center of an arc. With no orthogonal pair in the support, the complex integral vanishes.
+* [RealArcs](../FiniteBorsuk/RealArcs.lean) gives a disjoint measurable periodic choice of arcs. At a fixed center and scaled displacement bounded by $T$, the choice is forced once $q(T+1)<N$. [RealDissection](../FiniteBorsuk/RealDissection.lean) proves the product integral formula including the $N^2$ Jacobian.
+* [RealCharacters](../FiniteBorsuk/RealCharacters.lean) constructs a countable union of the finite character groups, exhausts it by increasing finite cutoffs and checks the congruence sum. [RealCenters](../FiniteBorsuk/RealCenters.lean) and [RealRoots](../FiniteBorsuk/RealRoots.lean) identify this group with rational centers modulo one and check the phase and denominator. [RealSeries](../FiniteBorsuk/RealSeries.lean) proves integrability of a common inverse-cube bound in both the denominator and real frequency, sufficient in order nine.
+* [RealWeights](../FiniteBorsuk/RealWeights.lean) and [SamplePair](../FiniteBorsuk/SamplePair.lean) relate empirical probability to the box normalization for every sublist. [RealEstimates](../FiniteBorsuk/RealEstimates.lean) joins these arguments. The finite minor arc bound and vanishing integral are proved for all eligible sublists given individual phase identities, edge detection and list sizes.
+* [Selection](../FiniteBorsuk/Selection.lean) constructs a measurable version of the limiting density with values in $[0,1]$. [RealRadial](../FiniteBorsuk/RealRadial.lean) compares the support of averages under two radial laws. [DoubleCap](../FiniteBorsuk/DoubleCap.lean) applies LeanShadow's real spherical theorem, passing from zero incidence to avoidance and evaluating the integral exactly. [RealApplication](../FiniteBorsuk/RealApplication.lean) assembles the cap and the local argument.
+
+It remains to supply the congruence-filtered boxes, common continuous kernel
+and parametrization, verify their size, phase and convergence hypotheses,
+prove the major arc estimate on the limiting laws and identify each real
+frequency integral with its incidence integral. Distinct rational lines
+and general-order coloring results need additional work. The quaternionic
+cap inequality requires a separate proof.
 
 To check the local proof independently run the following from the repository root.
 
