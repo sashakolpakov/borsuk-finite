@@ -27,6 +27,11 @@ Finite44.Quaternionic.reduction_of_approximation
 'Finite44.Quaternionic.reduction_of_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
 def FiniteBorsuk.Augment.Obstruction : ℕ → ℕ → Prop :=
 fun d m => ∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin m), Metric.diam (P a) < Metric.diam S
+FiniteBorsuk.finite_dim_44 :
+  ∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S
+'FiniteBorsuk.finite_dim_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.finite_borsuk (k : ℕ) : Augment.Obstruction (44 + k) (45 + k)
+'FiniteBorsuk.finite_borsuk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteBorsuk.Augment.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteBorsuk.Torus.count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteBorsuk.Transfer.pair_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,7 +99,7 @@ fun A [MeasurableSpace A.Params] [BorelSpace A.Params] =>
           P.map Prod.fst = ν →
             ∀ᵐ (z : RealTransfer.System.Param) ∂MeasureTheory.Measure.count.prod MeasureTheory.volume,
               ‖Transfer.pair (RealTransfer.System.realKernel RealTransfer.System.scale) P z‖ ≤
-                RealTransfer.System.arcBound D z
+                RealTransfer.System.mixedBound D z
 def FiniteBorsuk.RealTransfer.System.Formula : (A : RealTransfer.System 9) →
   [inst : MeasurableSpace A.Params] → [BorelSpace A.Params] → Prop :=
 fun A [MeasurableSpace A.Params] [BorelSpace A.Params] =>
@@ -110,6 +115,21 @@ fun A [MeasurableSpace A.Params] [BorelSpace A.Params] =>
           ∫ (x : ℝ),
             Transfer.pair (RealTransfer.System.realKernel RealTransfer.System.scale) P
               ((RealTransfer.System.embedFrequency j) r, x)
+'FiniteBorsuk.RealTransfer.System.mesh_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.polar_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.lift_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.riemann_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.annihilator_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.arithmetic_decay_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.real_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.mixedBound_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.major_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.lat_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.angularAverage_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.angular_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.radial_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.moment_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.RealTransfer.System.formula_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 FiniteBorsuk.RealTransfer.System.real_nine (A : RealTransfer.System 9) [MeasurableSpace A.Params] [BorelSpace A.Params]
   (hr : A.Riemann) (hm : A.Major) (hi : A.Formula) (k : ℕ) : Augment.Obstruction (44 + k) (45 + k)
 'FiniteBorsuk.RealTransfer.System.real_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -220,4 +240,4 @@ FiniteBorsuk.MatrixModel.asymptotic {q : ℕ} (hq : 1 ≤ q) {c : ℝ} (hc : 0 <
   (hs : ∀ᶠ (t : ℕ) in Filter.atTop, MatrixModel.Stage q t c) :
   ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
 'FiniteBorsuk.MatrixModel.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 1279 project and 1519 LeanShadow theorem declarations.
+Axiom audit passed for 1584 project and 1519 LeanShadow theorem declarations.

@@ -1,6 +1,7 @@
 module
 
 public import FiniteBorsuk.RealCenters
+public import FiniteBorsuk.RealMixed
 public import FiniteBorsuk.RealWeights
 public import FiniteBorsuk.SamplePair
 public import FiniteBorsuk.ArcTransfer
@@ -56,7 +57,7 @@ structure Boxes (L : Lists Y Vec) (K : Kernels Y) (μ : ProbabilityMeasure Y) wh
   major : ∀ ν, (ν = μ ∨ ∃ j, ν = level j) →
     ∀ P : ProbabilityMeasure (Y × Bool), P.map Prod.fst = ν →
       AEStronglyMeasurable (pair K P) (Measure.count.prod volume) ∧
-        (∀ᵐ z ∂Measure.count.prod volume, ‖pair K P z‖ ≤ arcBound D z)
+        (∀ᵐ z ∂Measure.count.prod volume, ‖pair K P z‖ ≤ mixedBound D z)
 
 variable {L : Lists Y Vec} {K : Kernels Y} {μ : ProbabilityMeasure Y} (H : Boxes L K μ)
 include H
@@ -87,7 +88,7 @@ omit [CompactSpace Y] in
 theorem Boxes.last_integrable (P : ProbabilityMeasure (Y × Bool)) (hP : P.map Prod.fst = μ) :
     Integrable (pair K P) (Measure.count.prod volume) := by
   obtain ⟨hm, hb⟩ := H.major μ (.inl rfl) P hP
-  exact (arcBound_integrable H.D).mono' hm hb
+  exact (mixedBound_integrable H.D).mono' hm hb
 
 omit H in
 private theorem dissection_zero {S : Finset ℤ} {N : ℕ} (hN : 0 < N)
@@ -111,7 +112,7 @@ theorem Boxes.build (hv : ∀ j r i, L.vector j r i ≠ 0) :
       (H.box j r) (centerEquiv z.1).val z.2
   refine ⟨⟨continuous_fst, fullList L, ?_, H.level, H.riemann, H.congruence,
     (fun j r => arcMask (H.N j r)), ?_, (fun j => arcBound (C j)),
-    (fun j => arcBound_integrable _), ?_, ?_, arcBound H.D, arcBound_integrable _,
+    (fun j => arcBound_integrable _), ?_, ?_, mixedBound H.D, mixedBound_integrable _,
     (fun j => H.major _ (.inr ⟨j, rfl⟩))⟩⟩
   · rintro j r _ ⟨s, _, rfl⟩
     rw [fullList, projection, projection]

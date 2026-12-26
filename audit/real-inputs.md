@@ -1,29 +1,29 @@
 # Checking the three hypotheses of the real order-nine theorem
 
 This note matches the written argument to the objects in
-[RealNine.lean](../FiniteBorsuk/RealNine.lean). These are proposed
-mathematical proofs of hypotheses still open in Lean. The three
-propositions and the type of the conditional conclusion are printed
-in the [axiom report](lean.txt).
+[RealNine.lean](../FiniteBorsuk/RealNine.lean). The [axiom report](lean.txt) prints all three
+propositions. The written argument for the second uses a stronger
+estimate than is necessary in order nine. The last paragraph of that
+section explains the alternative bound used in Lean.
 
 Write $D=\{x\in\mathbb R^9:1/2\le\|x\|\le1\}$ and $V=|D|$.
 Let $\lambda$ be normalized volume on $D$. For $i=7,8$ put
 
-\[
+$$
  m_i=\int_{1/2}^1 r^i\,dr=\frac{1-2^{-i-1}}{i+1},\qquad
  d\rho_i(r)=\mathbf 1_{[1/2,1]}(r)\,r^i\,dr/m_i .
-\]
+$$
 
 Let $B$ be the product of the local complements with Haar probability,
 $\psi$ the null chart, and $U$ a uniform vector in $\widehat{\mathbb Z}^9$
 independent of $b\in B$. Put $M_j=\prod_{p\le j}p^j$. The two unmarked
 laws in [RealLaws](../FiniteBorsuk/RealLaws.lean) are
 
-\[
+$$
  \lambda\otimes\tau_j,\quad \tau_j=\mathcal L(\psi(b)+M_j U),
  \qquad
  \lambda\otimes\tau,\quad \tau=\mathcal L(\psi(b)).
-\]
+$$
 
 Indeed the polar decomposition of normalized volume is uniform
 direction times $\rho_8$. The coordinate truncation to the cube has
@@ -49,12 +49,12 @@ For a continuous test $F$ on the real cube times the observed residues
 and a single $a\in R$, the points $x/N$ with $x\equiv a\bmod Q$ form a
 translated mesh of spacing $Q/N$. At fixed $a$ one has
 
-\[
+$$
  (Q/N)^9 \sum_{\substack{x\equiv a\bmod Q\\x/N\in D}}
  F(x/N,a\bmod M_m)
  \longrightarrow
  \int_D F(u,a\bmod M_m)\,du .
-\]
+$$
 
 On each half-open mesh cube extend its value at the mesh vertex
 constantly, setting the value to zero for vertices outside $D$.
@@ -110,13 +110,25 @@ residues, then apply the finite estimate for each real argument.
 Averaging over $A,A'$ preserves the estimate. Including the kernel
 factor $c^2$ from the next section yields an admissible constant
 
-\[
+$$
  D_0=2^{10} c^2\max(1,V^{-1})
-\]
+$$
 
 in front of $q^{-3}(1+|t|)^{-3}$. For $|t|\le1$ the loss in replacing
 one by $(1+|t|)^{-3}$ is at most eight. For $|t|\ge1$ the same
 factor suffices for $|t|^{-9/2}$. The bound is uniform in $j$.
+
+The [Lean bound](../FiniteBorsuk/RealMixed.lean) takes a different
+route. At fixed noise in the two lifts, Cauchy–Schwarz and translation
+in the chart give a squared arithmetic bound of $(4/q)^7$. At fixed
+arithmetic coordinates Plancherel gives decay of order $9/2$ in $t$.
+If the two estimates are $|I|\le A$ and $|I|\le B$, then
+$|I|^3\le A^2 B$. This gives
+$|I|\le C q^{-7/3}(1+|t|)^{-3/2}$ for a fixed $C$.
+There are at most $q$ characters of order $q$. The numerical series
+is bounded by a multiple of $\sum_{q\ge1}q^{-4/3}$, and the integral
+over the real variable converges. The estimate with inverse cubes
+above also implies this weaker bound since $q,1+|t|\ge 1$.
 
 ## Formula
 
@@ -134,13 +146,13 @@ convergence in this substitution.
 At zero the Jacobian $1/(rs)$ changes the radial laws to $\rho_7$ and
 contributes $(m_7/m_8)^2$. Fourier inversion therefore gives
 
-\[
+$$
  \int_{\mathbb R}\iint e^{2\pi i t x\cdot y}g(x)h(y)
  \,d\lambda(x)d\lambda(y)\,dt
  =
  \frac{35}{32}\left(\frac{m_7}{m_8}\right)^2
  \int g(r\omega)h(s\theta)\,d\rho_7(r)d\rho_7(s)d\kappa(\omega,\theta),
-\]
+$$
 
 where $\kappa$ is the common rotation of the first two coordinate axes.
 Both sides are continuous bilinear forms on $L^2(\lambda)$.

@@ -98,7 +98,7 @@ def boxes (hc : 0 ≤ c) (level : ℕ → ProbabilityMeasure Ambient)
     (hj : Tendsto level atTop (𝓝 μ))
     (hm : ∀ ν, (ν = μ ∨ ∃ j, ν = level j) →
       ∀ P : ProbabilityMeasure (Ambient × Bool), P.map Prod.fst = ν →
-      ∀ᵐ z ∂Measure.count.prod volume, ‖pair (realKernel c) P z‖ ≤ arcBound D z) :
+      ∀ᵐ z ∂Measure.count.prod volume, ‖pair (realKernel c) P z‖ ≤ mixedBound D z) :
     Boxes A.lists (realKernel c) μ where
   N := radius
   pos := radius_pos

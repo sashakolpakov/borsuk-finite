@@ -1,8 +1,12 @@
 # The finite Borsuk problem
 
-**Status — research drafts and partial formal verification.** The three mathematical arguments
-are available for review. A successful Lean build checks the implications listed below.
-It does not yet establish any of the three final lower bounds unconditionally.
+**Lean proves that a finite subset of Euclidean 44-space requires at least
+46 parts of strictly smaller diameter.** The [theorem](FiniteBorsuk/Finite44.lean)
+allows the 45 proposed pieces to overlap. More generally, it proves
+$b_{\mathrm{fin}}(44+k)\ge 46+k$ for every integer $k\ge0$.
+
+The stronger quaternionic estimate and the asymptotic estimate below
+are research drafts with partial Lean proofs.
 
 Drafts dated 26 December 2026. Here $b_{\mathrm{fin}}(d)$
 is the largest number of parts of strictly smaller diameter needed
@@ -10,8 +14,8 @@ by a finite set of positive diameter in Euclidean dimension $d$.
 
 | Manuscript | Result in the draft | What the proof uses |
 | --- | --- | --- |
-| [Quaternionic projectors](quaternionic.pdf) · [source](quaternionic.tex) | $b_{\mathrm{fin}}(44+k)\ge52+k$ for every integer $k\ge0$ | Orthogonality of lines in $\mathbb H^5$, the Hurwitz order and a projective cap bound proved in the appendix |
 | [Real projectors](finite44.pdf) · [source](finite44.tex) | $b_{\mathrm{fin}}(44+k)\ge46+k$. For $n\ge7$, distinct rational lines in $\mathbb R^n$ attain the measurable independence ratio in the limit | A separate scalar proof, with no quaternionic approximation step |
+| [Quaternionic projectors](quaternionic.pdf) · [source](quaternionic.tex) | $b_{\mathrm{fin}}(44+k)\ge52+k$ for every integer $k\ge0$ | Orthogonality of lines in $\mathbb H^5$, the Hurwitz order and a projective cap bound proved in the appendix |
 | [Matrix pairings](matrices.pdf) · [source](matrices.tex) | $\log b_{\mathrm{fin}}(d)\ge d^{1/2+\delta}$ for an absolute $\delta>0$ and all sufficiently large $d$ | The transfer theorem in this draft and the matrix construction in [Korsky, Lemma 3.1](https://hexagonmath.org/pdf/2612.05775v1#page=5) |
 
 The claims are for **finite Euclidean sets**. Earlier compact examples
@@ -26,7 +30,7 @@ edges. None of the drafts determines the first dimension of failure.
 ## What the literature search found
 
 Read the [three mathematical reviews and priority search](audit/README.md).
-The proposed contribution in each case is a transfer to finite families
+The contribution under review in each case is a transfer to finite families
 with exact diameter edges. The search found no previous proof of these
 finite conclusions. It cannot certify priority. The matrix
 draft was written within days of Korsky's preprint. The reviews are AI-assisted.
@@ -77,6 +81,17 @@ lake build
 lake env lean AxiomAudit.lean
 ~~~
 
+For the dimension-44 statement alone, after building the project, run
+
+~~~sh
+lake env lean --stdin <<'LEAN'
+import FiniteBorsuk.Finite44
+#check FiniteBorsuk.finite_dim_44
+#print axioms FiniteBorsuk.finite_dim_44
+#print axioms FiniteBorsuk.finite_borsuk
+LEAN
+~~~
+
 [check.py](check.py) evaluates both cap fractions exactly and checks
 local formulas on deterministic samples at all primes through 31.
 These calculations do not establish the limiting arguments.
@@ -84,38 +99,39 @@ These calculations do not establish the limiting arguments.
 ## What Lean proves
 
 The entry point is [FiniteBorsuk.lean](FiniteBorsuk.lean).
-[AxiomAudit.lean](AxiomAudit.lean) prints the signatures of the conditional
-results and checks every theorem declaration imported from this project
+[AxiomAudit.lean](AxiomAudit.lean) prints the signatures of the main results and checks every theorem declaration imported from this project
 and the vendored cap library against an allowlist of propositional
 extensionality, classical choice and quotient soundness. Hypotheses are
 visible in theorem types, so a clean axiom audit does not discharge them.
 
 [Read the audit output](audit/lean.txt) to see the exact theorem types
-and their remaining hypotheses. The [automated build](https://github.com/sashakolpakov/borsuk-finite/actions/workflows/lean.yml)
+and any remaining hypotheses. The [automated build](https://github.com/sashakolpakov/borsuk-finite/actions/workflows/lean.yml)
 reruns the Python checks, Lean compilation and axiom audit on proof changes.
 
 ### Real lines
 
-[RealNine.lean](FiniteBorsuk/RealNine.lean) constructs the reduction to
-three explicit analytic statements. The lists, measures, kernel, cap
-and arithmetic system have definitions in Lean. This version uses
-the radii $N=16M_j(r+1)$ to obtain a uniform lower bound on each list
-size at fixed precision. The [real audit](audit/real.md) explains this
-choice and the relation to the paper. A [separate proof note](audit/real-inputs.md)
-works through the three hypotheses in the normalization of the Lean
-development. Those arguments are currently written mathematics.
+[Finite44.lean](FiniteBorsuk/Finite44.lean) proves `finite_dim_44` and
+`finite_borsuk`. The first statement spells out the set, its diameter
+and the impossible cover in standard mathlib notation. The second adds
+$k$ dimensions and $k$ required parts. Neither has an analytic assumption.
 
-| Input to `real_nine` | Still to prove |
+[RealNine](FiniteBorsuk/RealNine.lean) isolates three intermediate
+statements. The table shows where each is proved.
+
+| Statement | Lean proof |
 | --- | --- |
-| `Riemann` | At each fixed residue precision, the normalized integer sums approach the prescribed level law. |
-| `Major` | The Fourier kernel has a uniform integrable bound for every marking of the limiting laws. |
-| `Formula` | The real integral at each arithmetic character equals the corresponding orthogonality incidence integral. |
+| `Riemann` | [RealRiemann](FiniteBorsuk/RealRiemann.lean) identifies the weak limit of the congruence-filtered grids at each fixed precision. |
+| `Major` | [RealMajor](FiniteBorsuk/RealMajor.lean) bounds the Fourier integral uniformly over the lifted laws, the final law and all measurable markings. |
+| `Formula` | [RealMoment](FiniteBorsuk/RealMoment.lean) and [Finite44](FiniteBorsuk/Finite44.lean) combine [angular averaging](FiniteBorsuk/RealAngular.lean) with [Fourier inversion](FiniteBorsuk/RealInversion.lean) for every arithmetic character. |
 
-Lean checks the [actual grid](FiniteBorsuk/RealGrid.lean), [kernel entries](FiniteBorsuk/RealKernel.lean),
-[minor arc estimates](FiniteBorsuk/RealMinor.lean), [dissection](FiniteBorsuk/RealDissection.lean),
-[second unmarked limit](FiniteBorsuk/RealLaws.lean), [positive local mass](FiniteBorsuk/RealHaar.lean)
-and [real cap](FiniteBorsuk/DoubleCap.lean). The separate rational-line
-and coloring theorems for general orders require more work.
+Lean takes $N=16M_j(r+1)$ to bound the size of each list at fixed
+precision. For the second limit it combines two separate Fourier
+bounds to get the integrable estimate
+$C q^{-7/3}(1+|t|)^{-3/2}$. The [real audit](audit/real.md) and
+[calculation of constants](audit/real-inputs.md) explain these choices.
+The formal proof treats the Borsuk bound. It does not establish every
+statement in the manuscript about distinct rational lines in general
+order or give a practical list of points.
 
 ### Quaternionic lines and matrix pairings
 

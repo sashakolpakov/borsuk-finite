@@ -1,6 +1,6 @@
 # Audit of the real transfer and the shared cap proof
 
-Reviewed on 26 December 2026 against the research drafts [finite44.tex](../finite44.tex) and [cap-proof.tex](../cap-proof.tex). This is a mathematical assessment. The Lean proofs below cover specific steps. I found no counterexample or fatal gap in the written real transfer or the cap argument. A complete Lean proof of the transfer is still missing.
+Reviewed on 26 December 2026 against the research drafts [finite44.tex](../finite44.tex) and [cap-proof.tex](../cap-proof.tex). This is a mathematical assessment. The Lean proofs below cover specific steps. I found no counterexample or fatal gap in the written real transfer or the cap argument. The order-nine obstruction is the formalization target. The written transfer in arbitrary order has wider scope.
 
 ## What the argument would add
 
@@ -76,7 +76,7 @@ cylinder.
 
 * [Sampling](../FiniteBorsuk/Sampling.lean) proves the interval estimate, rational occupancy, Parseval and tensorization for an arbitrary subset of an integer interval. [RealMinor](../FiniteBorsuk/RealMinor.lean) treats weighted nine-dimensional boxes, including coincident frequencies at the center of an arc. With no orthogonal pair in the support, the complex integral vanishes.
 * [RealArcs](../FiniteBorsuk/RealArcs.lean) gives a disjoint measurable periodic choice of arcs. At a fixed center and scaled displacement bounded by $T$, the choice is forced once $q(T+1)<N$. [RealDissection](../FiniteBorsuk/RealDissection.lean) proves the product integral formula including the $N^2$ Jacobian.
-* [RealCharacters](../FiniteBorsuk/RealCharacters.lean) constructs a countable union of the finite character groups, exhausts it by increasing finite cutoffs and checks the congruence sum. [RealCenters](../FiniteBorsuk/RealCenters.lean) and [RealRoots](../FiniteBorsuk/RealRoots.lean) identify this group with rational centers modulo one and check the phase and denominator. [RealSeries](../FiniteBorsuk/RealSeries.lean) proves integrability of a common inverse-cube bound in both the denominator and real frequency, sufficient in order nine.
+* [RealCharacters](../FiniteBorsuk/RealCharacters.lean) constructs a countable union of the finite character groups, exhausts it by increasing finite cutoffs and checks the congruence sum. [RealCenters](../FiniteBorsuk/RealCenters.lean) and [RealRoots](../FiniteBorsuk/RealRoots.lean) identify this group with rational centers modulo one and check the phase and denominator. [RealSeries](../FiniteBorsuk/RealSeries.lean) proves integrability of the inverse-cube bound used at fixed congruence precision.
 * [RealWeights](../FiniteBorsuk/RealWeights.lean) and [SamplePair](../FiniteBorsuk/SamplePair.lean) relate empirical probability to the box normalization for every sublist. [RealEstimates](../FiniteBorsuk/RealEstimates.lean) joins these arguments. The finite minor arc bound and vanishing integral are proved for all eligible sublists given individual phase identities, edge detection and list sizes.
 * [Selection](../FiniteBorsuk/Selection.lean) constructs a measurable version of the limiting density with values in $[0,1]$. [RealRadial](../FiniteBorsuk/RealRadial.lean) compares the support of averages under two radial laws. [DoubleCap](../FiniteBorsuk/DoubleCap.lean) applies LeanShadow's real spherical theorem, passing from zero incidence to avoidance and evaluating the integral exactly. [RealApplication](../FiniteBorsuk/RealApplication.lean) assembles the cap and the local argument.
 
@@ -105,18 +105,38 @@ same law. [RealLevels](../FiniteBorsuk/RealLevels.lean) proves that this
 implies weak convergence. The endpoint densities use the exact
 [radial probabilities](../FiniteBorsuk/RealRadii.lean) with powers 8 and 7.
 
-Three inputs to `real_nine` remain open in Lean. Their proposed written
-proofs are collected [here](real-inputs.md). The hypothesis `Riemann`
-is convergence of the projected lattice sums for every fixed precision.
-The hypothesis `Major` is a uniform inverse-cube bound over all the
-limiting laws and all markings. [Plancherel](../FiniteBorsuk/Plancherel.lean)
-proves the Archimedean bilinear estimate and its normalized restriction
-to finite-volume sets. It still needs to be combined with the residue
-estimates for these laws. The hypothesis `Formula` is the identity between
-the real frequency integral and the incidence integral at a single
-arithmetic character. The scale cancels the angular density $35/32$
-and the two radial Jacobians. Proving the identity with this normalization
-is part of the remaining task.
+The following files address the three analytic inputs to `real_nine`.
+[The calculation of constants](real-inputs.md) uses the notation of the
+paper. The major estimate below gives a second proof with different
+exponents.
+
+* [RealRiemann](../FiniteBorsuk/RealRiemann.lean) puts together the
+  [CRT enumeration](../FiniteBorsuk/RealCounting.lean), [uniformity of the
+  lifted residues](../FiniteBorsuk/RealFiber.lean), [mesh limit](../FiniteBorsuk/RealMesh.lean)
+  and [polar integration](../FiniteBorsuk/RealPolar.lean). Applying the
+  same limit to the constant test one gives the denominator.
+* [RealDual](../FiniteBorsuk/RealDual.lean) bounds the measure of the
+  kernel of a character pairing on the complement by $(4/q)^7$.
+  For $r$ the order of the fourth power of the root at one, project
+  all $r^9$ coordinate shifts to the complement. The two discarded
+  coordinates distinguish the shifts landing in the kernel, so at
+  most $r^2$ shifts land there. Translation invariance gives $r^{-7}$
+  and $q\le4r$. [RealCancellation](../FiniteBorsuk/RealCancellation.lean)
+  obtains the square root of the kernel bound by Cauchy–Schwarz.
+  [RealDecay](../FiniteBorsuk/RealDecay.lean) applies Plancherel to
+  the rescaled shell. [RealMixed](../FiniteBorsuk/RealMixed.lean)
+  combines the estimates and proves integrability.
+  [RealMajor](../FiniteBorsuk/RealMajor.lean) treats all selected laws,
+  keeping the two translation offsets fixed for arithmetic cancellation.
+* [RealLatitude](../FiniteBorsuk/RealLatitude.lean) evaluates the density
+  of the inner product. [RealRotation](../FiniteBorsuk/RealRotation.lean)
+  proves continuity of the rotation average for measurable selections.
+  [RealAngular](../FiniteBorsuk/RealAngular.lean) then reduces the shell
+  integral to a single real Fourier transform. [RealInversion](../FiniteBorsuk/RealInversion.lean)
+  evaluates this transform at zero. The scale cancels $35/32$ and the
+  two radial Jacobians. [RealMoment](../FiniteBorsuk/RealMoment.lean)
+  restores the arithmetic character and justifies the exchange of
+  integrals by the uniform real bound.
 
 The paper's distinct rational lines and general-order coloring theorems
 also need additional arguments beyond the order-nine obstruction.

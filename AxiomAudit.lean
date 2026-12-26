@@ -20,6 +20,10 @@ import FiniteBorsuk
 open FiniteBorsuk
 
 #print Augment.Obstruction
+#check finite_dim_44
+#print axioms finite_dim_44
+#check finite_borsuk
+#print axioms finite_borsuk
 #print axioms Augment.augment
 #print axioms Torus.count
 #print axioms Transfer.pair_selected
@@ -61,6 +65,21 @@ open FiniteBorsuk
 #print RealTransfer.System.Riemann
 #print RealTransfer.System.Major
 #print RealTransfer.System.Formula
+#print axioms RealTransfer.System.mesh_limit
+#print axioms RealTransfer.System.polar_shell
+#print axioms RealTransfer.System.lift_average
+#print axioms RealTransfer.System.riemann_proved
+#print axioms RealTransfer.System.annihilator_mass
+#print axioms RealTransfer.System.arithmetic_decay_shift
+#print axioms RealTransfer.System.real_decay
+#print axioms RealTransfer.System.mixedBound_integrable
+#print axioms RealTransfer.System.major_proved
+#print axioms RealTransfer.System.lat_law
+#print axioms RealTransfer.System.angularAverage_continuous
+#print axioms RealTransfer.System.angular_oscillation
+#print axioms RealTransfer.System.radial_inversion
+#print axioms RealTransfer.System.moment_formula
+#print axioms RealTransfer.System.formula_from_moments
 #check RealTransfer.System.real_nine
 #print axioms RealTransfer.System.real_nine
 #print axioms RealTransfer.System.real_from_formula

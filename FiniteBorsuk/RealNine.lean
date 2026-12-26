@@ -49,7 +49,7 @@ def Riemann : Prop :=
 def Major : Prop :=
   ∃ D : ℝ, ∀ ν, (ν = A.target (radii 8) ∨ ∃ j, ν = A.level (radii 8) j) →
     ∀ P : ProbabilityMeasure (Ambient × Bool), P.map Prod.fst = ν →
-      ∀ᵐ z ∂Measure.count.prod volume, ‖pair (realKernel scale) P z‖ ≤ arcBound D z
+      ∀ᵐ z ∂Measure.count.prod volume, ‖pair (realKernel scale) P z‖ ≤ mixedBound D z
 
 /-- Real inversion for a single arithmetic character, without any
 summation over denominators. -/
