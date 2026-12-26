@@ -1,0 +1,656 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor}
+\definecolor{ink}{HTML}{164967}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\zh}{\widehat{\Z}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tran}{^{\mathsf T}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{Finite rational configurations for bilinear orthogonality\\
+and the Borsuk problem for finite sets}
+\author{Alexander Kolpakov}
+\date{Research draft \quad 26 December 2026}
+\hypersetup{pdftitle={Finite rational configurations for bilinear orthogonality and the Borsuk problem for finite sets},pdfauthor={Alexander Kolpakov}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For rational systems of matrix pairings with sufficiently many columns,
+we transfer bounds on the measure of sets avoiding simultaneous zeros
+to bounds on the independence ratio of finite rational configurations.
+Applied to the integer matrices constructed by Korsky, this yields
+$\log b_{\rm fin}(d)\ge d^{1/2+\delta}$ for an absolute $\delta>0$
+and all sufficiently large $d$. The construction of the matrix spaces is
+used here as an external input. Applied to a single inner product,
+the transfer includes all dimensions at least seven.
+\end{abstract}
+
+\section{Statement}
+
+Korsky \cite{K} gives a compact example with a lower bound of order
+$d^{1/2+\delta}$ on the logarithm of the Borsuk number. We show how
+to retain this form of lower bound with finite sets. In a compact
+example the closure of a part of strictly smaller diameter still
+avoids diameter pairs. An arbitrary finite sample need not inherit
+the obstruction. We build samples by imposing congruence conditions
+on a lattice. The argument keeps exact incidences at every finite
+stage. Related transference problems for forbidden Euclidean distances
+were studied by Davies \cite{D}.
+
+Take a rational linear subspace $E\subseteq M_k(\R)$ of dimension $h>0$,
+meaning that $E$ has a basis of rational matrices. Write $n=k\ell$ and
+identify $\R^n$ with the space of real $k\times\ell$ matrices. Let $U$ be
+its open subset of matrices of row rank $k$. An ordered pair $(X,Y)$ is
+forbidden if $XY\tran\perp E$ in the Frobenius inner product. A set
+is independent if it has no forbidden ordered pair, including pairs with
+equal entries. This convention also covers nonsymmetric relations.
+The applications have $I\in E$ and $E=E\tran$, so that the relation
+on $U$ defines an undirected graph without loops.
+
+\begin{theorem}\label{transfer}
+Suppose
+\[
+ \ell\ge7k,\qquad \ell/2>2h,\qquad (\ell-2k)/2>h+1.
+\]
+Let $K\subset U$ be compact with positive volume and boundary of
+Lebesgue measure zero. Give it a continuous nonnegative weight $w$
+with $\int_K w>0$. Let $a$ be the supremum of $\int_A w/\int_K w$
+over all compact independent $A\subset K$. For every $\eps>0$ there
+is a nonempty finite $V\subset K\cap\Q^n$ such that every independent
+$S\subset V$ satisfies
+\[
+  \sum_{X\in S} w(X) \ \le\ (a+\eps)\sum_{X\in V}w(X),
+  \qquad \sum_{X\in V}w(X)>0 .
+\]
+\end{theorem}
+
+\noindent
+The grids below carry the original weights $w$ because each chosen
+residue class of a given modulus has the same probability.
+
+\section{Pairings and real incidence}
+
+Choose a basis $B_1,\ldots,B_h$ of $E$ by row reduction over the
+rationals followed by clearing one common denominator. Thus every
+$B_i$ is integral and there are distinct pivot positions $(r_i,s_i)$
+and a positive integer $D$ with
+$(B_j)_{r_i,s_i}=D\,\ind_{i=j}$. Put
+\[
+ L(M)=(\ang{B_i}{M})_{i=1}^h,\quad
+ F(X,Y)=L(XY\tran),\quad B(\theta)=\sum_i\theta_iB_i,\quad
+ e(t)=\exp(2\pi\mathrm i t).
+\]
+The differential of $F$ in $X$ alone is surjective when $Y\in U$.
+Indeed $H\mapsto HY\tran$ is onto $M_k$, and $L$ is onto. The same
+argument works in $Y$ for each $X\in U$. The incidence manifold
+$\mathcal I=\{F=0\}\cap U^2$ is therefore smooth of dimension $2n-h$,
+and both coordinate projections are submersions.
+
+Fix a smooth nonnegative cutoff $\rho$ compactly supported in $U$
+and equal to one on a neighborhood of $K$. Write
+\[
+ d\Gamma=\rho(X)\rho(Y)\,
+ \frac{d\mathcal H^{2n-h}|_{\mathcal I}}
+ {\sqrt{\det(DF\,DF\tran)}} .
+\]
+Here $\mathcal H^{2n-h}$ denotes surface measure. Submersion charts
+on a finite cover of the compact support show that both marginals
+are bounded by a constant times Lebesgue measure. The same charts
+give, for a sufficiently small ball of radius $t$ centered at
+$(X_0,Y_0)\in\mathcal I\cap K^2$, an upper bound $C t^{n-h}$ on the
+densities of the marginals of $\Gamma$ restricted to that ball.
+Indeed the remaining $n-h$ coordinates on each local fiber vary by
+$O(t)$. The ball itself has $\Gamma$-measure at least $C' t^{2n-h}$.
+
+It follows that if $0\le f\le1$ is supported on $K$ and
+$\int f(X)f(Y)\,d\Gamma=0$, then the Lebesgue density points of
+$\{f>0\}$ form an independent set. Otherwise the exceptional pairs
+in a ball at two such points have measure at most
+$C t^{n-h}o(t^n)=o(t^{2n-h})$, a contradiction. All these density
+points belong to $K$ by closedness. By inner regularity,
+\begin{equation}\label{density}
+  \int_K wf\le a\int_K w .
+\end{equation}
+
+For $u,v$ supported in a fixed bounded box,
+\begin{equation}\label{real}
+ \left|\int u(X)v(Y)e(\beta\cdot F(X,Y))\,dX\,dY\right|
+ \le C(1+\norm{\beta}_\infty)^{-\ell/2}\norm{u}_2\norm{v}_2 .
+\end{equation}
+Indeed, freeze all rows except row $r_i$ of $X$ and row $s_i$ of $Y$,
+where $|\beta_i|=\norm{\beta}_\infty$. The other terms in the phase
+are constant or separate linear phases in the two rows. Plancherel
+on $\R^\ell$ for the remaining pairing of coefficient $D\beta_i$
+gives $(D|\beta_i|)^{-\ell/2}$, and Cauchy--Schwarz integrates the
+frozen variables. Use the trivial bound for small $\beta$. In particular
+for bounded measurable $u,v$ supported on $K$,
+\begin{equation}\label{coarea}
+ \int_{\R^h}\int u(X)v(Y)e(\beta\cdot F(X,Y))\,dX\,dY\,d\beta
+   =\int u(X)v(Y)\,d\Gamma .
+\end{equation}
+For smooth functions supported where $\rho=1$ this is Fourier inversion
+for the pushforward density in submersion charts. Approximation in
+$L^2$ in this neighborhood suffices by \eqref{real} and the bounded
+marginals of $\Gamma$.
+
+\section{Residue measures on null frames}
+
+We use the product $\zh=\prod_p\Z_p$ of the rings of $p$-adic integers,
+viewed as compatible systems of residues. Its finite quotients modulo
+$q$ are $\Z/q\Z$ by the Chinese remainder theorem. Haar probability
+on $\Z_p$ means uniform probability at each residue level.
+
+At every prime choose a basis of $\Z_p^\ell$ in which the dot product
+has Gram matrix
+\[
+ \begin{pmatrix}0&0&I_k\\0&H&0\\I_k&0&0\end{pmatrix}
+\]
+where $H$ is symmetric unimodular of size $b=\ell-2k$ and has a
+totally isotropic rank-$k$ frame $Z_0$, so $Z_0 HZ_0\tran=0$.
+Here and below a rank-$k$ frame has $k$ independent rows over $\Q_p$.
+To verify this, use $k$ disjoint blocks of seven coordinates each.
+In an odd prime block choose $a_0,b_0\in\Z_p$ with $a_0^2+b_0^2=-1$.
+The two sets of residues of the forms $a_0^2$ and $-1-b_0^2$ each
+have $(p+1)/2$ elements and a solution lifts since one derivative is
+a unit. Put $u=(a_0,b_0,1,0,0,0,0)$ and $v=e_3-u/2$.
+The translate of $u$ to coordinates $4,5,6$ is a null vector orthogonal
+to $u,v$. At $2$ choose $r\in\Z_2$ with $r^2=-7$, possible since
+$-7\equiv1\bmod8$. For example, an odd square root modulo $2^s$
+with $s\ge3$ lifts to the next accuracy by adding either zero or
+$2^{s-1}$ to that root, giving a convergent sequence. Set
+\[
+ u=(r,1,1,1,2,0,0),\quad
+ w_0=e_1+e_5,\quad d=r+2,\quad v=w_0/d-u/d^2.
+\]
+Then $(0,1,1,-2,0,1,r)$ is null and orthogonal to both $u,v$.
+In each case $u^2=v^2=0$ and $u\cdot v=1$, so their span splits
+off over $\Z_p$ by the orthogonal projection with integral coefficients.
+The extra null vectors supply the rows of $Z_0$.
+
+Use the above basis only for the following local parametrization,
+converting back to the original coordinates for $F$. Let
+\[
+  G_p=s_pM_{k,b}(\Z_p)\times\Alt_k(\Z_p),\qquad
+  X(g)=(I_k,Z,T-\tfrac12 ZHZ\tran),\qquad g=(Z,T),
+\]
+where $s_2=2$, $s_p=1$ otherwise, and $\Alt_k$ denotes skew matrices
+with zero diagonal. We have $X(g)X(g)\tran=0$ in the original
+coordinates. With
+\[
+  (Z,T)(W,S)=(Z+W,T+S-\tfrac12(ZHW\tran-WHZ\tran))
+\]
+this is a compact group. Associativity follows by bilinearity, inversion
+is negation, and left and right translations preserve product Haar
+probability on the additive coordinates. Every congruence kernel in
+these coordinates is an open normal subgroup. In particular for
+$(V,A)=g(g')^{-1}$,
+\begin{equation}\label{diff}
+ X(g)X(g')\tran=A-\tfrac12 VHV\tran .
+\end{equation}
+All formulas respect congruences in the displayed coordinates, including
+at $2$ since every $Z$ is even there and $ZHZ\tran-WHW\tran$ equals
+$(Z-W)HZ\tran+WH(Z-W)\tran$. The residue of $X(g)$ determines
+that of $g$ by reading $Z$ and then recovering $T$.
+
+Write $\mu$ for the product of the image probabilities of the $G_p$,
+supported on a compact subset of $\zh^n$. At each level $p^s$,
+$s\ge1$, this probability is uniform on the represented classes
+because the chart is injective on congruence classes. Let $M_j=j!$ and let $\mu_j$ be uniform
+Haar measure within each residue class modulo $M_j$ with the same
+masses on these classes as $\mu$. Then $\mu_j$ converges weakly to
+$\mu$. For $\lambda=\mu$ or any $\mu_j$, at each prime write the
+three coordinate blocks of a random matrix of law $\lambda$ as
+$(A,Z,C)$ in the local basis. Then $A$ and $Z$ are independent.
+The law of $Z$ is Haar on $M_{k,b}(\Z_p)$ except possibly at $2$,
+where it is either Haar there or Haar on the even submodule.
+Indeed for modulus $M_j$ each specified digit is obtained from the
+chart and all further digits are uniform and independent, since
+the basis change is invertible over $\Z_p$. We need no independence
+property of $C$.
+
+\section{Arithmetic Fourier bounds and conditional pair measures}
+
+Write $\T=\R/\Z$. For each $\theta\in(\Q/\Z)^h$ use its
+least denominator $q=q(\theta)$ and write $\theta=a_0/q$. Thus
+$\gcd(q,a_{0,1},\ldots,a_{0,h})=1$. The character
+$\chi_\theta(z,z')=e(a_0\cdot F(z,z')/q)$ on $(\zh^n)^2$ uses any
+representatives modulo $q$. On $L^2(\lambda)$ its integral operator
+has norm bounded by
+\begin{equation}\label{arith}
+ C q^{-b/2}.
+\end{equation}
+To see this, reduce the input and output functions to residues
+modulo $q$ by conditional expectation. Combine the local hyperbolic
+bases by the Chinese remainder theorem, and denote by $H$ the
+resulting unimodular matrix modulo $q$. Write $(A,Z,C)$ and
+$(A',Z',C')$ for the respective coordinates of $z,z'$ in this basis.
+Their matrix of inner products in the original coordinates is
+\[
+  z(z')\tran=A(C')\tran+C(A')\tran+ZH(Z')\tran.
+\]
+Fix $A,A'$. The terms $A(C')\tran$ and $C(A')\tran$ now contribute
+separate factors of modulus one in the two variables. For an input
+$u$ in the first variable, replace it by the function of $Z$ given by
+\[
+  \mathbb E_\lambda\big[
+       u(z)e(\ang{B(a_0)}{C(A')\tran}/q)\mid A,Z\big].
+\]
+Its $L^2$ norm in $Z$ is at most $\mathbb E_\lambda[|u|^2\mid A]^{1/2}$
+since $Z$ has the same law at every $A$ of positive probability.
+Use the analogous replacement for the other function, conditioning on
+$A',Z'$ and absorbing the term $A(C')\tran$. The remaining pairing
+has kernel $e(\ang{B(a_0)}{ZH(Z')\tran}/q)$.
+
+Under uniform probability in $Z,Z'$, multiplying its operator by
+the adjoint gives convolution with the indicator of the kernel of
+$Z\mapsto B(a_0)\tran ZH$. Thus the squared operator norm is the
+reciprocal of the image size. Since $H$ is invertible, we may omit
+it when computing this size. At each prime power $p^s\mid q$ some
+$a_{0,i}$ is a unit modulo $p$, and the corresponding pivot shows
+that the image per column has size at least $p^s/\gcd(p^s,D)$.
+The Chinese remainder theorem gives norm at most $(D/q)^{b/2}$.
+The law of $Z$ has density at most $2^{kb}$ relative to uniform
+probability, so multiplication by square roots of this density on
+both sides costs at most $2^{kb}$. Finally integrate the conditional
+norms over $A,A'$ using Cauchy--Schwarz. This proves \eqref{arith}.
+In particular, since at most $q^h$ frequencies have
+denominator $q$,
+\begin{equation}\label{sum}
+ \sum_{\theta\in(\Q/\Z)^h} q(\theta)^{-b/2}<\infty .
+\end{equation}
+
+On the product $G=\prod_pG_p$, identified with its image in $\zh^n$,
+consider the nonnegative measures
+\[
+ d\nu_j(z,z')=M_j^h\ind_{F(z,z')\equiv0\bmod M_j}\,d\mu(z)d\mu(z').
+\]
+By \eqref{diff}, the congruence is a condition on $g(g')^{-1}$.
+Each marginal is therefore a scalar multiple of $\mu$.
+The measures converge weakly to a nonnegative finite measure $\nu$.
+Indeed expanding the congruence by character orthogonality gives
+the sum of $\chi_\theta$ over $q\mid M_j$. For products of continuous
+test functions the integrals converge by \eqref{arith}--\eqref{sum}.
+Uniform boundedness of masses and approximation by finite sums of
+products give the assertion for all continuous functions.
+
+We need the stronger fact that every event
+\[
+ C_m=\{z\equiv z'\pmod {M_m}\}
+\]
+has strictly positive $\nu$-mass. The normalized restriction
+$\nu|_{C_m}/\nu(C_m)$ then has both marginals $\mu$ because $C_m$ is
+also a condition on $g(g')^{-1}$ and is clopen. Here are details of
+positivity. The mass of $\nu_j$ factors over $p\mid M_j$, with factors
+\[
+ A_{p,s}=p^{hs}\mathbb P\{L(A-\tfrac12 VHV\tran)\equiv0\bmod p^s\},
+ \qquad (V,A)\text{ Haar on }G_p,\quad s=v_p(M_j).
+\]
+For $C_m$ one additionally requires $V,A\equiv0\bmod p^{v_p(M_m)}$
+at the finitely many primes dividing $M_m$. For unrestricted primes
+character expansion and \eqref{arith} give
+\[
+ |A_{p,s}-1|\le C\sum_{i=1}^s p^{i(h-b/2)} .
+\]
+The bounds on the right are summable over $p$ uniformly in $s$, so
+the product over all sufficiently large primes is bounded away from
+zero. It remains to bound each of finitely many factors below as
+$s\to\infty$, allowing the additional closeness condition.
+
+For any prescribed depth take $V=p^t Z_0$ and $A=0$ for sufficiently
+large $t$. This is a zero of $\Psi(V,A)=L(A-\tfrac12 VHV\tran)$
+inside the required open subgroup. The derivative has rank $h$ over
+$\Q_p$. Indeed $\dot VHV\tran$ can be any matrix since $V$ has full
+row rank and $H$ is invertible. The symmetric part of this matrix and
+the independent skew variable $\dot A$ span all of $M_k(\Q_p)$.
+Choose additive integral coordinates on $G_p$ and split them at this
+point into $h$ coordinates with invertible Jacobian $J$ over $\Q_p$
+and the others. On increments $(p^u x,p^{2u}y)$ with $u$ large
+and $x,y$ integral, the Taylor formula gives
+\[
+  \Psi=p^u J(x+P_u(x,y))
+\]
+where every coefficient of $P_u$ belongs to $p\Z_p$. This holds
+because after removing the linear part in $x$ every other term
+contains a factor $p^{2u}$ apart from fixed denominators. For fixed
+$y$, the map $x\mapsto x+P_u(x,y)$ permutes every residue quotient,
+as it preserves the $p$-adic distance. Thus the probability in this
+fixed box of satisfying $\Psi\equiv0\bmod p^s$ is at least
+$p^{-h(s+C_p)}$ for any fixed integer $C_p\ge0$ such that
+$p^{C_p+u}J$ is integral. Indeed, it suffices to have
+$x+P_u(x,y)\equiv0\bmod p^{s+C_p}$. The box has fixed positive probability and can be taken
+inside the required subgroup. This proves the desired lower bound.
+In particular $\nu(C_m)>0$ for every $m$.
+
+\section{Weighted lattice sums}
+
+We give a uniform estimate allowing arbitrary choices of independent
+subsets of each lattice. If $\alpha=a_1/q+\gamma/N^2$,
+$(a_1,q)=1$, $q\le N$ and $|\gamma|\le N/q$, the operator with matrix
+$N^{-1}e(\alpha xy)$ on integer indices $|x|,|y|\le RN$ has norm
+\begin{equation}\label{minor}
+  \ll_R (q(1+|\gamma|))^{-1/2}.
+\end{equation}
+To prove this, enlarge the $y$-sum in the product with its adjoint
+using a nonnegative smooth compactly supported weight $W(y/N)$
+majorizing $\ind_{[-R,R]}(y/N)$. This increases the product in
+positive semidefinite order. Summation by parts twice bounds the
+absolute row sums by
+\[
+ \frac{C_R}{N}\sum_{|d|\le 2RN}
+ (1+N\dist(\alpha d,\Z))^{-2}.
+\]
+Indeed the exponential sum of $W(y/N)$ is bounded by $O_R(N)$
+and by $O_R(N^{-1}\dist(\alpha d,\Z)^{-2})$ using second differences.
+Sort $d$ by the centered residue $j$ of $a_1d\bmod q$. When
+$|j|>4R+1$ the distance is at least $|j|/(2q)$, so these classes
+contribute $O_R(q/N^2)$ to the row bound. There are $O_R(1)$
+other classes. In each, after subtracting the integer part of
+$a_1d/q-j/q$, the possible nearest integers lie in a fixed bounded
+interval. For each such integer the scaled arguments of the decay
+factor are in an arithmetic progression of step $|\gamma|q/N$.
+The resulting sum per class before division by $N$ is bounded by
+\[
+ C_R\min\{N/q,\ 1+N/(q|\gamma|)\}\ll_R N/(q(1+|\gamma|)),
+\]
+using only the first term if $\gamma=0$. Since $q(1+|\gamma|)\le2N$,
+this proves \eqref{minor}.
+
+For each integer $N\ge1$ let $u_N$ be any real function bounded by $C_*$ supported on
+$\Z^n\cap[-RN,RN]^n$. Set
+\[
+ S_N(\theta)=N^{-2n}\sum_{X,Y\in\Z^n}
+ u_N(X)u_N(Y)e(\theta\cdot F(X,Y)).
+\]
+For each coordinate $D\theta_i$ take a reduced Dirichlet approximation
+$a_i/q_i+\gamma_i/N^2$ modulo one as in \eqref{minor}. Freezing rows
+as in \eqref{real} and applying the tensor product of $\ell$ copies of
+\eqref{minor} gives
+\begin{equation}\label{height}
+ |S_N(\theta)|\ll_{C_*,R,k,\ell}
+ \left(\max_i q_i(1+|\gamma_i|)\right)^{-\ell/2}.
+\end{equation}
+For $H\ge1$ the union of arcs with height
+$\max_i q_i(1+|\gamma_i|)\le H$ has measure at most
+$C H^{2h}N^{-2h}$. In one coordinate there are at most $q_i$
+centers at denominator $q_i\le H$, each of length at most
+$2H/(q_iN^2)$ before pulling back by multiplication by $D$,
+which preserves Haar probability. Dyadic summation of
+\eqref{height} bounds $N^{2h}$ times the integral of $|S_N|$
+off these arcs by $O_{C_*,R,k,\ell}(H^{2h-\ell/2})$.
+
+For fixed $H$ and $N$ sufficiently large, the arcs are disjoint boxes
+at the finitely many rational $\theta_0$ for which the reduced
+denominators $q_i$ of $D\theta_{0,i}$ are at most $H$. In coordinates
+$\theta=\theta_0+\beta/N^2$, the boxes have
+$q_i(1+D|\beta_i|)\le H$. If the measures
+\[
+ \sigma_N=N^{-n}\sum_X u_N(X)\,\delta_{(X/N,X)}
+\]
+on $[-R,R]^n\times\zh^n$ converge weakly to $f(X,z)\,dX\,d\lambda(z)$
+along a subsequence, with $0\le f\le1$ supported on $K\times\zh^n$
+and $\lambda$ one of the preceding residue probabilities, then
+\begin{align}
+ \lim_N N^{2h}\int_{\T^h} S_N(\theta)\,d\theta
+  &=\mathcal B(f,\lambda),\label{limit}\\
+ \mathcal B(f,\lambda)
+  &:=\sum_{\theta_0\in(\Q/\Z)^h}\int_{\R^h}
+    \int e(\beta\cdot F(X,Y))\chi_{\theta_0}(z,z')
+      f(X,z)f(Y,z')\nonumber\\
+  &\hspace{43mm}{}\cdot dX\,dY\,d\lambda(z)\,d\lambda(z')\,d\beta .
+     \nonumber
+\end{align}
+Here the second coordinate $X$ of each atom is its compatible system
+of integer residues. For fixed $H$, the change of variables in each
+box gives the stated integrand by bilinearity and weak convergence of
+product measures against continuous kernels. The bound off the arcs
+tends to zero with $H\to\infty$. The series and integrals in
+\eqref{limit} converge absolutely after the inner pairing, uniformly
+in $f,\lambda$, because the real and residue operators are a tensor
+product. Equations \eqref{real} and \eqref{arith} bound this pairing
+by $C q^{-b/2}(1+\norm{\beta}_\infty)^{-\ell/2}$. This also
+justifies exhaustion by the boxes as $H\to\infty$.
+
+
+\section{Proof of the transfer theorem}
+
+Assume Theorem~\ref{transfer} fails for some $\eps>0$. Fix $j$.
+Choose $R\ge1$ with $K\subseteq[-R,R]^n$. Let $W_j$ be the density relative to uniform probability of the
+prescribed residue distribution modulo $M_j$, extended periodically
+to $\Z^n$. This is constant on its positive support. Form the finite
+sample of $X/N\in K$ with $X\in\Z^n$ and $W_j(X)>0$. For fixed $j$,
+\[
+ N^{-n}\sum_{X/N\in K} W_j(X)\delta_{(X/N,X)}
+ \ \longrightarrow\ \ind_K(X)\,dX\,d\mu_j(z).
+\]
+This follows by Riemann sums in each residue class modulo any fixed
+multiple of $M_j$ and approximation of continuous functions by ones
+depending on finitely many residues. Thus the total weight of the
+sample is positive for all large $N$. Choose independent subsets
+violating the assertion and put $u_N(X)=W_j(X)$ on the corresponding
+lattice points and zero elsewhere. Along a subsequence, domination and
+weak compactness give a limit $f_j(X,z)\,dX\,d\mu_j(z)$ as in
+\eqref{limit} with
+\[
+  \int w(X) f_j(X,z)\,dX\,d\mu_j(z)\ \ge\ (a+\eps)\int_K w .
+\]
+Here $w$ is tested on the compact domain $K$ supporting all the
+measures, and the constant positive value of $W_j$ on the sample
+cancels in the ratio. The left side of \eqref{limit} is zero by
+character orthogonality and independence since
+$F(X,Y)=N^2 F(X/N,Y/N)$. Hence $\mathcal B(f_j,\mu_j)=0$. The constant $C_*$
+used in the estimate off the arcs may depend on $j$ since $N$ tends
+to infinity first.
+
+Now pass to a subsequence in $j$ with
+$f_j\,dX\,d\mu_j\to f\,dX\,d\mu$ weakly. Again $0\le f\le1$,
+it is supported on $K\times G$, and the lower bound on its weighted
+mass persists. The uniform summable bound for \eqref{limit} and weak
+convergence at every fixed $\theta_0,\beta$ give
+$\mathcal B(f,\mu)=0$.
+
+We claim that
+\begin{equation}\label{incidence}
+ \mathcal B(f,\mu)=
+ \int f(X,z)f(Y,z')\,d\Gamma(X,Y)\,d\nu(z,z').
+\end{equation}
+For a finite sum over $q\mid M_j$, the right side with $\nu_j$
+in place of $\nu$ is exactly that sum by \eqref{coarea} and character
+orthogonality. One may first average $f$ over the residue classes
+modulo $M_j$ here. To pass to $\nu$, approximate $f$ in
+$L^1(dX\,d\mu)$ by continuous functions valued in $[0,1]$ on a box
+containing the support of $\rho$ times $G$. The error on the right
+is uniformly bounded by a constant times the approximation error
+since the marginals of $\Gamma$ have bounded density and those of
+$\nu_j$ and $\nu$ are bounded multiples of $\mu$. Weak convergence
+now gives \eqref{incidence}.
+
+The right side is nonnegative, so its vanishing remains valid with
+$\nu$ replaced by the normalized restriction to each $C_m$.
+Let $m\to\infty$. The resulting probability measures on $G^2$
+converge to the diagonal coupling of $\mu$ because their marginals
+are $\mu$ and equal residues of increasing factorial moduli force
+the distance to the diagonal to tend uniformly to zero. The same
+$L^1$ approximation therefore proves
+\[
+  \int_G\int f(X,z)f(Y,z)\,d\Gamma(X,Y)\,d\mu(z)=0 .
+\]
+For almost every $z$ the inner integral vanishes. Apply
+\eqref{density} to these slices and integrate over $z$ to contradict
+the weighted lower bound. This proves Theorem~\ref{transfer}.
+
+\section{The Borsuk application}
+
+Let $b_{\rm fin}(d)$ be the maximum, over finite subsets of positive
+diameter in $\R^d$, of the minimum number of parts of strictly
+smaller diameter. We state precisely the external construction used.
+
+\medskip
+\noindent\textbf{Matrix construction of Korsky \cite[Lemma 3.1 and
+the proof following its statement]{K}.}
+Fix a sufficiently large $q=2^u-1$. For each integer $t\ge q^{20}$ set
+\[
+ k=[q(q+1)]^t,\qquad
+ r=\lfloor(2q)^t e^{-t/(8q)}\rfloor,\qquad
+ d_0=(4q^2-2q)^t .
+\]
+There are integer $k\times k$ matrices $A_j$ whose span $E$ contains
+$I$, such that $M=\sum_j A_j\otimes A_j$ is positive semidefinite
+of rank $d_0$ and for every $T\in E$ its decreasing singular values
+satisfy
+\begin{equation}\label{sv}
+   \sum_{i=1}^r s_i(T)^2\le\tfrac12\norm{T}_F^2 .
+\end{equation}
+Integrality in this input holds because each block of each $A_j$ is
+a sum of conjugates of an elementary matrix by signed permutation
+matrices. The family is closed under transpose. No arithmetic
+assumption on an eigenbasis of $M$ is needed.
+
+For clarity we give the analytic estimate from \cite[Lemma 2.1]{K}
+used with this construction. We take $\ell=8(q+1)^{2t}$ to reduce the
+ambient dimension. Let $X$ be a matrix with
+independent standard Gaussian entries and let
+\[
+  K=\{X:\norm{XX\tran/\ell-I}_{\rm op}\le1/2\}.
+\]
+This compact set has full row rank throughout. Its boundary lies on
+the union of the zero sets of $\det(XX\tran/\ell-cI)$ for
+$c=1/2,3/2$, so has measure zero. Moreover $\mathbb P(X\in K)\ge1/2$
+for sufficiently large $t$. Indeed take a $1/4$-net of the unit
+sphere of size at most $9^k$ by packing balls of radius $1/8$ about
+a maximal separated set. For any symmetric matrix $S$, comparing
+a maximizing unit vector with the nearest net point gives
+$\norm{S}_{\rm op}\le2\max_v|v\tran Sv|$ over the net.
+For any fixed unit $v$, $V=\norm{X\tran v}^2$ has moment generating
+function $(1-2s)^{-\ell/2}$. Applying Markov's inequality at
+$s=1/20$ and $s=-1/20$ gives
+$\mathbb P(|V/\ell-1|>1/4)\le2e^{-\ell/200}$.
+The union bound tends to zero since $\ell/k=8(1+1/q)^t$.
+
+Let $P_E$ denote orthogonal
+projection and $Y$ an independent copy of $X$. For every compact
+independent $A\subset K$, $Z=P_E(XY\tran)$ stays a positive distance
+from zero on $A^2$. Write $h=\dim E$. By the construction in \cite[Section 3]{K},
+the $A_j$ are indexed by two elements of a group of order $(q+1)^t$,
+so $h\le (q+1)^{2t}=\ell/8$. Put
+\[
+ \phi(T)=\mathbb E\big[\ind_A(X)\ind_A(Y)
+                  \exp(\mathrm i\ang{T}{Z})\big],\qquad T\in E.
+\]
+Cauchy--Schwarz in $Y$ followed by an independent copy $X'$ and
+Cauchy--Schwarz in $(X,X')$ yields
+\[
+ |\phi(T)|^4
+ \le \mathbb E_{X,X'}\big|\mathbb E_Y
+ e^{\mathrm i\ang{T\tran(X-X')}{Y}}\big|^2
+ =\det(I+4TT\tran)^{-\ell/2}.
+\]
+For $a_1=\norm{T}_F^2/r>0$, if $4s_{r+1}^2\ge a_1$ the first $r$
+factors in the determinant give at least $(1+a_1)^r$. Otherwise the
+remaining $4s_i^2$ lie in $[0,a_1]$ with sum at least $2ra_1$ by
+\eqref{sv}, and concavity of $\log(1+x)$ gives the same conclusion.
+Hence $|\phi(\sqrt r\,V)|\le(1+\norm{V}_F^2)^{-r\ell/8}$.
+
+Put $x=\norm{V}_F^2$ and $J=\lfloor r\ell/16\rfloor$. For $z>0$,
+\[
+ I(z)=\int_E\phi(\sqrt r\,V)e^{-zx}\,dV
+   =(\pi/z)^{h/2}\mathbb E[
+     \ind_A(X)\ind_A(Y)e^{-r\norm{Z}_F^2/(4z)}].
+\]
+This is smaller than every power of $z$ as $z\downarrow0$.
+Taylor expansion of $e^{-zx}$ through degree $J-1$ gives an
+integrated remainder bounded by $\pi^h z^J/J!$ since
+$x^J(1+x)^{-r\ell/8}\le(1+x)^{-h}\le\prod_{i=1}^h(1+V_i^2)^{-1}$
+once $r\ell/16\ge h$, in orthonormal coordinates on $E$.
+The polynomial of degree $<J$ must therefore vanish, so the
+remainder bound holds for $|I(z)|$ at every $z>0$.
+For $z=r\ell/512$, Stirling's bound gives
+$z^J/J!\le(ez/J)^J\le4^{-J}$ for large $k$. Also
+$h\log(r\ell)=o(r\ell)$ because $h\le \ell/8$,
+$\log(r\ell)=O_q(t)$ and $r$ grows exponentially in $t$. We obtain
+\[
+  \mathbb E[\ind_A(X)\ind_A(Y)e^{-128\norm{Z}_F^2/\ell}]
+       \le \exp(-\Omega(r\ell)).
+\]
+For $X\in K$ the conditional Gaussian covariance of $Z$ is at most
+$2\ell I$ on $E$, as follows by testing against $T\in E$ and using
+$\norm{T\tran X}_F^2\le 2\ell\norm T_F^2$. Replacing the exponential
+in the last expectation by $e^{\norm{Z}_F^2/(8\ell)}$ thus gives an
+upper bound $2^{h/2}$. H\"older with weights $1/1025$ and $1024/1025$
+cancels the exponents. Consequently $\mathbb P(X\in A)^2\le
+\exp(-\Omega(r\ell))$.
+
+\begin{corollary}
+For some absolute $\delta>0$ one has
+$\log b_{\rm fin}(d)\ge d^{1/2+\delta}$ for every sufficiently large $d$,
+assuming the matrix construction above.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{transfer} on this $K$ with Gaussian weight and,
+for example, $\eps=e^{-r\ell}$. Its hypotheses hold since
+$k,h\le\ell/8$ and $\ell$ is large.
+There is a finite rational sample requiring $\exp(\Omega(r\ell))$
+independent sets to cover it, by summing the weights.
+
+For columns $X_a$ of $X$, form the vector $W(X)$ of $\ell^2$ blocks
+$M^{1/2}(X_a\otimes X_b)$, identified isometrically with vectors in
+$\R^{d_0\ell^2}$. Then
+\[
+ \ang{W(X)}{W(Y)}
+   =\sum_j\left(\sum_a X_a\tran A_jY_a\right)^2
+   =\sum_j\ang{A_j}{XY\tran}^2.
+\]
+In particular $W(X)\ne0$ on $K$ since $I\in E$. After unit
+normalization every distance is at most $\sqrt2$ and is exactly
+$\sqrt2$ precisely for a forbidden pair. The sample contains such
+a pair since it is not independent. Even if several points have
+the same normalized image, the inverse image of each part of smaller
+diameter is independent, so the covering bound survives. No choice
+of representatives on a projective space or a Grassmannian is
+required.
+
+The dimensions $d_t=d_0\ell^2=64H^t$ form a geometric sequence
+with $H=(4q^2-2q)(q+1)^4$, and
+\[
+  \frac{r}{\sqrt{d_0}}\ge\tfrac12 e^{t/(8q)}
+\]
+since $\sqrt{d_0}\le (2q)^t e^{-t/(4q)}$. Embedding by zero
+coordinates for $d_t\le d<d_{t+1}$ gives
+$\log b_{\rm fin}(d)\gg d^{1/2+1/(8q\log H)}$. Take any smaller
+positive increment for $\delta$.
+\end{proof}
+
+\paragraph{Scope.}
+The transfer theorem is independent of the external matrix
+construction. The last corollary uses Korsky's singular value estimate
+as stated in his preprint. We give no practical bound on the number of
+sample points. Alexander Kolpakov directed the investigation. OpenAI
+Codex assisted with proof discovery, checks and writing. This argument
+has not been formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{D} J. Davies, \href{https://arxiv.org/abs/2610.12301}
+{Measurable obstructions for unmeasurable colourings} (2026).
+\bibitem{K} Samuel Korsky, \emph{Beyond the Square Root in Borsuk's
+Problem}, December 21, 2026,
+\href{https://hexagonmath.org/pdf/2612.05775v1}{Hexagon 2612.05775v1}.
+\end{thebibliography}
+\end{document}

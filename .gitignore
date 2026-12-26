@@ -1,0 +1,12 @@
+.lake/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+__pycache__/
+
+!finite44.pdf
+!quaternionic.pdf
+!matrices.pdf

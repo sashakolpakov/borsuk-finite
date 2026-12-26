@@ -1,0 +1,27 @@
+def Finite44.Counterexample : Prop :=
+∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S
+Finite44.reduction_of_approximation
+  (approximate :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ n, 0 < n ∧ ∃ v, (∀ (i : Fin n), v i ≠ 0) ∧ ↑(Finite44.independenceNumber v) / ↑n < 1 - 177 / (128 * √2) + ε) :
+  Finite44.Counterexample
+'Finite44.cap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.point_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.reduction_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.reduction_of_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Finite44.Quaternionic.Counterexample : Prop :=
+∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 51), Metric.diam (P a) < Metric.diam S
+Finite44.Quaternionic.reduction_of_approximation
+  (approximate :
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ n, 0 < n ∧ ∃ v, (∀ (i : Fin n), v i ≠ 0) ∧ ↑(Finite44.Quaternionic.independenceNumber v) / ↑n < 5 / 256 + ε) :
+  Finite44.Quaternionic.Counterexample
+'Finite44.Quaternionic.cap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.point_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.reduction_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite44.Quaternionic.reduction_of_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]

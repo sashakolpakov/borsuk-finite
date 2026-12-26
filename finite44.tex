@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164967}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A finite counterexample to Borsuk's conjecture in dimension 44},pdfauthor={Alexander Kolpakov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\bfins}{b_{\mathrm{fin}}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\mathbf 1}
+\raggedbottom
+\title{\bfseries A finite counterexample to Borsuk's conjecture\\ in dimension 44}
+\author{Alexander Kolpakov}
+\date{Research draft \quad 26 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+We show that some finite set in $\R^{44}$ requires at least $46$ parts
+of strictly smaller diameter. More generally, for $n\ge7$, finite
+families of rational lines in $\R^n$ realize, to arbitrary precision,
+the measurable independence ratio of the orthogonality graph of
+$S^{n-1}$. The proof counts exact perpendicular pairs in arbitrary
+subsets of lattice annuli subject to congruence conditions. At all
+sufficiently high precisions the arithmetic incidence measures give
+each fixed neighborhood of the diagonal a uniformly positive mass.
+Applying the double-cap theorem of
+Ibiapina, Gomes, Pio, Belo and Ferreira gives the stated example, an
+asymptotic bound for finite Borsuk numbers and the exponential rate
+$\sqrt2$ for the ordinary chromatic number of spherical orthogonality.
+The construction is existential.
+\end{abstract}
+
+\section{Statements}
+For a finite set of positive diameter, join pairs realizing the diameter.
+The chromatic number of this graph equals the minimum number of sets of
+strictly smaller diameter in a partition. Indeed every independent set is
+finite, so its diameter is attained. Denote the maximum of these numbers
+over finite sets in $\R^d$ by $\bfins(d)$.
+
+\begin{theorem}\label{main}
+There is a finite family of lines spanned by integer vectors in $\R^9$
+such that every subfamily of at least one forty-fifth of the lines
+contains two perpendicular lines. Consequently $\bfins(d)\ge d+2$
+for every $d\ge44$.
+\end{theorem}
+
+The distinction between finite and compact sets matters. Grinsztajn
+\cite{G} gives a finite construction in dimension 63. OpenAI's
+nine-dimensional example \cite{O} uses the whole space of lines in
+$\R^4$. On any finite family of such lines one may choose coordinates
+in which no representative has a zero entry. The eight sign patterns
+up to overall negation then color all orthogonality edges. A cover of
+an infinite set by independent sets need not give strict diameter gaps.
+Glazyrin \cite{Gl} uses projective cap inequalities for the unrestricted
+Borsuk numbers and explicitly discusses the gap for finite sets.
+Davies \cite{D} proves transfer results for forbidden Euclidean
+distances, including equalities between measurable and ordinary
+chromatic numbers. Pokutta \cite{P} relates ordinary Euclidean
+colorings to measurable spherical colorings. Here we need both
+endpoints of every edge to belong to the same finite family of
+projective points, with exact orthogonality.
+
+Let $\sigma$ be the uniform probability on $S^{n-1}$ and $\alpha_n$
+the supremum of $\sigma(A)$ over measurable sets $A$ containing no
+perpendicular pair. For a nonempty finite family $V$ of lines write
+$i(V)$ for the maximum cardinality of a subfamily without perpendicular
+pairs. We call a line rational if it contains a nonzero integer vector.
+
+\begin{theorem}[Finite transfer]\label{transfer}
+For every $n\ge7$,
+\[
+ \inf_{V\text{ finite nonempty family of distinct rational lines in }\R^n}
+       \frac{i(V)}{|V|}=\alpha_n .
+\]
+\end{theorem}
+
+The lower bound follows by applying a random rotation to one chosen
+unit vector on each line and counting those in $A$. For the upper
+bound we first allow lists with repetitions and later remove
+repetitions. No cap theorem is used in the proof of transfer.
+
+\begin{proof}[Deduction of Theorem~\ref{main} from Theorem~\ref{transfer}]
+By the double-cap theorem \cite[Corollary 4.2]{double}, $\alpha_n$ is
+the area fraction of two opposite open caps of radius $\pi/4$.
+For completeness we give a proof as Theorem~\ref{thm:rank-one-cap}
+in Appendix~\ref{sec:cap-proof}. Indeed one can adjoin the antipodes
+of an independent spherical set without introducing a perpendicular
+pair. Such a symmetric measurable set descends to projective space
+with unchanged measure, by the two local sheets of the covering.
+The caps themselves avoid perpendicular pairs by the angular
+triangle inequality. In particular
+\[
+ \alpha_9=\frac{\int_{1/\sqrt2}^1(1-s^2)^3\,ds}
+                    {\int_0^1(1-s^2)^3\,ds}
+ =1-\frac{177}{128\sqrt2}<\frac1{45}.
+\]
+The strict comparison follows from
+$177^2\cdot45^2-2\cdot128^2\cdot44^2=2377>0$.
+Choose a family $V$ with $i(V)/|V|<1/45$. Send a representative $x$
+of each line to the traceless symmetric matrix
+\[
+ P(x)=\frac{xx^{\mathsf T}}{x\cdot x}-\frac{I_n}{n}.
+\]
+This is injective on lines. With the Frobenius metric,
+\[
+ \|P(x)-P(y)\|^2=2-2\frac{(x\cdot y)^2}{(x\cdot x)(y\cdot y)}.
+\]
+Some perpendicular pair exists, so the diameter is $\sqrt2$.
+Each strictly smaller piece contains fewer than $|V|/45$ points.
+The ambient Euclidean dimension is $9\cdot10/2-1=44$.
+For $d=44+k$ add $k$ vectors in the orthogonal summand $\R^k$ with
+Gram matrix $I_k+\tfrac19\mathbf{1}\mathbf{1}^{\mathsf T}$, where
+$\mathbf{1}$ is the all-ones column. This matrix is positive definite.
+The new vectors have squared norm $10/9$, whereas the projectors
+after centering have squared norm $8/9$. Thus every new pair and
+every new--old pair has squared distance two. Each added point
+requires its own part.
+\end{proof}
+
+\paragraph{Why use congruences?}
+For arbitrary subsets of lattice points, the number of orthogonal
+pairs depends on their distribution in residue classes. We keep
+all these classes in the limiting object. In each prime component we
+place the limiting vectors on a parametrized null quadric, where
+orthogonality is a condition on the difference of two parameters.
+This lets us test the very same real slice against itself. We take
+the lattice radius to infinity \emph{before} increasing the finite
+collection of congruence conditions.
+
+\section{A counting identity for arbitrary independent subsets}
+Fix $n\ge7$, put $Q(x)=x\cdot x$ and let
+\[
+ D=\{u\in\R^n:1/2\le |u|\le1\},\qquad d\mu(u)=\id_D(u)\,du/|D|.
+\]
+Here $|D|$ is ordinary volume. Write $\Zh=\prod_p\Z_p$, with
+$\Z_p$ the compatible sequences of residues modulo $p^r$.
+The uniform probability on this compact group gives equal mass to all
+classes modulo each integer $q$, by the Chinese remainder theorem.
+We regard every integer as its sequence of residues. A cylinder means a
+set determined by residues modulo a single positive integer.
+
+Fix a cylinder $C\subset\Zh^n$ of positive uniform mass $\rho$ and
+let $\nu_C$ be uniform probability conditioned on $C$. From the list
+\[
+ {\cal L}_{C,N}=\{x\in\Z^n:x/N\in D,\ x\in C\}
+\]
+take any sublist $A_N$ with no perpendicular pair. Here and below
+$N$ tends to infinity through the positive integers. Put
+\[
+ \lambda_N=\frac1{\rho |D|N^n}\sum_{x\in A_N}\delta_{(x/N,x)}
+ \quad\text{on }D\times\Zh^n .
+\]
+For the whole list these measures converge weakly to $\mu\otimes\nu_C$.
+This follows by Riemann sums in each residue class modulo a common
+multiple of the test modulus and the modulus of $C$. Continuous functions
+depending on finitely many residue coordinates are uniformly dense
+by compactness. Thus along any weakly convergent subsequence of
+$\lambda_N$ its limit $\lambda$ satisfies $0\le\lambda\le\mu\otimes\nu_C$.
+Such subsequences exist by compactness and bounded mass.
+
+Write $\ee(s)=\exp(2\pi i s)$ and, for reduced $a/q$ modulo one,
+including $0/1$, define
+\[
+ I_{a/q}(t;\lambda)=\iint
+ \ee\big(tu\cdot v+(a/q)\xi\cdot\eta\big)
+ \dd\lambda(u,\xi)\dd\lambda(v,\eta).
+\]
+The arithmetic dot product in this formula is read modulo $q$.
+
+\begin{lemma}\label{circle}
+Every such limit satisfies the absolutely convergent identity
+\[
+ \sum_{q\ge1}\ \sum_{a\bmod q}^{*}
+ \int_{\R} I_{a/q}(t;\lambda)\,dt=0 ,
+\]
+where the star denotes reduced residues.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ S_N(\theta)=(\rho |D|N^n)^{-2}
+             \sum_{x,y\in A_N}\ee(\theta x\cdot y).
+\]
+Because $x\cdot y$ is a nonzero integer for every ordered pair
+(including $x=y$), $\int_{\R/\Z}S_N(\theta)\,d\theta=0$.
+
+For $1\le q\le N$ and $|\beta|\le1/(Nq)$ we claim that
+\begin{equation}\label{minor}
+ |S_N(a/q+\beta)|\ll_{n,\rho}
+         \big(q(1+N^2|\beta|)\big)^{-n/2}.
+\end{equation}
+Put $\theta=a/q+\beta$. Among the frequencies $j\theta\bmod1$,
+$-N\le j\le N$, any interval of length $1/N$ contains points from
+only $O(1)$ residue classes of $j$ modulo $q$. Indeed $aj/q$
+must lie within $1/q$ of the interval. In one such class, after
+subtracting integers the frequencies form an arithmetic progression
+of step $q\beta$ and total length at most $2/q$. It meets only a
+bounded number of integer translates of the interval. The occupancy
+counting repetitions is therefore at most
+\[
+ L\ll\min\{N/q,1+(Nq|\beta|)^{-1}\}
+       \ll \frac{N}{q(1+N^2|\beta|)}.
+\]
+At $\beta=0$ use the first term. For the last inequality use
+$N^2|\beta|\le N/q$.
+
+For a trigonometric polynomial $P$ of degree at most $N$, summing
+the supremum of $|P|^2$ on each of $N$ equal intervals costs at most
+$N\|P\|_2^2+2\|P\|_2\|P'\|_2\ll N\|P\|_2^2$, by integration
+of the derivative and Parseval. Thus $\sum_j|P(j\theta)|^2\ll
+LN\|P\|_2^2$. This bounds the Euclidean operator norm of
+$(\ee(\theta jk))_{|j|,|k|\le N}$ by $O(\sqrt{LN})$.
+The matrix for $\ee(\theta x\cdot y)$ on the lattice box is its
+$n$-fold tensor power. Applying its norm bound to the indicator of
+$A_N$, of squared norm at most $(2N+1)^n$, proves \eqref{minor}.
+
+Dirichlet approximation covers the circle by the arcs just considered.
+For fixed integer $H$, the shorter arcs $q\le H$, $|\beta|\le H/N^2$
+are disjoint and contained in the corresponding arcs for sufficiently
+large $N$. On each shorter arc set $t=N^2\beta$. Weak convergence
+of product measures gives $S_N(a/q+t/N^2)\to I_{a/q}(t;\lambda)$
+for every fixed $t$. The absolute error in $N^2\int S_N$ from the
+complement of these shorter arcs is bounded, up to a constant depending
+on $n,\rho$, by the tail outside $q\le H,\ |t|\le H$ of
+\[
+ \sum_{q\ge1}\varphi(q)q^{-n/2}
+ \int_\R(1+|t|)^{-n/2}\,dt .
+\]
+Here $\varphi$ is Euler's totient. This follows by integrating
+\eqref{minor} over the covering arcs, allowing overlaps in this
+upper bound. The series converges. Passing first to the subsequence
+limit and then letting $H\to\infty$ proves the lemma.
+\end{proof}
+
+\section{Congruence conditions}
+Put $m=n-2$. At every prime $p$ choose $u_p,v_p\in\Z_p^n$ with
+\[
+ Q(u_p)=Q(v_p)=0,\qquad u_p\cdot v_p=1.
+\]
+For odd $p$, choose $a^2+b^2=-1$ in $\Z_p$ and take
+$u_p=(a,b,1,0,\ldots,0)$ and $v_p=e_3-u_p/2$.
+The equation has a solution modulo $p$ since the sets of squares
+and of $-1$ minus a square each have $(p+1)/2$ elements.
+At least one coordinate is nonzero, so one lifts successively by
+correcting that coordinate one digit at a time.
+
+For $p=2$ take $r\in\Z_2$ with $r^2=-7$. For existence, the
+polynomial $1+s+2s^2$ has a simple root modulo two and lifts
+one digit at a time, giving $r=1+4s$.
+With zeros appended as needed, take
+\[
+ u_2=(r,1,1,1,2,0,0),\qquad
+ w=e_1+e_5,\quad c=r+2,\qquad v_2=w/c-u_2/c^2 .
+\]
+The identities follow from $Q(w)=2$ and $u_2\cdot w=c$, a unit.
+In particular the orthogonal complement $L_2$ of the pair contains
+\[
+ z_0=(0,1,1,-2,0,1,r),\qquad e_6,\qquad
+ Q(z_0)=0,\quad z_0\cdot e_6=1 .
+\]
+
+At any prime let $L_p$ denote the orthogonal complement of $u_p,v_p$.
+The plane of this pair has invertible Gram matrix, giving a direct
+orthogonal splitting of $\Z_p^n$ into this plane and $L_p$.
+In particular $L_p$ has a basis of $m$ elements and its dot product
+is nonsingular modulo $p$. For example, extend the pair modulo $p$
+to a basis and lift the extra vectors, subtracting their components
+in the plane. The resulting full basis has unit determinant.
+Define
+\[
+ \psi_p(b)=u_p+2b-2Q(b)v_p,\qquad b\in L_p .
+\]
+The essential identities are
+\begin{equation}\label{chart}
+ \psi_p(b)\cdot\psi_p(b')=-2Q(b-b'),\qquad
+ \psi_p(b)\cdot v_p=1.
+\end{equation}
+Let $B=\prod_p L_p$ with its uniform product probability $db$ and
+$\psi=(\psi_p)_p$. Write $\nu$ for the law of $\psi(b)$.
+This map is continuous and injective since its $L_p$-component
+is $2b$. Thus it is a homeomorphism onto its compact image.
+
+For integers $j\ge3$, put $M_j=\prod_{p\le j}p^j$ and let $C_j$
+be the cylinder given by $\xi\bmod M_j\in\psi(B)\bmod M_j$.
+For each odd prime power $p^s$ the law of $\psi_p$ modulo $p^s$
+is uniform on $p^{ms}$ points, by the $L_p$-component.
+For $2^s$ it is uniform on $2^{m(s-1)}$ points, since two images
+coincide exactly when the arguments coincide modulo $2^{s-1}$.
+By equal fiber sizes, $\nu_j=\nu_{C_j}$ is the law of $\psi(b)$
+modulo $M_j$ extended uniformly to the finer residues.
+Thus $\nu_j\to\nu$ weakly. For any modulus $q$, the
+orthogonal decomposition above gives residue coordinates
+\[
+ \xi=A u+Z+C v,\qquad Z\in L/qL,\qquad L=\prod_p L_p ,
+\]
+where $u=(u_p)_p$ and $v=(v_p)_p$. Under $\nu$ or any $\nu_j$,
+$A$ is independent of the pair $(Z,C)$. In fact $A=1$ on all
+prescribed digits and any extra digits are independent uniform
+lifts. The marginal of $Z$ is uniform at odd primes and has
+density at most $2^m$ relative to uniform at two, since its
+prescribed digits come from $2b$.
+\begin{lemma}\label{limit}
+Suppose $0\le\lambda_j\le\mu\otimes\nu_j$ satisfy the identity
+of Lemma~\ref{circle} and converge weakly to $\lambda$.
+Then $0\le\lambda\le\mu\otimes\nu$ and $\lambda$ satisfies the
+same identity.
+\end{lemma}
+\begin{proof}
+The order bound passes to the limit by testing continuous functions.
+Let $\tau$ be $\nu$ or any $\nu_j$. For
+$0\le\eta\le\mu\otimes\tau$ we claim
+\begin{equation}\label{uniform}
+ |I_{a/q}(t;\eta)|\ll_n
+     q^{-m/2}(1+|t|)^{-n/2}.
+\end{equation}
+To see this, condition on the two residues $A,A'$ above. In
+\[
+ \xi\cdot\xi'=AC'+CA'+Z\cdot Z'
+\]
+the first two terms give separate phases in the two variables.
+Absorb them into the two copies of the density of $\eta$ and take
+conditional expectations given the real variable and $Z$ or $Z'$.
+The resulting functions have absolute value at most one. Relative
+to $\mu$ times uniform probability on $L/qL$ the two resulting
+densities have squared $L^2$ norms at most $2^m$ each, by the
+marginal bound. The finite Fourier kernel $\ee(a Z\cdot Z'/q)$
+with uniform probability has norm $q^{-m/2}$ by character
+orthogonality, since the pairing is unimodular and $(a,q)=1$.
+On $L^2(\mu)$ the kernel $\ee(tu\cdot v)$ has operator norm at most
+one, and for $t\ne0$ at most $|D|^{-1}|t|^{-n/2}$ by extending by
+zero, using Plancherel on $\R^n$ and changing variables. The tensor
+product bound is uniform in $A,A'$, giving \eqref{uniform} after
+averaging. Since $m=n-2\ge5$,
+$\sum_{q\ge1}\varphi(q)q^{-m/2}<\infty$. Each fixed integral
+kernel is continuous, so dominated convergence proves the lemma.
+\end{proof}
+
+\section{Recovering real orthogonality}
+Let $\kappa$ be the following probability on $D^2$. Take a uniform
+point on $S^{n-1}$ and then a uniform point on its perpendicular
+unit sphere. Multiply the two directions by independent radii having
+densities proportional to $s^{n-2}$ for $1/2\le s\le1$.
+Both marginals have bounded densities relative to $\mu$.
+
+\begin{lemma}\label{real}
+For $g,h\in L^2(\mu)$, with a constant $c_D>0$ independent of them,
+\[
+ \int_\R\left[\iint_{D^2}\ee(tu\cdot v)g(u)h(v)
+              \dd\mu(u)\dd\mu(v)\right]dt
+    =c_D\iint_{D^2}g(u)h(v)\dd\kappa(u,v).
+\]
+\end{lemma}
+\begin{proof}
+For continuous $g,h$, the expression in brackets is the Fourier
+transform, up to reflection, of the weighted distribution of $u\cdot v$.
+Its density is continuous near zero. Indeed write $u=s\omega$ and
+$v=r(a\omega+\sqrt{1-a^2}\,\theta)$ with $\theta$ uniform in the
+perpendicular sphere. Here $a$ has density proportional to
+$(1-a^2)^{(n-3)/2}$, and $u\cdot v=sra$. At zero the substitution
+contributes $1/(sr)$, leaving the radial densities proportional to
+$s^{n-2}$ and $r^{n-2}$. Fourier inversion at zero gives the identity,
+since the real operator estimate in Lemma~\ref{limit} ensures
+integrability of the transform. The same estimate and the bounded
+marginals give continuity of both bilinear forms on $L^2$, proving
+the general case by approximation.
+\end{proof}
+
+Let $\lambda\le\mu\otimes\nu$ be a positive measure satisfying the
+identity of Lemma~\ref{circle}. Pull it back along
+$(u,b)\mapsto(u,\psi(b))$ and denote its density relative to
+$\mu\otimes db$ by $f$, with $0\le f\le1$. For $c\in B$ set
+\[
+ F(c)=\int_B\iint_{D^2} f(u,b) f(v,b+c)\dd\kappa(u,v)\,db.
+\]
+This function is nonnegative and continuous. Indeed translations in
+$B$ are continuous in $L^2(\mu\otimes db)$ by approximation with
+finite-residue functions. Cauchy--Schwarz and the bounded marginals
+transfer this continuity to $F$.
+
+Sum the identity in Lemma~\ref{circle} over just the denominators
+dividing $M_j$. These partial sums tend to zero by absolute convergence,
+since every fixed denominator eventually divides $M_j$. Before integration
+in $t$, the arithmetic characters in the sum give exactly
+$M_j\id_{M_j\mid \xi\cdot\eta}$ by finite Fourier inversion. Apply
+Lemma~\ref{real} to the finitely many residue pairs. Explicitly, put
+\[
+ g_r(u)=\int_{\psi(b)\equiv r\bmod M_j} f(u,b)\,db .
+\]
+The partial sum divided by $c_D$ equals
+$M_j\sum_{r\cdot s\equiv0\bmod M_j}\int g_r(u)g_s(v)\,d\kappa(u,v)$,
+where $r,s$ run over residue vectors. By \eqref{chart} and the change
+of variables $b'=b+c$ this yields
+\begin{equation}\label{positive}
+ \lim_{j\to\infty} \int_B F(c)\,M_j
+   \prod_{p\le j}\id_{\{2Q(c_p)\equiv0\bmod p^j\}}\,dc=0 .
+\end{equation}
+All integrands in \eqref{positive} are nonnegative.
+
+\begin{lemma}\label{diag}
+The measures multiplying $F$ in \eqref{positive} give every fixed
+neighborhood of $0\in B$ mass bounded below by a positive constant
+for all sufficiently large $j$. Consequently $F(0)=0$.
+\end{lemma}
+\begin{proof}
+We may restrict to a neighborhood requiring $c_p\in p^{k_p}L_p$
+at finitely many primes, including two. Put $k_p=0$ elsewhere.
+At an odd prime the contribution for $j>2k_p$ is at least
+\[
+ p^{-(m-2)k_p}\gamma_p,\qquad
+ \gamma_p=p^{1-m}\#\{z\in L_p/pL_p:z\ne0,\ Q(z)=0\bmod p\}.
+\]
+In fact substitute $c_p=p^{k_p}z$, keep only nonzero zeros modulo
+$p$ and lift to precision $j-2k_p$. Each such zero has $p^{m-1}$
+lifts per digit, by nonsingularity of the gradient. Multiplying the
+resulting probability by $p^j$ gives the claimed contribution.
+
+We have $\gamma_p\ge1-p^{1-m}-p^{1-m/2}>0$.
+To see this, diagonalize the form over $\F_p$ and count its zeros by
+additive characters. The zero frequency gives $p^{m-1}$ and
+each nonzero frequency has unnormalized sum of magnitude $p^{m/2}$.
+For a single nonzero diagonal coefficient this follows by squaring
+the absolute value of the sum and using the invertible change to
+the difference and sum of two variables. Subtract the zero vector
+and normalize to obtain the estimate. Since $m\ge5$, the product
+of these lower bounds over all odd primes is positive.
+
+At two take $k=k_2$ and restrict $c_2$ to $2^k(z_0+4w)$, $w\in L_2$,
+using the vector $z_0$ above. Then
+\[
+ 2Q(c_2)=2^{2k+4}(z_0\cdot w+2Q(w)).
+\]
+The expression in parentheses has unit derivative in the $e_6$
+direction, and is a nonzero linear functional modulo two. Hence
+it vanishes modulo $2^a$ with probability $2^{-a}$ for every $a\ge0$,
+by the same one-digit lifting argument. For $j\ge2k+4$ the contribution
+including the factor $2^j$ is at least
+$2^{4-2m-(m-2)k}$. Together the local bounds prove the assertion.
+If $F(0)>0$, continuity would now contradict \eqref{positive}.
+\end{proof}
+
+\section{From incidence zero to a finite example}
+We give details of the passage from almost-everywhere to pointwise
+avoidance, also used in \cite[Lemma 3.1]{double}. Let $\omega$ be uniform
+probability on ordered perpendicular pairs of unit vectors in $\R^n$.
+If a measurable $A\subset S^{n-1}$ satisfies $\omega(A\times A)=0$,
+its set of density-one points contains no perpendicular pair.
+Indeed, suppose $x\perp y$ were two such points. The manifold of
+perpendicular pairs is smooth of dimension $2n-3$, and $\omega$ has
+smooth positive density there. This follows by the description as a
+sphere with a perpendicular sphere over each point, using smooth local
+orthonormal frames. Its mass on the product of radius-$r$ balls
+around $x$ and $y$ is at least $c r^{2n-3}$ for small $r$, by a local
+chart. The part where the first point lies outside $A$ has mass
+$o(r^{n-1})O(r^{n-2})$, since a perpendicular unit sphere meets the
+second ball in area at most $O(r^{n-2})$, uniformly in the first point.
+The same holds interchanging the two. This contradicts zero incidence.
+The density theorem gives a pointwise independent representative
+of the same measure.
+
+Since $F(0)=0$, for almost every $b\in B$ the function
+\[
+ h_b(\theta)=\int_{1/2}^1 f(s\theta,b)s^{n-2}\,ds
+\]
+satisfies $\int h_b(\theta)h_b(\theta')\,d\omega(\theta,\theta')=0$.
+The preceding argument bounds the measure of $\{h_b>0\}$ by $\alpha_n$.
+The radial densities $s^{n-2}$ and $s^{n-1}$ are mutually absolutely
+continuous on this interval. As $0\le f\le1$, we obtain
+\begin{equation}\label{mass}
+ \int_D f(u,b)\,d\mu(u)\le\alpha_n
+ \quad\text{for almost every }b,\qquad \lambda(1)\le\alpha_n .
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{transfer}]
+Let $r_{j,N}$ be the maximum proportion of a perpendicular-pair-free
+sublist of $\mathcal L_{C_j,N}$, for all sufficiently large $N$.
+We claim
+\[
+ \limsup_{j\to\infty}\limsup_{N\to\infty} r_{j,N}\le\alpha_n .
+\]
+Otherwise choose $\delta>\alpha_n$ and a subsequence of $j$ for
+each of which arbitrarily large $N$ admit proportion at least
+$\delta$. For each such $j$ pass first to the weak limit in
+Lemma~\ref{circle}. The whole-list mass tends to one, so each
+resulting $\lambda_j$ has mass at least $\delta$. Take a further
+weak limit as $j\to\infty$. Lemma~\ref{limit} gives the identity
+for this last measure and \eqref{mass} contradicts its mass.
+
+For distinct rational lines we may discard all nonprimitive vectors.
+At every prime $p\le j$ primitivity is automatic by \eqref{chart}.
+For fixed $j$ the limiting proportion divisible in every coordinate
+by a given prime $p>j$ is $p^{-n}$ by the Chinese remainder theorem.
+The upper limit of the proportion removed is at most
+$\sum_{p>j}p^{-n}$. Indeed for $p>L$ the total number to consider
+is bounded by $\sum_{L<p\le N}(3N/p)^n$, so the tail tends to zero
+after division by the whole-list size and then $L\to\infty$ at
+fixed $j$. The displayed sum over $p>j$ tends to zero with $j$.
+Moreover the condition $v_2\cdot x\equiv1\bmod 2^j$ prevents both
+$x$ and $-x$ from occurring. Distinct remaining vectors therefore
+determine distinct lines. The loss in the denominator tends to zero,
+which proves the upper bound. The random rotation argument in
+Section 1 proves the reverse inequality.
+\end{proof}
+
+\section{Consequences}
+Let $G_n$ be the orthogonality graph of $S^{n-1}$ and $G_n^{\Q}$
+the graph on rational lines. These lines have rational homogeneous
+coordinates. Normalized unit representatives need not have rational
+entries. Write $\chi_f^{\rm fin}(G)$ for the supremum of the fractional
+chromatic numbers of finite subgraphs of $G$.
+
+\begin{corollary}\label{fractional}
+For $n\ge7$ we have
+\[
+ \chi_f^{\rm fin}(G_n^{\Q})=\chi_f^{\rm fin}(G_n)=1/\alpha_n .
+\]
+Also the minimum number of measurable independent sets covering
+almost every point of $S^{n-1}$ equals $\chi(G_n^{\Q})=\chi(G_n)$,
+where ordinary colorings have no measurability requirement.
+\end{corollary}
+\begin{proof}
+The fractional chromatic number of a finite graph is at least its
+order divided by its independence number, by summing the coverage
+constraints. This gives the lower bounds by transfer. Conversely,
+rotate a measurable independent set of positive measure $s$ at random
+and intersect with a finite family of representatives. Give each
+independent subset weight equal to its probability divided by $s$.
+The total weight is $1/s$ and each vertex is covered with weight one.
+Let $s$ approach $\alpha_n$.
+
+Suppose rational lines are colored with $k$ colors. Apply the two
+weak limit passages above simultaneously to the $k$ color indicators
+on the lists, with proportional vectors colored alike. Their limiting
+densities $f_i$ sum to one almost everywhere, since the total measures
+converge to the full probability. For a single common $b$ outside the
+null sets, the $k$ sets $\{h_{i,b}>0\}$ cover almost every direction
+by Fubini and each has zero internal incidence. Taking density-one
+points gives the required measurable independent sets. Conversely,
+a random rotation places any finite set of directions inside such
+an almost-everywhere cover with probability one. Every finite subgraph
+is therefore $k$-colorable. By compactness the whole graph is
+$k$-colorable, since edge conditions are closed in the product of
+finite discrete color spaces and have the finite intersection property.
+Finally one representative of each rational line gives an induced
+subgraph of $G_n$.
+\end{proof}
+
+\begin{corollary}\label{rates}
+For the ordinary orthogonality chromatic number, the Euclidean
+unit-distance chromatic number, and the finite Borsuk numbers,
+respectively, one has
+\begin{align*}
+ \lim_{n\to\infty}\chi(G_n)^{1/n}&=\sqrt2, &
+ \liminf_{n\to\infty}\chi(\R^n)^{1/n}&\ge\sqrt2,\\
+ \liminf_{d\to\infty}\bfins(d)^{1/\sqrt d}&\ge 2^{1/\sqrt2}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+The double-cap formula gives $\alpha_n=2^{-n/2+o(n)}$.
+Indeed the numerator in the spherical coordinate integral is the
+integral of $(1-s^2)^{(n-3)/2}$ from $1/\sqrt2$ to one. Use its
+maximum for an upper bound and the first interval of length $1/n$
+for a lower bound. The denominator, with lower endpoint zero,
+has logarithm $o(n)$ by the same estimates. Corollary~\ref{fractional}
+gives the lower bound for $\chi(G_n)$.
+
+For the upper bound take an angular $1/n$-net of size
+$M\le (1+4n)^n$ by a maximal chordally $1/(2n)$-separated set and
+the volume bound for disjoint balls. A uniformly centered double cap
+of angular radius $\pi/4-2/n$ hits any fixed point with probability
+$s_n=2^{-n/2+o(n)}$ by the same integral estimates. With
+$\lceil(1+\log M)/s_n\rceil$ independent choices the expected
+number of missed net points is below one. Enlarge the caps by
+$1/n$ to cover the whole sphere, retaining strict avoidance.
+Scaling the sphere by $1/\sqrt2$ takes perpendicular pairs to
+unit distances. The Euclidean lower bound also follows from
+Davies \cite{D} and the double-cap theorem by restricting a measurable
+coloring to a generic translate of this scaled sphere, using Fubini.
+Finally, the projector construction in Section 1
+gives $\bfins(n(n+1)/2-1)\ge1/\alpha_n$ by taking the supremum over
+finite families. For general large $d$, choose the largest $n$ with
+$n(n+1)/2-1\le d$, so $n/\sqrt d\to\sqrt2$, and embed isometrically.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The proof gives no practical size bound for the configuration.
+It uses the double-cap theorem only to evaluate the real independence
+ratio. The accompanying Lean file \texttt{Reduction.lean} proves
+the strict comparison with $1/45$ from the closed form and the
+deduction of the finite counterexample from the existence of finite
+families approximating that value from above. The transfer and
+the cap theorem are not formalized in this file.
+Alexander Kolpakov directed the investigation. OpenAI Codex assisted
+with proof discovery, checks and writing.
+
+
+\begin{thebibliography}{9}
+\bibitem{D} J. Davies.
+\href{https://arxiv.org/abs/2610.12301}{Measurable obstructions for
+unmeasurable colourings}. Preprint (2026).
+\bibitem{Gl} A. Glazyrin.
+\href{https://arxiv.org/abs/2612.36563}{Lower bounds for Borsuk numbers
+from complex and quaternionic projective caps}. Preprint (2026).
+\bibitem{G} M. Grinsztajn.
+\href{https://github.com/maaxgrin/borsuk-63-counterexample}{A
+63-dimensional counterexample to Borsuk's conjecture}. Proof note (2026).
+\bibitem{double} A. Ibiapina, C. A. Gomes, A. Pio, S. Belo and E. Ferreira.
+\href{https://arxiv.org/abs/2610.27523}{An orthogonality inequality
+in $\mathbb{RP}^{n-1}$ and the double-cap conjecture}. Preprint (2026).
+See also the authors' \href{https://github.com/allenibiapina/LeanShadow}
+{Lean formalization of the cap theorem}.
+\bibitem{shadow} M. Nowicki and Artificial Hyperintelligence Eve.
+\href{https://doi.org/10.5281/zenodo.25199613}{Sharp higher-rank Radon
+transform inequalities, a proposed resolution of Rubin's conjectures
+2.4 and 4.2, complete extremizer classification, and exact Grassmannian
+shadow bounds over real, complex and quaternionic spaces}, version 1.0 (2026), Corollary 12.
+\bibitem{O} OpenAI.
+\href{https://github.com/openai/math/blob/main/lean/docs/156.md}
+{A nine-dimensional counterexample to Borsuk's covering assertion}.
+Preprint (2026).
+\bibitem{P} S. Pokutta.
+\href{https://lemmata.iol.berlin/html/2612.00022}{Unit-distance
+colorings of Euclidean space and its spheres}. Preprint (2026).
+\end{thebibliography}
+\clearpage
+\appendix
+\input{cap-proof}
+\end{document}
