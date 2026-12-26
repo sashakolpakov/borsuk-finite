@@ -9,8 +9,12 @@ The previous finite benchmark located in the [priority search](audit/README.md)
 was [Grinsztajn's 321-point example in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample).
 The proof in dimension 44 is an existence proof. It gives no usable
 point count. The [quaternionic manuscript](quaternionic.pdf) gives the
-proof of the 52-part bound. The asymptotic matrix result remains
-[conditional in Lean](audit/matrices.md).
+proof of the 52-part bound. For the [matrix result](matrices.pdf), Lean now proves
+the [entire implication](FiniteBorsuk/MatrixFinal.lean) from
+[Korsky’s Lemma 3.1](https://hexagonmath.org/pdf/2612.05775v1#page=5) to
+the finite bound $\log b_{\mathrm{fin}}(d)\ge d^{1/2+\delta}$ for some
+$\delta>0$ and every sufficiently large $d$. The singular-value
+estimate in that lemma remains the [sole external hypothesis](audit/matrices.md).
 
 The separate real projector paper, proving a 46-part lower bound,
 appeared on Hexagon on 26 December 2026.
@@ -272,19 +276,25 @@ including at even moduli. [MatrixProjection](FiniteBorsuk/MatrixProjection.lean)
 reduces the marked incidence identity to real inversion by summing the
 finite characters and averaging on residue classes.
 
-[MatrixSplitModel](FiniteBorsuk/MatrixSplitModel.lean) combines these results
-with [grid limits](FiniteBorsuk/MatrixRiemann.lean), [Fourier estimates](FiniteBorsuk/MatrixStages.lean)
-and [growth between stages](FiniteBorsuk/MatrixGrowth.lean) in
-`asymptotic_from_split`. Its [remaining hypotheses](audit/matrices.md)
-are the existence of Korsky's binary forms with the singular-value
-bound, the coordinate representation and uniform domination for the
-Fourier estimates, the local incidence estimates and real Fourier
-inversion on the box.
+Three further steps give the finite conclusion.
+
+1. [Uniform domination](FiniteBorsuk/MatrixShiftRectangle.lean) holds for all moduli. Translating the split chart for even increments preserves the sample law. These increments occur with probability bounded below independently of the modulus.
+2. For any two measurable marks with values in $[0,1]$, the [real Fourier integral](FiniteBorsuk/MatrixRealLimit.lean) is the density at zero of their weighted pairing distribution. A [volume comparison](FiniteBorsuk/MatrixTubePositive.lean) proves strict positivity at a collision of density points. Consequently a mark of zero score satisfies the [Gaussian bound](FiniteBorsuk/MatrixWeightedCap.lean).
+3. The [correlation](FiniteBorsuk/MatrixCorrelation.lean) is continuous in the group difference. The [finite arithmetic identity](FiniteBorsuk/MatrixDirectFormula.lean) and positive mass near the identity force the score to vanish for almost every slice. This gives the [weighted finite samples](FiniteBorsuk/MatrixDirectStage.lean) and the [bound in every sufficiently large dimension](FiniteBorsuk/MatrixGrowth.lean).
+
+[MatrixKorsky](FiniteBorsuk/MatrixKorsky.lean) proves that the image of
+Korsky’s signed block map is exactly the generator span. In
+[MatrixFinal](FiniteBorsuk/MatrixFinal.lean), `asymptotic_of_spread`
+uses the estimate for one fixed $q$ and all sufficiently large $t$.
+The theorem `asymptotic_of_korsky` takes the single hypothesis
+`KorskyEstimate`, stated directly for that block map with $t\ge q^{20}$.
+The [audit](audit/lean.txt) prints its definition. The resulting finite
+set lies on the unit sphere in real Euclidean space and has diameter
+$\sqrt2$. The lower bound allows overlapping covers.
 
 The quaternionic and matrix proofs use [dominated convergence](FiniteBorsuk/Dominated.lean)
 to obtain integrability of the final marked limit from the uniform
-estimate at finite levels. They also share the
-[compact group slice argument](FiniteBorsuk/GroupSlices.lean).
+estimate at finite levels. Both use [compact group slices](FiniteBorsuk/GroupSlices.lean).
 All three use the [two weak limits](FiniteBorsuk/Transfer.lean).
 The dimension-44 arguments include the [real](Reduction.lean)
 and [quaternionic](Quaternionic.lean) embeddings and the proof of the

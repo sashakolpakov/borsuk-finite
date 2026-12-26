@@ -572,4 +572,71 @@ FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_from_split {u q : ℕ} (hq : 2 ^ 
         Nonempty (MatrixModel.Pivot.Mesh.Identities T S)) :
   ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
 'FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_from_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 4248 project and 1519 LeanShadow theorem declarations.
+'FiniteBorsuk.MatrixModel.Split.Shift.good_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.Layout.level_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Split.Layout.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.boxTransform_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.fourier_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.observed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.scorePair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.real_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Tubes.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Tubes.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.score_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Gauss.weighted_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Slices.Control.continuous_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.direct_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.stage_from_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.split_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_of_spread {u q : ℕ} (hq : 2 ^ u = q + 1) (hp : 1 ≤ q)
+  (hsv :
+    ∀ᶠ (t : ℕ) in Filter.atTop,
+      ∃ B, MatrixModel.Gauss.Spread (MatrixModel.Signed.generators hq B) (MatrixModel.svCount q t)) :
+  ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.blockMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.span_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.MatrixModel.Signed.spread_iff_topMassBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteBorsuk.MatrixModel.Signed.translation : {u t : ℕ} →
+  MatrixModel.Signed.BinaryForm u t → MatrixModel.Signed.GroupWord u t → MatrixModel.Signed.Input u t :=
+fun {u t} B v => Matrix.of fun x a => MatrixModel.Signed.atom (MatrixModel.Signed.signOf B) v a x
+def FiniteBorsuk.MatrixModel.Signed.blockMap : {q u t : ℕ} →
+  2 ^ u = q + 1 →
+    MatrixModel.Signed.BinaryForm u t →
+      MatrixModel.Signed.Input u t → MatrixModel.Mat (MatrixModel.rows q t) (MatrixModel.rows q t) :=
+fun {q u t} hq B X =>
+  Matrix.of fun x y =>
+    have e := MatrixModel.Signed.rowIndex hq t;
+    if (e x).1 = (e y).1 then
+      ∑ v ∈ MatrixModel.Signed.words (e x).1,
+        (MatrixModel.Signed.translation B v * X * Matrix.transpose (MatrixModel.Signed.translation B v)) (e x).2 (e y).2
+    else 0
+def FiniteBorsuk.MatrixModel.Gauss.svSq.{u_1, u_2} : {m : Type u_1} →
+  {n : Type u_2} → [Fintype m] → [inst : Fintype n] → [DecidableEq n] → Matrix m n ℝ → Fin (Fintype.card n) → ℝ :=
+fun {m} {n} [Fintype m] [Fintype n] [DecidableEq n] T i => (Matrix.toEuclideanLin T).singularValues ↑i ^ 2
+def FiniteBorsuk.MatrixModel.Signed.topMassBound : {q u t : ℕ} →
+  2 ^ u = q + 1 → MatrixModel.Signed.BinaryForm u t → Prop :=
+fun {q u t} hq B =>
+  ∀ (X : MatrixModel.Signed.Input u t),
+    have W := MatrixModel.Signed.blockMap hq B X;
+    have r := ⌊(2 * ↑q) ^ t * Real.exp (-↑t / (8 * ↑q))⌋₊;
+    2 * ∑ i with ↑i < r, MatrixModel.Gauss.svSq W i ≤ ∑ i, ∑ j, W i j ^ 2
+def FiniteBorsuk.MatrixModel.Pivot.Mesh.KorskyEstimate : Prop :=
+∀ᶠ (q : ℕ) in Filter.atTop,
+  ∀ (u : ℕ) (hq : 2 ^ u = q + 1) (t : ℕ), q ^ 20 ≤ t → ∃ B, MatrixModel.Signed.topMassBound hq B
+@[reducible] def FiniteBorsuk.MatrixModel.Space : ℕ → Type :=
+fun d => EuclideanSpace ℝ (Fin d)
+def FiniteBorsuk.MatrixModel.NeedsMore : ℕ → ℕ → Prop :=
+fun d m =>
+  ∃ S,
+    S.Finite ∧
+      (∀ x ∈ S, ‖x‖ = 1) ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin m), Metric.diam (P a) < Metric.diam S
+FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_of_korsky (h : MatrixModel.Pivot.Mesh.KorskyEstimate) :
+  ∃ δ, 0 < δ ∧ ∀ᶠ (d : ℕ) in Filter.atTop, MatrixModel.NeedsMore d ⌊Real.exp (↑d ^ (1 / 2 + δ))⌋₊
+'FiniteBorsuk.MatrixModel.Pivot.Mesh.asymptotic_of_korsky' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 4555 project and 1519 LeanShadow theorem declarations.

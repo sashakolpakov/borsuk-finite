@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor}
 \definecolor{ink}{HTML}{164967}
-\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
 \usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -136,7 +136,11 @@ $\ell/2>2h$ for the estimates away from rational centers at fixed
 precision. We assemble the proof in
 Section~\ref{sec:transfer}. The weight $w$ enters only when measuring
 the size of the chosen subfamily. The pair count itself can be
-unweighted.
+unweighted. For the column counts in the Borsuk application,
+Section~\ref{sec:split} supplies a single arithmetic construction
+at all primes. Section~\ref{sec:direct} gives a second way to
+finish the transfer in this case. It uses volumes of neighborhoods
+of the zero set and is the argument verified in Lean.
 
 \section{Pairings and real incidence}\label{sec:real}
 
@@ -422,7 +426,7 @@ In particular $\nu(C_m)>0$ for every $m$.
 For the column counts in Section~\ref{sec:application} there is a
 shorter proof of the arithmetic assertions in
 Sections~\ref{sec:chart}--\ref{sec:arth}. It counts solutions by
-linear equations over finite rings. For this subsection only write
+linear equations over finite rings. In this subsection and Section~\ref{sec:direct} write
 $\ell=2(k+b)$. Thus $2b$ is the middle block width $\ell-2k$
 used above and the required decay in \eqref{arith} is $q^{-b}$.
 
@@ -881,8 +885,10 @@ $w=r\norm Z_F^2$. For sufficiently large $t$,
   16J\le N\le32J,\qquad J\ge16384,\qquad
   8192h\le J,\qquad h\log(\pi J/32)\le J .
 \]
-Indeed $h\le\ell/8$, $\log N=O_q(t)$ and $r$ grows exponentially
-in $t$. The term of degree $J$ in the exponential series gives
+In fact these inequalities hold simultaneously for all integers
+$0\le h'\le\ell$ in place of $h$, since $\log N=O_q(t)$ and $r$
+grows exponentially in $t$. This includes the number of listed
+generators as well as $\dim E$. The term of degree $J$ in the exponential series gives
 $z^J/J!\le16^{-J}e^{16z}\le e^{-3J/2}$. Hence
 \[
  \mathbb E[\ind_A(X)\ind_A(Y)e^{-w/(4z)}]
@@ -949,27 +955,183 @@ $\log b_{\rm fin}(d)\gg d^{1/2+1/(8q\log H)}$. Take any smaller
 positive increment for $\delta$.
 \end{proof}
 
+\section{A direct proof for the split chart}\label{sec:direct}
+
+We give the version of the transfer argument used in the formal
+proof of Corollary~\ref{growth}. It uses the same two limits of
+finite samples as Section~\ref{sec:transfer}. Here the full frequency integral
+vanishes for a limit of independent samples. To exploit this fact
+we recover a density in $\R^h$ and prove locally that a forbidden
+pair forces this density to be positive. This avoids constructing a
+measure on the incidence manifold. Throughout this section we resume
+the notation $\ell=2(k+b)$ of Section~\ref{sec:split} and fix $R>0$
+with $K/R\subseteq[-1,1]^n$.
+
+\paragraph{Uniform domination on all residue coordinates.}
+Write $\mathcal G$ for the group of triples of
+Section~\ref{sec:split} and $\rho$ for its Haar probability.
+At level $j$ the residue law is that of $X(g)+M_j U$, with
+$g\sim\rho$ and $U$ independent Haar noise. Indeed, at each finer
+factorial modulus the noise is uniform on the lifts of the given
+reading. We detail how to expose fresh uniform variables in the
+Fourier estimate while keeping control of the law on the entire
+inverse limit.
+
+Use $A,B,S,Y,J$ as in Section~\ref{sec:split}. For a positive
+modulus $m$ take a fresh uniform $k\times 2b$ matrix $i$ modulo $m$.
+Change the sample so that $S$ stays fixed and $Y$ increases by $2i$
+modulo $m$. If $i=2(u_+,u_-)$, right translate $g$ by a lift of
+$(u_++u_-,u_+-u_-,0)$ and keep $U$ fixed. The formula for $Y$ on
+the chart gives the required increment. This translation preserves
+the full law. For the remaining $i$, add an integral lift of the
+increment in the original coordinates, keeping $A,B$ fixed
+modulo $m$ in the transformed coordinates. Since each entry is a double with
+probability at least $1/2$, the new law dominates $2^{-2kb}$ times
+the original one. This includes even moduli.
+
+After conditioning on the old samples, the only term in the
+matrix product that couples the fresh variables $i,i'$ is $4iJ(i')\tran$.
+Thus the finite Fourier estimate of Section~\ref{sec:split} applies
+with pivot $4D$. The factor $2^{2kb}$ per endpoint is independent
+of $j$ and $m$. To see why domination suffices, express the old
+law as a bounded density times the new law and include that density
+in the corresponding test function. The same argument exposes a
+fresh real row by sampling uniformly in the cube $[-1,1]^n$ and
+restricting to $K/R$, where $R$ is the grid radius. The density
+cost is $2^n/|K/R|$. Both losses are fixed when passing to the
+limits of samples.
+
+\paragraph{Real density.}
+Write $\sigma$ for uniform probability on $K$, and
+$F_R(X,Y)=F(X/R,Y/R)$. For measurable $f,g:K\to[0,1]$ let
+$\mu_{f,g}$ be the image of $f(X)g(Y)\,d\sigma(X)d\sigma(Y)$
+under $F_R$. Denote the closed sup-norm ball of radius $\eps$ about
+zero in $\R^h$ by $B_\eps$. Put
+\[
+ Q(f,g)=\operatorname{Re}\int_{\R^h}
+       \left(\int e(\beta\cdot z)\,d\mu_{f,g}(z)\right)d\beta .
+\]
+The inner integral is bounded, uniformly in $f,g$, by
+$C_R(1+\norm{\beta}_\infty)^{-\ell/2}$ by \eqref{real}. Thus
+$\mu_{f,g}$ has a continuous density by Fourier inversion. In
+detail, the integral with the extra factor $e(-\beta\cdot z_0)$
+defines a continuous function of $z_0$. Testing against smooth
+compactly supported functions and using Fourier inversion and
+Fubini identifies it with the density of the image measure. Hence
+\begin{equation}\label{eq:direct-density}
+ Q(f,g)=\lim_{\eps\downarrow0}
+        \frac{\mu_{f,g}(B_\eps)}{|B_\eps|}\ge0 .
+\end{equation}
+Keeping the factor $R^{-2}$ inside $F_R$ fixes the normalization
+throughout.
+
+\paragraph{Why a collision forces positive density.}
+Let $S=\{X\in K:f(X)\ge\theta\}$ with $\theta>0$.
+Suppose $x,y\in S$ are Lebesgue density points of $S$ with
+$F_R(x,y)=0$. We claim that $Q(f,f)>0$.
+
+For $u$ near $x$ and any $z\in\R^h$ one can solve $F_R(u,w)=z$
+with $\norm w_\infty\le C\norm z_\infty$. Indeed, if $xP=I$,
+then $P(uP)^{-1}$ is a locally bounded right inverse for $u$.
+Choose a matrix $T$ with entries $R^2z_i/D$ in the pivot positions
+and zero elsewhere, and set $w\tran=P(uP)^{-1}T$. The analogous
+estimate holds for $F_R(w,v)=z$ with $v$ near $y$, increasing $C$
+if needed.
+
+Write $A_s$ and $D_s$ for the closed sup-norm balls of radius $s$
+about $x$ and $y$ in $\R^n$. Bilinearity gives a constant $L>0$
+such that $\norm{F_R(u,v)}_\infty+s\le Ls$ on $A_s\times D_s$
+for $0<s\le1$. Put $\tau=Ls$ and $\lambda=1+CL$. Take $s$ small
+enough that both inverse estimates hold on the enlarged balls.
+For $0<\eps\le s$ set
+\[
+ T_\eps=\{(u,v)\in (S\cap A_s)\times(S\cap D_{\lambda s}):
+                    F_R(u,v)\in B_\eps\}.
+\]
+The following comparison makes the two density assumptions explicit.
+\begin{equation}\label{eq:tube}
+ |B_\tau|\,|T_\eps|
+ \ \ge\
+ \big(|S\cap A_s|\,|D_s|-|D_{\lambda s}\setminus S|\,|A_{\lambda s}|\big)
+ |B_\eps| .
+\end{equation}
+
+First fix $u\in S\cap A_s$. Integrate the volume of
+$\{v\in D_s:F_R(u,v)\in z+B_\eps\}$ over $z\in B_\tau$.
+For each $v\in D_s$ the possible centers $z$ form a ball of volume
+$|B_\eps|$ contained in $B_\tau$. On the other hand, for each $z$
+subtracting a solution $w$ of $F_R(u,w)=z$ translates that section
+inside $\{v\in D_{\lambda s}:F_R(u,v)\in B_\eps\}$. This proves
+the first term on the right of \eqref{eq:tube} before imposing
+$v\in S$.
+
+For the loss, fix $v\in D_{\lambda s}\setminus S$. For each
+$z\in B_\tau$ translate $\{u\in A_s:F_R(u,v)\in B_\eps\}$ by
+a solution of $F_R(w,v)=z$ into
+$\{u\in A_{\lambda s}:F_R(u,v)\in z+B_\eps\}$. Integrating over
+$z$ bounds the original section times $|B_\tau|$ by
+$|A_{\lambda s}|\,|B_\eps|$. Integration over the lost $v$ proves
+\eqref{eq:tube}. All comparisons are for each fixed $z$, so no
+measurability of the chosen solutions is required.
+
+The bracket in \eqref{eq:tube} equals $(2s)^{2n}+o(s^{2n})$.
+Fix $s$ for which it is positive. The density in
+\eqref{eq:direct-density} is then bounded below by the bracket
+times $\theta^2/(|K|^2|B_\tau|)>0$. Consequently, if $Q(f,f)=0$,
+for every positive integer $m$ discard the points of $\{f\ge 1/m\}$
+that fail to have density one in that set. The union of the removed sets is null. Any two remaining
+points with $f>0$ share some such level, hence form no forbidden
+pair. Compact inner approximation gives \eqref{density}.
+
+\paragraph{Returning to a single arithmetic parameter.}
+Pull the limiting mark back to $\mathcal G\times K$ and write $f_u$
+for its real slice at $u$. Define
+\[
+ C(v)=\int_{\mathcal G} Q(f_{vu},f_u)\,d\rho(u),\qquad
+ d\eta_j(v)=M_j^h\,\ind_{\{L(2C_{\rm ar}(v))\equiv0\bmod M_j\}}\,d\rho(v),
+\]
+where $C_{\rm ar}$ denotes the matrix $C(g)$ of
+Section~\ref{sec:split}. The function $C$ is nonnegative by
+\eqref{eq:direct-density}. At fixed real frequency the inner
+correlation is continuous in $v$ by continuity of translations in
+$L^2(\mathcal G\times K,\rho\otimes\sigma)$. Indeed the phase has
+modulus one, so Cauchy--Schwarz bounds the change by the $L^2$
+distance of the translated marks. The common integrable bound
+from \eqref{real} makes $C$ continuous by dominated convergence.
+
+Let $\mathcal B_j$ be \eqref{limit} for $f,\mu$ with the sum restricted
+to frequencies of denominator dividing $M_j$. Keep all real
+frequencies. Character orthogonality gives
+\[
+ \int C\,d\eta_j=\frac{R^{2h}}{|K|^2}\operatorname{Re}\mathcal B_j .
+\]
+Indeed the ordered pair $(vu,u)$ has difference $v$, each real
+endpoint contributes $1/|K|$, and the frequency for $F$ is
+$\beta/R^2$. By Section~\ref{sec:transfer}, $\mathcal B_j\to0$.
+Every open neighborhood of the identity contains the kernel of
+reduction modulo some fixed $M_m$. The count at the end of
+Section~\ref{sec:split} bounds its $\eta_j$-mass below by
+$M_m^{-(2kb+k^2)}$ for $j\ge m$. Thus $C(1)=0$, since otherwise
+continuity and nonnegativity would give a positive lower bound on
+the integrals. We conclude that $Q(f_u,f_u)=0$ for almost every
+$u$. Applying \eqref{density} to these slices proves the required
+weighted bound.
+
 \section*{Scope and formal verification}
 Theorem~\ref{transfer} holds for all matrix spaces satisfying its
 hypotheses, independently of the external construction.
 Corollary~\ref{growth} uses \eqref{sv} from \cite{K}.
-The grids $V_{j,N}$ in Section~\ref{sec:transfer} specify the
-finite candidates, but the proof gives no practical point count.
+The grids $V_{j,N}$ specify finite candidates. We have no practical point count.
 
 The \href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
-constructs the integral generators for every binary bilinear
-form $\lambda$. It proves positivity of $M$, the exact rank $d_0$
-and the inclusion $I\in E$. The theorem
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixDiameter.lean}{\texttt{diameter\_map}}
-gives a single map of all nonzero matrices to the unit sphere in
-$\R^{d_0\ell^2}$, with distances at most $\sqrt2$ and equality
-precisely for forbidden pairs. These results are independent of
-\eqref{sv}. Lean also constructs integral pivot equations, checks
-counts and weak limits for specified residue laws, and derives the
-Fourier bounds from the representations of Section~\ref{sec:arth}.
+constructs the integral generators and pivot equations. For every
+binary form it proves $I\in E$, $M\succeq0$ and $\rank M=d_0$.
+Its \href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixDiameter.lean}{diameter map}
+sends all nonzero matrices to the unit sphere in $\R^{d_0\ell^2}$
+with distance $\sqrt2$ exactly on forbidden pairs.
 
-For the lattice estimate in Section~\ref{sec:grid} one may use
-approximations to $\theta_i$ directly. Replace the summation variable
+For Section~\ref{sec:grid} Lean uses rational approximations to
+$\theta_i$ directly. Replace the summation variable
 $Y$ by $\widetilde Y=DY$, extend its weight by zero outside the
 multiples of $D$, and replace $B(\theta)$ by $B(\theta)/D$. The
 phase and the original normalization are unchanged, the pivot
@@ -977,45 +1139,31 @@ coefficient is now $\theta_i$, and both variables fit in the larger
 box of radius $DRN$. This gives a common frequency parametrization with the scalar
 estimate in each coordinate.
 
+Lean verifies the estimates for $K$ and the
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixIndependent.lean}{Gaussian bound}
+with $c=1/1048576$ from \eqref{sv} and the numerical conditions.
+It constructs the split chart, proves the Fourier estimates and
+checks the transfer in Section~\ref{sec:direct}, including
+\eqref{eq:tube} and continuity of the group correlation.
+
 The theorem
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixIndependent.lean}{\texttt{gaussian\_independent}}
-proves the Gaussian bound with $c=1/1048576$ from the spectral
-condition \eqref{sv} and the stated numerical conditions.
-Lean also proves the size, boundary and mass estimates for $K$.
-For the column counts in the application it constructs the split
-chart of Section~\ref{sec:split}, proves uniformity on the finite
-images and gives a lower bound on the mass of each fixed
-neighborhood of the identity. The
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixProjection.lean}{arithmetic projection}
-reduces the marked incidence formula at every factorial precision
-to a real integral identity.
-
-The formal result
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixSplitModel.lean}{\texttt{asymptotic\_from\_split}}
-is conditional. It assumes the existence of binary forms satisfying
-\eqref{sv}. Three further requirements remain for the chosen
-parameters. These are the coordinate representation and uniform
-measure domination for the Fourier estimates, the real local
-incidence bounds, and the normalized real part of \eqref{coarea}
-with absolute integrability for pairs of bounded measurable marks.
-The general transfer theorem for arbitrary weights has not been
-formalized in full.
-
-\paragraph{Normalization in the Gaussian application.}
-For the conditional theorem one uses probability measures.
-Take $dX/|K|$ on $K$ and the normalized restriction of $\Gamma$ to
-$K^2$. The mass $m=\Gamma(K^2)$ is positive. Indeed $\ell\ge2k$
-permits two disjoint coordinate frames of $k$ rows, each scaled
-by $\sqrt\ell$. Both are interior to $K$, and the product of the
-first with the transpose of the second vanishes. The local lower
-bound of Section~\ref{sec:real} gives the assertion. With these
-normalizations the factor multiplying the incidence probability in
-\eqref{coarea} is $m/|K|^2$. The Lean grids use coordinates
-$X/R,Y/R$ in the unit box. This divides the pairing by $R^2$,
-so the change of frequency variables multiplies this factor by
-$R^{2h}$. Include the resulting constant in the arithmetic
-measures on group differences. The Gaussian is evaluated at $X$
-when computing the weight of a selected point.
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixFinal.lean}{\texttt{asymptotic\_of\_korsky}}
+has one hypothesis, the singular-value estimate of
+\cite[Lemma 3.1]{K}. It is stated for the block map
+\[
+ X\longmapsto\bigoplus_i\sum_{v\in W_i} U_v X U_v\tran
+\]
+for every sufficiently large $q=2^u-1$ and each $t\ge q^{20}$,
+allowing a separate choice of $\lambda$ at every stage. The
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/MatrixKorsky.lean}{identification of its image}
+with $E$ and the cutoff in \eqref{sv} are checked in Lean. The
+conclusion gives a finite subset of the unit sphere in $\R^d$ of
+diameter $\sqrt2$ that cannot be covered by
+$\lfloor\exp(d^{1/2+\delta})\rfloor$ sets of smaller diameter,
+for some $\delta>0$ and every sufficiently large $d$. Covers may
+overlap. The proof of the external spectral estimate and the full
+generality of Theorem~\ref{transfer} for arbitrary weights lie
+outside this formalization.
 
 \paragraph{Contributions.}
 Alexander Kolpakov directed the investigation. OpenAI Codex assisted

@@ -247,6 +247,40 @@ open FiniteBorsuk
 #check MatrixModel.Pivot.Mesh.asymptotic_from_split
 #print axioms MatrixModel.Pivot.Mesh.asymptotic_from_split
 
+#print axioms MatrixModel.Split.Shift.good_card
+#print axioms MatrixModel.Split.Layout.level_noise
+#print axioms MatrixModel.Split.Layout.rectangles
+#print axioms MatrixModel.Pivot.Mesh.boxTransform_majorant
+#print axioms MatrixModel.Pivot.fourier_density
+#print axioms MatrixModel.Pivot.Mesh.observed_lower
+#print axioms MatrixModel.Pivot.Mesh.scorePair_limit
+#print axioms MatrixModel.Pivot.Mesh.real_control
+#print axioms MatrixModel.Pivot.Mesh.right_inverse
+#print axioms MatrixModel.Pivot.Mesh.left_inverse
+#print axioms MatrixModel.Tubes.compare
+#print axioms MatrixModel.Tubes.positive
+#print axioms MatrixModel.Pivot.Mesh.score_excludes
+#print axioms MatrixModel.Gauss.weighted_cap
+#print axioms MatrixModel.Slices.Control.continuous_correlation
+#print axioms MatrixModel.Pivot.Mesh.direct_formula
+#print axioms MatrixModel.stage_from_transform
+#print axioms MatrixModel.Pivot.Mesh.split_stage
+#print axioms MatrixModel.Pivot.Mesh.stage_of_spread
+#check MatrixModel.Pivot.Mesh.asymptotic_of_spread
+#print axioms MatrixModel.Pivot.Mesh.asymptotic_of_spread
+#print axioms MatrixModel.Signed.blockMap_eq
+#print axioms MatrixModel.Signed.span_eq_range
+#print axioms MatrixModel.Signed.spread_iff_topMassBound
+#print MatrixModel.Signed.translation
+#print MatrixModel.Signed.blockMap
+#print MatrixModel.Gauss.svSq
+#print MatrixModel.Signed.topMassBound
+#print MatrixModel.Pivot.Mesh.KorskyEstimate
+#print MatrixModel.Space
+#print MatrixModel.NeedsMore
+#check MatrixModel.Pivot.Mesh.asymptotic_of_korsky
+#print axioms MatrixModel.Pivot.Mesh.asymptotic_of_korsky
+
 /- A successful audit says which axioms the checked proofs depend on.
    A hypothesis of a conditional theorem is not an axiom. -/
 open Lean in
