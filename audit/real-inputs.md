@@ -2,9 +2,9 @@
 
 This note matches the written argument to the objects in
 [RealNine.lean](../FiniteBorsuk/RealNine.lean). The [axiom report](lean.txt) prints all three
-propositions. The written argument for the second uses a stronger
-estimate than is necessary in order nine. The last paragraph of that
-section explains the alternative bound used in Lean.
+propositions. The section on `Major` gives another proof of the uniform
+estimate in the paper, using the three components in the orthogonal
+splitting. It also explains the weaker bound that suffices in Lean.
 
 Write $D=\{x\in\mathbb R^9:1/2\le\|x\|\le1\}$ and $V=|D|$.
 Let $\lambda$ be normalized volume on $D$. For $i=7,8$ put

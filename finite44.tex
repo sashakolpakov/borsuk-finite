@@ -27,85 +27,120 @@
 \raggedbottom
 \title{\bfseries A finite counterexample to Borsuk's conjecture\\ in dimension 44}
 \author{Alexander Kolpakov}
-\date{Research draft \quad 26 December 2026}
+\date{26 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
 \begin{abstract}
-We show that some finite set in $\R^{44}$ requires at least $46$ parts
-of strictly smaller diameter. More generally, for $n\ge7$, finite
-families of rational lines in $\R^n$ realize, to arbitrary precision,
-the measurable independence ratio of the orthogonality graph of
-$S^{n-1}$. The proof counts exact perpendicular pairs in arbitrary
-subsets of lattice annuli subject to congruence conditions. At all
-sufficiently high precisions the arithmetic incidence measures give
-each fixed neighborhood of the diagonal a uniformly positive mass.
-Applying the double-cap theorem of
-Ibiapina, Gomes, Pio, Belo and Ferreira gives the stated example, an
-asymptotic bound for finite Borsuk numbers and the exponential rate
-$\sqrt2$ for the ordinary chromatic number of spherical orthogonality.
-The construction is existential.
+There is a finite set in $\mathbb R^{44}$ that requires at least
+$46$ pieces of strictly smaller diameter. More generally, we prove
+a lower bound of $d+2$ in every dimension $d\ge44$. The proof turns
+a bound on spherical measure into a bound on finite sets of lines.
+For $n\ge7$, the infimum of the independence ratios of finite
+orthogonality graphs on rational lines in $\mathbb R^n$ equals the
+measurable independence ratio on the sphere. To preserve exact
+perpendicularity we sample lattice points in an annulus with prescribed
+residues. A Fourier count detects perpendicular pairs, and the choice
+of residues lets us apply the spherical bound separately to almost
+every arithmetic slice of the limit. The double-cap theorem gives
+the numerical result in dimension $44$ and the exponential growth
+rate $\sqrt2$ for the ordinary chromatic number of spherical
+orthogonality. The finite Borsuk bound for $d\ge44$ is verified
+in Lean~4. The proof gives no practical point count.
 \end{abstract}
 
-\section{Statements}
-For a finite set of positive diameter, join pairs realizing the diameter.
-The chromatic number of this graph equals the minimum number of sets of
-strictly smaller diameter in a partition. Indeed every independent set is
-finite, so its diameter is attained. Denote the maximum of these numbers
-over finite sets in $\R^d$ by $\bfins(d)$.
+\section{The finite Borsuk problem}\label{intro}
+How many sets of strictly smaller diameter are needed to cover a
+finite set in $\R^d$? Write $\bfins(d)$ for the largest such minimum
+over finite sets of positive diameter. This number is finite. Scale the
+diameter to one and subdivide a containing unit cube into cubes of
+side less than $1/\sqrt d$. One can make any cover a partition by
+assigning each point to one piece containing it.
+Equivalently, join two points when their distance is the diameter.
+Since a nonempty finite set attains its diameter, the minimum number
+of pieces is exactly the chromatic number of this graph.
 
 \begin{theorem}\label{main}
-There is a finite family of lines spanned by integer vectors in $\R^9$
-such that every subfamily of at least one forty-fifth of the lines
-contains two perpendicular lines. Consequently $\bfins(d)\ge d+2$
-for every $d\ge44$.
+For every integer $k\ge0$ there is a finite set $S\subset\R^{44+k}$
+of diameter $\sqrt2$ that cannot be covered by $45+k$ subsets of
+strictly smaller diameter. In particular,
+\[
+                   \bfins(d)\ge d+2\qquad(d\ge44).
+\]
 \end{theorem}
 
-The distinction between finite and compact sets matters. Grinsztajn
-\cite{G} gives a finite construction in dimension 63. OpenAI's
-nine-dimensional example \cite{O} uses the whole space of lines in
-$\R^4$. On any finite family of such lines one may choose coordinates
-in which no representative has a zero entry. The eight sign patterns
-up to overall negation then color all orthogonality edges. A cover of
-an infinite set by independent sets need not give strict diameter gaps.
-Glazyrin \cite{Gl} uses projective cap inequalities for the unrestricted
-Borsuk numbers and explicitly discusses the gap for finite sets.
-Davies \cite{D} proves transfer results for forbidden Euclidean
-distances, including equalities between measurable and ordinary
-chromatic numbers. Pokutta \cite{P} relates ordinary Euclidean
-colorings to measurable spherical colorings. Here we need both
-endpoints of every edge to belong to the same finite family of
-projective points, with exact orthogonality.
+The Lean theorems
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe/FiniteBorsuk/Finite44.lean#L62-L77}{\texttt{finite\_dim\_44} and \texttt{finite\_borsuk}}
+give the case $k=0$ and the general statement, respectively.
 
-Let $\sigma$ be the uniform probability on $S^{n-1}$ and $\alpha_n$
-the supremum of $\sigma(A)$ over measurable sets $A$ containing no
-perpendicular pair. For a nonempty finite family $V$ of lines write
-$i(V)$ for the maximum cardinality of a subfamily without perpendicular
-pairs. We call a line rational if it contains a nonzero integer vector.
+\paragraph{Why finiteness matters.}
+Kalai \cite[Problem 2.2]{K} asked whether finite and unrestricted
+Borsuk numbers coincide. On an infinite set, a piece can have full
+diameter even if no two of its points realize that distance.
+For example, the nine-dimensional counterexample of OpenAI \cite{O}
+uses the space of all lines in $\R^4$ with perpendicular pairs as
+diameter pairs. For any \emph{finite} selection the graph of pairs
+at that original diameter is eight-colorable. Choose coordinates in
+which no representative has a zero entry, possible since each forbidden
+condition excludes a null set of rotations. Orient each vector to have
+positive first coordinate and color by the signs of the other three.
+Within one color the dot product is positive. Each color class thus
+has diameter strictly below that of the full example.
+
+Grinsztajn \cite{G} gives a finite example with $321$ points in
+dimension $63$. In dimension $44$, Glazyrin \cite{Gl} obtains a lower
+bound of $52$ for the unrestricted problem and discusses the obstacle
+to passing to finite sets. We use real lines in $\R^9$ and show that
+a finite selection retains enough \emph{exact} diameter pairs.
+
+\subsection*{From spherical measure to finite sets of lines}
+Let $\sigma$ be uniform probability on $S^{n-1}$. Call a set of
+directions or lines independent if it contains no perpendicular pair.
+Write $\alpha_n$ for the supremum of $\sigma(A)$ over measurable
+independent sets $A\subset S^{n-1}$. A line through the origin is
+rational if it contains a nonzero integer vector. Let $\mathcal V_n$
+be the family of nonempty finite sets of such lines in $\R^n$, and
+let $i(V)$ be the maximum size of an independent subset of $V$.
 
 \begin{theorem}[Finite transfer]\label{transfer}
 For every $n\ge7$,
 \[
- \inf_{V\text{ finite nonempty family of distinct rational lines in }\R^n}
-       \frac{i(V)}{|V|}=\alpha_n .
+               \inf_{V\in\mathcal V_n}\frac{i(V)}{|V|}=\alpha_n .
 \]
 \end{theorem}
 
-The lower bound follows by applying a random rotation to one chosen
-unit vector on each line and counting those in $A$. For the upper
-bound we first allow lists with repetitions and later remove
-repetitions. No cap theorem is used in the proof of transfer.
+For the lower bound, fix a measurable independent set $A$ and choose
+one unit vector on each line in $V$. After a common random rotation
+the expected number in $A$ is $|V|\sigma(A)$, and those landing in
+$A$ are independent. Take the supremum over $A$. The reverse inequality
+is the main task of the paper. Its proof does not use a formula for
+$\alpha_n$.
 
 \begin{proof}[Deduction of Theorem~\ref{main} from Theorem~\ref{transfer}]
-By the double-cap theorem \cite[Corollary 4.2]{double}, $\alpha_n$ is
-the area fraction of two opposite open caps of radius $\pi/4$.
-For completeness we give a proof as Theorem~\ref{thm:rank-one-cap}
-in Appendix~\ref{sec:cap-proof}. Indeed one can adjoin the antipodes
-of an independent spherical set without introducing a perpendicular
-pair. Such a symmetric measurable set descends to projective space
-with unchanged measure, by the two local sheets of the covering.
-The caps themselves avoid perpendicular pairs by the angular
-triangle inequality. In particular
+The projector construction \cite[Sections 2.3--2.4]{K} sends the line
+spanned by $x\ne0$ to the traceless symmetric matrix
+\[
+ P(x)=\frac{xx^{\mathsf T}}{x\cdot x}-\frac{I_n}{n}.
+\]
+The rank-one projector determines its image line, so this map is
+injective on lines. Taking traces gives, in the Frobenius metric,
+\[
+ \|P(x)\|^2=1-\frac1n,\qquad
+ \|P(x)-P(y)\|^2=2-2\frac{(x\cdot y)^2}{(x\cdot x)(y\cdot y)} .
+\]
+At $n=9$ the target has dimension $9\cdot10/2-1=44$. Thus we seek a
+finite family in which every subfamily of at least one forty-fifth
+of the lines contains a perpendicular pair.
+
+The double-cap theorem \cite[Corollary 4.2]{double} gives $\alpha_n$
+as the area fraction of two opposite open caps of angular radius $\pi/4$.
+We include a proof in Appendix~\ref{sec:cap-proof}. To see the
+connection, adjoin the antipodes of an independent spherical set.
+This preserves independence, and the symmetric set descends to
+projective space with unchanged measure by the two local sheets of
+the covering. Apply Theorem~\ref{thm:rank-one-cap} over $\R$.
+The two open caps attain the bound by the angular triangle inequality.
+Integrating the density of the first coordinate gives
 \[
  \alpha_9=\frac{\int_{1/\sqrt2}^1(1-s^2)^3\,ds}
                     {\int_0^1(1-s^2)^3\,ds}
@@ -113,38 +148,67 @@ triangle inequality. In particular
 \]
 The strict comparison follows from
 $177^2\cdot45^2-2\cdot128^2\cdot44^2=2377>0$.
-Choose a family $V$ with $i(V)/|V|<1/45$. Send a representative $x$
-of each line to the traceless symmetric matrix
-\[
- P(x)=\frac{xx^{\mathsf T}}{x\cdot x}-\frac{I_n}{n}.
-\]
-This is injective on lines. With the Frobenius metric,
-\[
- \|P(x)-P(y)\|^2=2-2\frac{(x\cdot y)^2}{(x\cdot x)(y\cdot y)}.
-\]
-Some perpendicular pair exists, so the diameter is $\sqrt2$.
-Each strictly smaller piece contains fewer than $|V|/45$ points.
-The ambient Euclidean dimension is $9\cdot10/2-1=44$.
-For $d=44+k$ add $k$ vectors in the orthogonal summand $\R^k$ with
+
+By Theorem~\ref{transfer}, choose $V$ with $i(V)/|V|<1/45$.
+In fact an indexed list with this property suffices, even if several
+indices represent the same line. The set of its projector images
+has diameter $\sqrt2$ because some pair is perpendicular. Pull back
+any piece of smaller diameter to \emph{all} its indices. These form
+an independent sublist of size less than $|V|/45$, so even $45$
+overlapping pieces cannot cover all indices. This proves the case
+$k=0$ without any need to remove repetitions.
+
+For $k>0$, put $k$ new points in an orthogonal summand $\R^k$ with
 Gram matrix $I_k+\tfrac19\mathbf{1}\mathbf{1}^{\mathsf T}$, where
-$\mathbf{1}$ is the all-ones column. This matrix is positive definite.
-The new vectors have squared norm $10/9$, whereas the projectors
-after centering have squared norm $8/9$. Thus every new pair and
-every new--old pair has squared distance two. Each added point
-requires its own part.
+$\mathbf{1}$ is the all-ones column. Such points exist by positive
+definiteness. Their squared norms are $10/9$ and their mutual inner
+products are $1/9$, so distinct new points are at distance $\sqrt2$.
+The old points have squared norms $8/9$, making every new--old
+distance $\sqrt2$ as well. Each new point requires a separate piece.
 \end{proof}
 
-\paragraph{Why use congruences?}
-For arbitrary subsets of lattice points, the number of orthogonal
-pairs depends on their distribution in residue classes. We keep
-all these classes in the limiting object. In each prime component we
-place the limiting vectors on a parametrized null quadric, where
-orthogonality is a condition on the difference of two parameters.
-This lets us test the very same real slice against itself. We take
-the lattice radius to infinity \emph{before} increasing the finite
-collection of congruence conditions.
+\subsection*{How to keep perpendicular pairs}
+A uniform distribution of directions alone gives no control over the
+number of perpendicular pairs. For example, sample the integer points
+of the annulus $N/2\le |x|\le N$ subject to
+\[
+                    x\equiv e_1\pmod 2.
+\]
+Their directions become uniform as $N\to\infty$ by Riemann sums.
+Yet every dot product is odd, so there is no edge at any radius.
+The distribution of residues can decide the entire question.
 
-\section{A counting identity for arbitrary independent subsets}
+We instead prescribe residues on a quadratic surface at each prime.
+At precision $j$ this gives a finite list in the annulus. Write
+$r_{j,N}$ for its largest independent proportion. We will prove
+\begin{equation}\label{goal}
+       \limsup_{j\to\infty}\limsup_{N\to\infty} r_{j,N}\le\alpha_n .
+\end{equation}
+The order of the limits lets us deal with two different difficulties.
+
+\paragraph{Counting exact edges.}
+At fixed $j$ we retain both $x/N$ and every residue of $x$ in the
+weak limit of a putative large independent sublist. Integration of
+$\exp(2\pi i\theta x\cdot y)$ over a period detects exactly the
+integer equation $x\cdot y=0$. Section~\ref{sec:count} passes this
+count to the limit. Section~\ref{sec:chart} chooses the congruences
+and gives the uniform estimate needed to let $j$ tend to infinity.
+
+\paragraph{Testing a set against itself.}
+In the second limit an arithmetic parameter $b$ indexes densities
+$f(\,\cdot\,,b)$ on the real annulus. The prescribed residues are
+chosen so that the arithmetic test on two parameters depends only on
+their difference $c$. Grouping the Fourier terms by complete sets of
+residues turns the count into a nonnegative average of the real
+perpendicularity correlation between slices $b$ and $b+c$.
+Section~\ref{sec:real} shows that every fixed neighborhood of $c=0$
+keeps positive mass. The correlation is continuous in the shift after
+averaging over $b$. It must therefore vanish at $c=0$. We can now
+apply the spherical independence bound within almost every single
+slice. Section~\ref{sec:finish} proves \eqref{goal} and removes
+repeated lines.
+
+\section{A counting identity for arbitrary independent subsets}\label{sec:count}
 Fix $n\ge7$, put $Q(x)=x\cdot x$ and let
 \[
  D=\{u\in\R^n:1/2\le |u|\le1\},\qquad d\mu(u)=\id_D(u)\,du/|D|.
@@ -168,11 +232,17 @@ $N$ tends to infinity through the positive integers. Put
  \quad\text{on }D\times\Zh^n .
 \]
 For the whole list these measures converge weakly to $\mu\otimes\nu_C$.
-This follows by Riemann sums in each residue class modulo a common
-multiple of the test modulus and the modulus of $C$. Continuous functions
-depending on finitely many residue coordinates are uniformly dense
-by compactness. Thus along any weakly convergent subsequence of
-$\lambda_N$ its limit $\lambda$ satisfies $0\le\lambda\le\mu\otimes\nu_C$.
+Indeed, let a test function be continuous in $u$ and determined by
+$\xi\bmod q$ in its second variable. Take a common multiple $\ell$ of
+$q$ and the defining modulus of $C$. For each allowed residue $r\bmod\ell$
+the rescaled points form a translated grid of mesh $\ell/N$. Since
+$\partial D$ has volume zero, its Riemann sum divided by $N^n$
+tends to $\ell^{-n}$ times the integral over $D$ of the test function
+at residue $r$. Adding the allowed residues gives the asserted limit.
+Such tests are uniformly dense among continuous functions by compactness.
+In particular the list size is asymptotic to $\rho|D|N^n$.
+Any subsequential weak limit $\lambda$ of the sublist measures satisfies
+$0\le\lambda\le\mu\otimes\nu_C$, by testing on nonnegative functions.
 Such subsequences exist by compactness and bounded mass.
 
 Write $\ee(s)=\exp(2\pi i s)$ and, for reduced $a/q$ modulo one,
@@ -199,7 +269,13 @@ Set
              \sum_{x,y\in A_N}\ee(\theta x\cdot y).
 \]
 Because $x\cdot y$ is a nonzero integer for every ordered pair
-(including $x=y$), $\int_{\R/\Z}S_N(\theta)\,d\theta=0$.
+(including $x=y$), character orthogonality gives
+\[
+  0=N^2\int_{\R/\Z}S_N(\theta)\,d\theta,\qquad
+  S_N(a/q+t/N^2)=I_{a/q}(t;\lambda_N).
+\]
+The second equality explains the normalization. Near a rational
+frequency the natural scale of the real phase is $N^{-2}$.
 
 For $1\le q\le N$ and $|\beta|\le1/(Nq)$ we claim that
 \begin{equation}\label{minor}
@@ -221,22 +297,33 @@ counting repetitions is therefore at most
 At $\beta=0$ use the first term. For the last inequality use
 $N^2|\beta|\le N/q$.
 
-For a trigonometric polynomial $P$ of degree at most $N$, summing
-the supremum of $|P|^2$ on each of $N$ equal intervals costs at most
-$N\|P\|_2^2+2\|P\|_2\|P'\|_2\ll N\|P\|_2^2$, by integration
-of the derivative and Parseval. Thus $\sum_j|P(j\theta)|^2\ll
-LN\|P\|_2^2$. This bounds the Euclidean operator norm of
+For a trigonometric polynomial $P$ of degree at most $N$ and an
+interval $J$ of length $1/N$, comparison with its mean square gives
+\[
+ \sup_J |P|^2\le N\int_J |P|^2+2\int_J|P P'|.
+\]
+Sum over the partition into $N$ equal intervals. By Cauchy--Schwarz
+and Parseval the sum of the suprema is at most
+$N\|P\|_2^2+2\|P\|_2\|P'\|_2\ll N\|P\|_2^2$. The occupancy bound
+gives $\sum_j|P(j\theta)|^2\ll LN\|P\|_2^2$.
+This bounds the Euclidean operator norm of
 $(\ee(\theta jk))_{|j|,|k|\le N}$ by $O(\sqrt{LN})$.
 The matrix for $\ee(\theta x\cdot y)$ on the lattice box is its
 $n$-fold tensor power. Applying its norm bound to the indicator of
 $A_N$, of squared norm at most $(2N+1)^n$, proves \eqref{minor}.
 
-Dirichlet approximation covers the circle by the arcs just considered.
-For fixed integer $H$, the shorter arcs $q\le H$, $|\beta|\le H/N^2$
+These arcs cover the circle. Indeed two of the $N+1$ multiples
+$0,\theta,\ldots,N\theta$ lie in the same interval of the partition
+into $N$ equal intervals. Subtract and reduce the resulting fraction
+to obtain $|\theta-a/q|\le1/(Nq)$ modulo one with $q\le N$.
+For a fixed positive integer $H$, the shorter arcs $q\le H$, $|\beta|\le H/N^2$
 are disjoint and contained in the corresponding arcs for sufficiently
 large $N$. On each shorter arc set $t=N^2\beta$. Weak convergence
 of product measures gives $S_N(a/q+t/N^2)\to I_{a/q}(t;\lambda)$
-for every fixed $t$. The absolute error in $N^2\int S_N$ from the
+for every fixed $t$. For $N\ge q\max(1,|t|)$ the bound
+\eqref{minor} applies, so the limit is bounded by
+$C_{n,\rho} q^{-n/2}(1+|t|)^{-n/2}$.
+The absolute error in $N^2\int S_N$ from the
 complement of these shorter arcs is bounded, up to a constant depending
 on $n,\rho$, by the tail outside $q\le H,\ |t|\le H$ of
 \[
@@ -249,7 +336,7 @@ upper bound. The series converges. Passing first to the subsequence
 limit and then letting $H\to\infty$ proves the lemma.
 \end{proof}
 
-\section{Congruence conditions}
+\section{Congruence conditions}\label{sec:chart}
 Put $m=n-2$. At every prime $p$ choose $u_p,v_p\in\Z_p^n$ with
 \[
  Q(u_p)=Q(v_p)=0,\qquad u_p\cdot v_p=1.
@@ -305,20 +392,41 @@ For $2^s$ it is uniform on $2^{m(s-1)}$ points, since two images
 coincide exactly when the arguments coincide modulo $2^{s-1}$.
 By equal fiber sizes, $\nu_j=\nu_{C_j}$ is the law of $\psi(b)$
 modulo $M_j$ extended uniformly to the finer residues.
-Thus $\nu_j\to\nu$ weakly. For any modulus $q$, the
-orthogonal decomposition above gives residue coordinates
-\[
- \xi=A u+Z+C v,\qquad Z\in L/qL,\qquad L=\prod_p L_p ,
-\]
-where $u=(u_p)_p$ and $v=(v_p)_p$. Under $\nu$ or any $\nu_j$,
-$A$ is independent of the pair $(Z,C)$. In fact $A=1$ on all
-prescribed digits and any extra digits are independent uniform
-lifts. The marginal of $Z$ is uniform at odd primes and has
-density at most $2^m$ relative to uniform at two, since its
-prescribed digits come from $2b$.
+Equivalently, for $U$ uniform on $\Zh^n$ and independent of $b$,
+\begin{equation}\label{noise}
+               \nu_j=\operatorname{law}\bigl(\psi(b)+M_j U\bigr).
+\end{equation}
+This gives weak convergence $\nu_j\to\nu$, since every fixed positive
+integer eventually divides $M_j$.
+
+\paragraph{How to generate a finite list.}
+Only finite arithmetic is needed for given $j,N$. Compute the above
+choices of $u_p,v_p$ modulo $p^j$ and combine the $v_p$ into a single
+vector $v^{(j)}$ modulo $M_j$ by the Chinese remainder theorem. Keep
+the integer vectors $x$ with $N/2\le |x|\le N$ satisfying
+\begin{equation}\label{recipe}
+ x\cdot v^{(j)}\equiv1\pmod {M_j},\qquad
+ x\equiv u_2\pmod 2,\qquad 2M_j\mid Q(x).
+\end{equation}
+These tests are exactly $x\in C_j$. To check this locally, write
+$x=A u_p+Z+E v_p$ with $Z\in L_p$. The first test gives
+$A\equiv1\bmod p^j$, and $Q(x)=2AE+Q(Z)$. For odd $p$ take
+$b=Z/2$ and reduce modulo $p^j$ to obtain $E\equiv-2Q(b)$.
+At two, the parity test gives $Z\in 2L_2$. Taking $b=Z/2$ again,
+we need $Q(x)\equiv0\bmod 2^{j+1}$ to divide by two and obtain
+$E\equiv-2Q(b)\bmod 2^j$. Conversely, a vector congruent to
+$\psi_2(b)$ modulo $2^j$ has the same squared norm modulo $2^{j+1}$,
+by expansion of the square. This explains the extra factor of two.
+
+\paragraph{A bound independent of the precision.}
+The constant in \eqref{minor} depends on the mass of $C_j$, which
+tends to zero. Once the first limit has been taken we can use the
+$m$ free coordinates of $b$ to get a bound uniform in $j$.
+
 \begin{lemma}\label{limit}
 Suppose $0\le\lambda_j\le\mu\otimes\nu_j$ satisfy the identity
-of Lemma~\ref{circle} and converge weakly to $\lambda$.
+of Lemma~\ref{circle} and converge weakly to $\lambda$ along a
+sequence of indices tending to infinity.
 Then $0\le\lambda\le\mu\otimes\nu$ and $\lambda$ satisfies the
 same identity.
 \end{lemma}
@@ -330,29 +438,38 @@ $0\le\eta\le\mu\otimes\tau$ we claim
  |I_{a/q}(t;\eta)|\ll_n
      q^{-m/2}(1+|t|)^{-n/2}.
 \end{equation}
-To see this, condition on the two residues $A,A'$ above. In
-\[
- \xi\cdot\xi'=AC'+CA'+Z\cdot Z'
-\]
-the first two terms give separate phases in the two variables.
-Absorb them into the two copies of the density of $\eta$ and take
-conditional expectations given the real variable and $Z$ or $Z'$.
-The resulting functions have absolute value at most one. Relative
-to $\mu$ times uniform probability on $L/qL$ the two resulting
-densities have squared $L^2$ norms at most $2^m$ each, by the
-marginal bound. The finite Fourier kernel $\ee(a Z\cdot Z'/q)$
-with uniform probability has norm $q^{-m/2}$ by character
-orthogonality, since the pairing is unimodular and $(a,q)=1$.
-On $L^2(\mu)$ the kernel $\ee(tu\cdot v)$ has operator norm at most
-one, and for $t\ne0$ at most $|D|^{-1}|t|^{-n/2}$ by extending by
-zero, using Plancherel on $\R^n$ and changing variables. The tensor
-product bound is uniform in $A,A'$, giving \eqref{uniform} after
-averaging. Since $m=n-2\ge5$,
+Write the density of $\eta$ relative to $\mu\otimes\tau$ as
+$h$, where $0\le h\le1$. Sample the two arithmetic variables as
+$\psi(b)+w$ and $\psi(b')+w'$ independently, using \eqref{noise}
+or taking $w=w'=0$ for $\nu$. Fix $w,w'$. Then
+\begin{align*}
+ (\psi(b)+w)\cdot(\psi(b')+w')
+ &=4b\cdot b'+w\cdot w'\\
+ &\quad+\bigl(-2Q(b)+\psi(b)\cdot w'\bigr)
+       +\bigl(-2Q(b')+w\cdot\psi(b')\bigr).
+\end{align*}
+Only $4b\cdot b'$ mixes the two variables. Absorb the other phases
+into the two copies of $h$, which still have absolute value at most
+one. Reduce $4a/q$ to $a'/q'$ with $q'=q/\gcd(q,4)$. In each variable
+average the resulting function over the fibers of $b\bmod q'B$,
+keeping the real coordinate fixed. The functions on
+$D\times(B/q'B)$ have $L^2$ norms at most one for product probability.
+
+The remaining finite kernel $\ee(a'z\cdot z'/q')$ on $B/q'B$ has
+operator norm $(q')^{-m/2}$ for uniform probability. Indeed the
+group has order $(q')^m$, and the rows are distinct orthogonal
+characters by the invertible local Gram matrices. This bound is at
+most $2^m q^{-m/2}$. On $L^2(\mu)$ the real kernel $\ee(tu\cdot v)$
+has operator norm at most one, and for $t\ne0$ at most
+$|D|^{-1}|t|^{-n/2}$ by extending by zero, using Plancherel on $\R^n$
+and changing variables. Applying the two bounds successively in the
+two factors gives the product bound. Averaging over $w,w'$ proves
+\eqref{uniform}. Since $m=n-2\ge5$,
 $\sum_{q\ge1}\varphi(q)q^{-m/2}<\infty$. Each fixed integral
 kernel is continuous, so dominated convergence proves the lemma.
 \end{proof}
 
-\section{Recovering real orthogonality}
+\section{Recovering real orthogonality}\label{sec:real}
 Let $\kappa$ be the following probability on $D^2$. Take a uniform
 point on $S^{n-1}$ and then a uniform point on its perpendicular
 unit sphere. Multiply the two directions by independent radii having
@@ -373,9 +490,20 @@ transform, up to reflection, of the weighted distribution of $u\cdot v$.
 Its density is continuous near zero. Indeed write $u=s\omega$ and
 $v=r(a\omega+\sqrt{1-a^2}\,\theta)$ with $\theta$ uniform in the
 perpendicular sphere. Here $a$ has density proportional to
-$(1-a^2)^{(n-3)/2}$, and $u\cdot v=sra$. At zero the substitution
-contributes $1/(sr)$, leaving the radial densities proportional to
-$s^{n-2}$ and $r^{n-2}$. Fourier inversion at zero gives the identity,
+$(1-a^2)^{(n-3)/2}$, and $u\cdot v=sra$. Set
+\[
+ J_\ell=\int_{1/2}^1 r^\ell\,dr,\qquad
+ H_n=\int_{-1}^1(1-a^2)^{(n-3)/2}\,da .
+\]
+Substitute $z=sra$. For $|z|<1/4$ the resulting integrand is
+continuous and uniformly bounded, since $sr\ge1/4$, so the density
+is continuous there by dominated convergence. At zero the factor
+$1/(sr)$ converts the two radial densities from exponent $n-1$ to
+$n-2$. With the normalization of $\kappa$ this gives
+\[
+ c_D=\frac1{H_n}\left(\frac{J_{n-2}}{J_{n-1}}\right)^2 .
+\]
+Fourier inversion at zero gives the identity,
 since the real operator estimate in Lemma~\ref{limit} ensures
 integrability of the transform. The same estimate and the bounded
 marginals give continuity of both bilinear forms on $L^2$, proving
@@ -394,27 +522,43 @@ $B$ are continuous in $L^2(\mu\otimes db)$ by approximation with
 finite-residue functions. Cauchy--Schwarz and the bounded marginals
 transfer this continuity to $F$.
 
-Sum the identity in Lemma~\ref{circle} over just the denominators
-dividing $M_j$. These partial sums tend to zero by absolute convergence,
-since every fixed denominator eventually divides $M_j$. Before integration
-in $t$, the arithmetic characters in the sum give exactly
-$M_j\id_{M_j\mid \xi\cdot\eta}$ by finite Fourier inversion. Apply
-Lemma~\ref{real} to the finitely many residue pairs. Explicitly, put
+A single Fourier term can have either sign in its real part. To
+recover a nonnegative quantity, group together all denominators
+dividing $M_j$. The reduced fractions in this group are exactly the
+$M_j$ distinct frequencies $a/M_j$ modulo one. Thus
 \[
- g_r(u)=\int_{\psi(b)\equiv r\bmod M_j} f(u,b)\,db .
+ \sum_{q\mid M_j}\ \sum_{a\bmod q}^{*}
+       \ee\big((a/q)\xi\cdot\eta\big)
+     =M_j\id_{\{M_j\mid\xi\cdot\eta\}} .
 \]
-The partial sum divided by $c_D$ equals
-$M_j\sum_{r\cdot s\equiv0\bmod M_j}\int g_r(u)g_s(v)\,d\kappa(u,v)$,
-where $r,s$ run over residue vectors. By \eqref{chart} and the change
-of variables $b'=b+c$ this yields
+Let $T_j$ denote the corresponding partial sum of the integrals
+in Lemma~\ref{circle}, evaluated at the \emph{limiting} measure
+$\lambda$. By absolute convergence $T_j\to0$, since every fixed
+denominator eventually divides $M_j$.
+
+For a residue vector $r\bmod M_j$ put
+$g_r(u)=\int_{\psi(b)\equiv r\bmod M_j} f(u,b)\,db$.
+Using Lemma~\ref{real} for the finitely many pairs of residue
+vectors gives
+\[
+ \frac{T_j}{c_D}
+ = M_j \sum_{r\cdot s\equiv0\bmod M_j}
+       \int_{D^2}g_r(u)g_s(v)\,d\kappa(u,v).
+\]
+Now substitute $b'=b+c$ in the two arithmetic variables.
+By \eqref{chart} the congruence is precisely $M_j\mid 2Q(c)$.
+In particular its indicator is independent of $b$. We have proved
 \begin{equation}\label{positive}
- \lim_{j\to\infty} \int_B F(c)\,M_j
-   \prod_{p\le j}\id_{\{2Q(c_p)\equiv0\bmod p^j\}}\,dc=0 .
+ 0\le\int_B F(c)\,d\eta_j(c)=\frac{T_j}{c_D}\longrightarrow 0,
+ \qquad
+ d\eta_j(c)=M_j\prod_{p\le j}
+      \id_{\{2Q(c_p)\equiv0\bmod p^j\}}\,dc .
 \end{equation}
-All integrands in \eqref{positive} are nonnegative.
+What matters now is how much mass these measures give to small
+shifts. We do not need them to concentrate at zero.
 
 \begin{lemma}\label{diag}
-The measures multiplying $F$ in \eqref{positive} give every fixed
+The measures $\eta_j$ in \eqref{positive} give every fixed
 neighborhood of $0\in B$ mass bounded below by a positive constant
 for all sufficiently large $j$. Consequently $F(0)=0$.
 \end{lemma}
@@ -450,13 +594,16 @@ using the vector $z_0$ above. Then
 The expression in parentheses has unit derivative in the $e_6$
 direction, and is a nonzero linear functional modulo two. Hence
 it vanishes modulo $2^a$ with probability $2^{-a}$ for every $a\ge0$,
-by the same one-digit lifting argument. For $j\ge2k+4$ the contribution
-including the factor $2^j$ is at least
-$2^{4-2m-(m-2)k}$. Together the local bounds prove the assertion.
+by the same one-digit lifting argument. The coset occupies a proportion $2^{-m(k+2)}$ of $L_2$.
+For $j\ge2k+4$ its contribution is therefore
+\[
+  2^j\, 2^{-m(k+2)}\,2^{-(j-2k-4)}=2^{4-2m-(m-2)k}.
+\]
+Together the local bounds prove the assertion.
 If $F(0)>0$, continuity would now contradict \eqref{positive}.
 \end{proof}
 
-\section{From incidence zero to a finite example}
+\section{From incidence zero to a finite example}\label{sec:finish}
 We give details of the passage from almost-everywhere to pointwise
 avoidance, also used in \cite[Lemma 3.1]{double}. Let $\omega$ be uniform
 probability on ordered perpendicular pairs of unit vectors in $\R^n$.
@@ -489,12 +636,9 @@ continuous on this interval. As $0\le f\le1$, we obtain
 \end{equation}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{transfer}]
-Let $r_{j,N}$ be the maximum proportion of a perpendicular-pair-free
-sublist of $\mathcal L_{C_j,N}$, for all sufficiently large $N$.
-We claim
-\[
- \limsup_{j\to\infty}\limsup_{N\to\infty} r_{j,N}\le\alpha_n .
-\]
+Recall that $r_{j,N}$ is the largest independent proportion of the
+list $\mathcal L_{C_j,N}$, which is nonempty for all sufficiently
+large $N$ at fixed $j$. We first prove \eqref{goal} by contradiction.
 Otherwise choose $\delta>\alpha_n$ and a subsequence of $j$ for
 each of which arbitrarily large $N$ admit proportion at least
 $\delta$. For each such $j$ pass first to the weak limit in
@@ -514,17 +658,35 @@ after division by the whole-list size and then $L\to\infty$ at
 fixed $j$. The displayed sum over $p>j$ tends to zero with $j$.
 Moreover the condition $v_2\cdot x\equiv1\bmod 2^j$ prevents both
 $x$ and $-x$ from occurring. Distinct remaining vectors therefore
-determine distinct lines. The loss in the denominator tends to zero,
-which proves the upper bound. The random rotation argument in
+determine distinct lines. If $e_{j,N}$ is the discarded proportion
+and $V_{j,N}$ is the resulting set of lines, then whenever it is
+nonempty,
+\[
+ \frac{i(V_{j,N})}{|V_{j,N}|}\le \frac{r_{j,N}}{1-e_{j,N}} .
+\]
+Taking upper limits first in $N$ and then in $j$ gives the desired
+upper bound by \eqref{goal}. The random rotation argument in
 Section 1 proves the reverse inequality.
 \end{proof}
 
-\section{Consequences}
+\clearpage
+\section{Consequences for coloring and partitions}
 Let $G_n$ be the orthogonality graph of $S^{n-1}$ and $G_n^{\Q}$
 the graph on rational lines. These lines have rational homogeneous
 coordinates. Normalized unit representatives need not have rational
-entries. Write $\chi_f^{\rm fin}(G)$ for the supremum of the fractional
-chromatic numbers of finite subgraphs of $G$.
+entries. The fractional chromatic number of a finite graph is the minimum
+total nonnegative weight on independent sets such that the sets
+containing each vertex have combined weight at least one. Write
+$\chi_f^{\rm fin}(G)$ for the supremum of these numbers over finite
+subgraphs of $G$.
+
+Ibiapina et al.\ \cite[Corollary 4.6 and (4.8)]{double} compute the
+measurable fractional chromatic number of $G_n$ and give the
+corresponding upper bound for $\chi_f^{\rm fin}(G_n)$. We obtain the
+matching lower bound for $n\ge7$. The comparison of ordinary colorings
+with measurable covers below is related to the transfer for Euclidean
+distances of Davies \cite{D} and the comparison between Euclidean and
+spherical colorings of Pokutta \cite{P}.
 
 \begin{corollary}\label{fractional}
 For $n\ge7$ we have
@@ -545,13 +707,21 @@ independent subset weight equal to its probability divided by $s$.
 The total weight is $1/s$ and each vertex is covered with weight one.
 Let $s$ approach $\alpha_n$.
 
+Finitely many open caps of angular radius less than $\pi/4$ cover
+the sphere by compactness, so the coloring numbers here are finite.
 Suppose rational lines are colored with $k$ colors. Apply the two
 weak limit passages above simultaneously to the $k$ color indicators
 on the lists, with proportional vectors colored alike. Their limiting
 densities $f_i$ sum to one almost everywhere, since the total measures
-converge to the full probability. For a single common $b$ outside the
-null sets, the $k$ sets $\{h_{i,b}>0\}$ cover almost every direction
-by Fubini and each has zero internal incidence. Taking density-one
+converge to the full probability. Thus for almost every $b$,
+simultaneously for all colors,
+the sets $\{h_{i,b}>0\}$ have zero internal incidence and
+\[
+ \sum_{i=1}^k h_{i,b}(\theta)
+   =\int_{1/2}^1 s^{n-2}\,ds>0
+ \quad\text{for almost every }\theta .
+\]
+Fix one such $b$. Taking density-one
 points gives the required measurable independent sets. Conversely,
 a random rotation places any finite set of directions inside such
 an almost-everywhere cover with probability one. Every finite subgraph
@@ -562,58 +732,115 @@ Finally one representative of each rational line gives an induced
 subgraph of $G_n$.
 \end{proof}
 
-\begin{corollary}\label{rates}
-For the ordinary orthogonality chromatic number, the Euclidean
-unit-distance chromatic number, and the finite Borsuk numbers,
-respectively, one has
-\begin{align*}
- \lim_{n\to\infty}\chi(G_n)^{1/n}&=\sqrt2, &
- \liminf_{n\to\infty}\chi(\R^n)^{1/n}&\ge\sqrt2,\\
- \liminf_{d\to\infty}\bfins(d)^{1/\sqrt d}&\ge 2^{1/\sqrt2}.
-\end{align*}
-\end{corollary}
-\begin{proof}
-The double-cap formula gives $\alpha_n=2^{-n/2+o(n)}$.
-Indeed the numerator in the spherical coordinate integral is the
-integral of $(1-s^2)^{(n-3)/2}$ from $1/\sqrt2$ to one. Use its
-maximum for an upper bound and the first interval of length $1/n$
-for a lower bound. The denominator, with lower endpoint zero,
-has logarithm $o(n)$ by the same estimates. Corollary~\ref{fractional}
-gives the lower bound for $\chi(G_n)$.
+\clearpage
+\subsection*{Exponential rates}
+Write $\chi(\R^n)$ for the ordinary chromatic number of the graph
+joining pairs at Euclidean distance one. We can now compare three
+growth rates. For the finite Borsuk number, we take the square root
+of the dimension as the scale in the exponent because the space of
+projectors in the construction has ambient dimension quadratic in $n$.
 
-For the upper bound take an angular $1/n$-net of size
-$M\le (1+4n)^n$ by a maximal chordally $1/(2n)$-separated set and
-the volume bound for disjoint balls. A uniformly centered double cap
-of angular radius $\pi/4-2/n$ hits any fixed point with probability
-$s_n=2^{-n/2+o(n)}$ by the same integral estimates. With
-$\lceil(1+\log M)/s_n\rceil$ independent choices the expected
-number of missed net points is below one. Enlarge the caps by
-$1/n$ to cover the whole sphere, retaining strict avoidance.
-Scaling the sphere by $1/\sqrt2$ takes perpendicular pairs to
-unit distances. The Euclidean lower bound also follows from
-Davies \cite{D} and the double-cap theorem by restricting a measurable
-coloring to a generic translate of this scaled sphere, using Fubini.
-Finally, the projector construction in Section 1
-gives $\bfins(n(n+1)/2-1)\ge1/\alpha_n$ by taking the supremum over
-finite families. For general large $d$, choose the largest $n$ with
-$n(n+1)/2-1\le d$, so $n/\sqrt d\to\sqrt2$, and embed isometrically.
+\begin{corollary}\label{rates}
+We have
+\[
+ \lim_{n\to\infty}\chi(G_n)^{1/n}=\sqrt2,\qquad
+ \liminf_{n\to\infty}\chi(\R^n)^{1/n}\ge\sqrt2,\qquad
+ \liminf_{d\to\infty}\bfins(d)^{1/\sqrt d}\ge 2^{1/\sqrt2}.
+\]
+\end{corollary}
+
+For comparison, the finite constructions of Akhiiarov, Koshelev,
+Kupavskii and Raigorodskii \cite{A} give the base $1.37$ for all
+large dimensions in the last bound, and $1.3839$ along a subsequence.
+The real projector construction gives the base
+$2^{1/\sqrt2}\approx1.6325$.
+
+\begin{proof}
+For $a=1/\sqrt2+O(1/n)$, the area fraction of the double cap
+$\{|x_1|>a\}$ satisfies
+\[
+ \frac{\int_a^1(1-s^2)^{(n-3)/2}\,ds}
+      {\int_0^1(1-s^2)^{(n-3)/2}\,ds}
+ =2^{-n/2+o(n)}.
+\]
+Indeed, bound the numerator above by its maximum integrand and
+below by $n^{-1}(1-(a+1/n)^2)^{(n-3)/2}$ using the first interval
+of length $1/n$. The denominator has logarithm $o(n)$ by the same
+bounds starting at zero. Thus $\alpha_n=2^{-n/2+o(n)}$ by the
+double-cap theorem. Corollary~\ref{fractional} gives
+$\chi(G_n)\ge1/\alpha_n$.
+
+For the matching upper bound choose a maximal set of points on the
+sphere with chordal distances at least $1/(2n)$. Disjoint open balls
+of radius $1/(4n)$ around them lie in the ball of radius $1+1/(4n)$.
+Comparing volumes bounds the number $M$ of points by $(1+4n)^n$.
+By maximality and the relation between arc and chord, every point of
+the sphere lies within angle $1/n$ of one of the chosen points.
+
+A uniformly centered double cap of angular radius $\pi/4-2/n$ hits
+any fixed point with probability $s_n=2^{-n/2+o(n)}$ by the integral
+estimate above. With $\ell=\lceil(1+\log M)/s_n\rceil$ independent
+choices, the expected number of missed points in the net is
+$M(1-s_n)^\ell\le M e^{-\ell s_n}<1$. Fix a choice covering the net.
+Enlarging each cap by $1/n$ covers the sphere and still excludes
+perpendicular pairs within each double cap. This gives a coloring
+with at most $\ell=2^{n/2+o(n)}$ colors.
+
+Scaling the sphere by $1/\sqrt2$ takes perpendicular pairs to unit
+distances, so $\chi(\R^n)\ge\chi(G_n)$. The Euclidean lower bound
+also follows from Davies \cite{D} and the double-cap theorem by
+restricting a measurable coloring to a generic translate of this
+scaled sphere, using Fubini.
+
+Finally, set $d_n=n(n+1)/2-1$. For each $V\in\mathcal V_n$ with a
+perpendicular pair, the projector images require at least $|V|/i(V)$
+pieces by Section~\ref{intro}. Taking the supremum gives
+$\bfins(d_n)\ge1/\alpha_n$. For general large $d$, choose the
+largest $n$ with $d_n\le d$. Embed the configuration isometrically in
+$\R^d$ and use $n/\sqrt d\to\sqrt2$ to obtain
+\[
+ \frac{\log_2\bfins(d)}{\sqrt d}
+       \ge\frac{n/2+o(n)}{\sqrt d}
+       =\frac1{\sqrt2}+o(1).
+\]
 \end{proof}
 
-\paragraph{Scope and verification.}
-The proof gives no practical size bound for the configuration.
-It uses the double-cap theorem only to evaluate the real independence
-ratio. The accompanying
-\href{https://github.com/sashakolpakov/borsuk-finite}{Lean project}
-proves the finite obstruction in every dimension $44+k$, including
-the analytic transfer at $n=9$. It uses LeanShadow for the spherical
-cap theorem. For the second limit it combines the separate arithmetic
-and real bounds with weights $2/3$ and $1/3$ to obtain the integrable
-majorant $C q^{-7/3}(1+|t|)^{-3/2}$. The results on distinct rational
-lines and general orders are outside the scope of that verification.
+\clearpage
+\section*{Scope of the formal verification}
+The \href{https://github.com/sashakolpakov/borsuk-finite/tree/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe}{Lean~4 proof at revision \texttt{ec2e202}}
+establishes Theorem~\ref{main} without additional hypotheses.
+It treats the list version of \eqref{goal} at $n=9$ to the precision
+needed for the strict $1/45$ comparison. Three details help connect
+the formalization with the argument above.
+
+\begin{itemize}
+\item At fixed $j$, \texttt{RealRiemann} uses radii $N=16M_j(r+1)$.
+The cube $[N/4,5N/16)^9$ lies inside the annulus and contains
+$(r+1)^9$ points of each residue class modulo $M_j$. This gives
+a lower bound on the list size before taking the limit.
+\item For the second limit, \texttt{RealMajor} combines separate
+arithmetic and real estimates with weights $2/3$ and $1/3$.
+The resulting bound $C q^{-7/3}(1+|t|)^{-3/2}$ is summable over
+reduced fractions and integrable in $t$. The files
+\texttt{RealMoment} and \texttt{Finite44} implement the incidence
+identity using angular averaging and Fourier inversion.
+\item The real cap inequality uses the authors' LeanShadow
+formalization \cite{double}, adapted in the repository.
+Appendix~\ref{sec:cap-proof} gives a separate mathematical proof.
+\end{itemize}
+Theorem~\ref{transfer} for distinct lines in general dimension and
+the coloring and asymptotic corollaries are proved here in prose.
+The construction \eqref{recipe} specifies the finite candidates.
+The proof supplies no practical bounds for a successful $j,N$.
+
+\paragraph{Contributions.}
 Alexander Kolpakov directed the investigation. OpenAI Codex assisted
-with proof discovery, checks, formalization and writing.
+with proof discovery, checking and formalization, and drafted the text.
 
 \begin{thebibliography}{9}
+\bibitem{A} A. Akhiiarov, M. Koshelev, A. Kupavskii and A. Raigorodskii.
+\href{https://arxiv.org/abs/2610.39460v3}{A polynomial method over
+formal power series}. Preprint (2026).
 \bibitem{D} J. Davies.
 \href{https://arxiv.org/abs/2610.12301}{Measurable obstructions for
 unmeasurable colourings}. Preprint (2026).
@@ -628,6 +855,9 @@ from complex and quaternionic projective caps}. Preprint (2026).
 in $\mathbb{RP}^{n-1}$ and the double-cap conjecture}. Preprint (2026).
 See also the authors' \href{https://github.com/allenibiapina/LeanShadow}
 {Lean formalization of the cap theorem}.
+\bibitem{K} G. Kalai.
+\href{https://arxiv.org/abs/1505.04952}{Some old and new problems in
+combinatorial geometry I: Around Borsuk's problem}. Preprint (2015).
 \bibitem{shadow} M. Nowicki and Artificial Hyperintelligence Eve.
 \href{https://doi.org/10.5281/zenodo.25199613}{Sharp higher-rank Radon
 transform inequalities, a proposed resolution of Rubin's conjectures
