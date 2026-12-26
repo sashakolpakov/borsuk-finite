@@ -12,13 +12,13 @@ specific attempts to find errors, citations, and the scope of the formal proofs.
 
 ## Checked conclusion and comparison
 
-[The real proof](../FiniteBorsuk/Finite44.lean) establishes the existence
-of a finite counterexample in dimension 44. The theorem
-`FiniteBorsuk.finite_dim_44` in the [axiom report](lean.txt) rules out
-even covers by 45 overlapping pieces of strictly smaller diameter.
-A partition with fewer pieces can be extended to an indexed cover by
-45 pieces by adding empty sets. Each has diameter zero. The theorem
-fixes the diameter of the original set at $\sqrt 2$.
+[The quaternionic proof](../FiniteBorsuk/Finite52.lean) gives a finite
+set of diameter $\sqrt 2$ in dimension 44 for which even 51 overlapping
+pieces of strictly smaller diameter cannot suffice. The theorem
+`FiniteBorsuk.finite_borsuk_52` in the [axiom report](lean.txt)
+also rules out $51+k$ pieces in dimension $44+k$, for every $k\ge0$.
+The [separate real proof](../FiniteBorsuk/Finite44.lean) rules out $45+k$
+pieces in the same dimensions.
 
 [Grinsztajn's construction in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample)
 uses 321 points. The [optimization problems index](https://teorth.github.io/optimizationproblems/constants/28a.html)
@@ -28,9 +28,10 @@ The dimension drops by 19 for existence. The proof in dimension 44 gives
 no practical point count or list of coordinates, so the explicit small
 configuration in 63 retains a different advantage.
 
-The quaternionic argument aims for the larger lower bound of 52 in
-dimension 44. This and the asymptotic estimate still have unproved
-hypotheses in Lean. The real proof does not settle either of them.
+The [quaternionic review](quaternionic.md) explains the formal proof of
+the cap estimate and the exact independence threshold $5/256$.
+The [asymptotic estimate](matrices.md) still has unproved hypotheses
+in Lean.
 
 ## Public repository check
 

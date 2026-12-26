@@ -155,6 +155,30 @@ open FiniteBorsuk
 #check Hurwitz.quaternionic_order_five
 #print axioms Hurwitz.quaternionic_order_five
 
+#print axioms Hurwitz.Lattice.beta_law
+#print axioms Hurwitz.Lattice.Frame.upper_moment
+#print axioms Hurwitz.Lattice.Frame.open_cap_mass
+#print axioms Hurwitz.Lattice.Frame.isCompact_superlevel
+#print axioms Hurwitz.Lattice.Frame.exists_perturbed_max
+#print axioms Hurwitz.Lattice.Frame.column_sq_sum
+#print axioms Hurwitz.Lattice.Frame.bend_sum
+#print axioms Hurwitz.Lattice.Frame.logBend_sum
+#print axioms Hurwitz.Lattice.Frame.no_critical
+#check Hurwitz.Lattice.Frame.compact_cap
+#print axioms Hurwitz.Lattice.Frame.compact_cap
+#print axioms Hurwitz.Lattice.Frame.projective_cap
+#check Hurwitz.measurable_optimum
+#print axioms Hurwitz.measurable_optimum
+#check Hurwitz.integral_optimum
+#print axioms Hurwitz.integral_optimum
+#print axioms Hurwitz.compact_optimum
+#check finite_dim_44_52
+#print axioms finite_dim_44_52
+#check finite_borsuk_52
+#print axioms finite_borsuk_52
+#check finite_borsuk_plus_eight
+#print axioms finite_borsuk_plus_eight
+
 #print MatrixModel.Signed.BinaryForm
 #print MatrixModel.Signed.generators
 #print axioms MatrixModel.Signed.shifts_card_sum

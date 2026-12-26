@@ -6,8 +6,9 @@ import FiniteBorsuk.HurwitzInversion
 # The order-five theorem from the compact cap inequality
 
 The proof uses the actual shell, chart, finite quotients, lattice lists,
-and Haar-distributed orthogonal frames. Only the compact projective
-cap bound remains a hypothesis.
+and Haar-distributed orthogonal frames. The geometric input is isolated
+here so the transfer proof is independent of the numerical estimate.
+Finite52 applies it with the compact cap theorem from HurwitzCap.
 -/
 
 noncomputable section

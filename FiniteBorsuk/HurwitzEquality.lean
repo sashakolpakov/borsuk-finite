@@ -90,7 +90,7 @@ theorem measurable_transfer : sInf integralRatios = sSup measurableMasses := by
   exact le_antisymm (csSup_le_csSup ⟨_,hupper⟩ compactMasses_nonempty hsub)
     (csSup_le (compactMasses_nonempty.mono hsub) hupper)
 
-/-- The remaining cap estimate is equivalent to a bound on the purely
+/-- The compact cap estimate is equivalent to a bound on the purely
 discrete optimum. -/
 theorem cap_iff_ratio : Frame.ProjectiveCap ↔ sInf integralRatios ≤ 5 / 256 := by
   rw [sharp_transfer]

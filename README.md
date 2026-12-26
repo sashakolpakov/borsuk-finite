@@ -1,17 +1,19 @@
 # The finite Borsuk problem
 
 **Lean proves that a finite subset of Euclidean 44-space requires at least
-46 parts of strictly smaller diameter.** The [theorem](FiniteBorsuk/Finite44.lean)
-allows the 45 proposed pieces to overlap. More generally, it proves
-$b_{\mathrm{fin}}(44+k)\ge 46+k$ for every integer $k\ge0$.
+52 parts of strictly smaller diameter.** The [theorem](FiniteBorsuk/Finite52.lean)
+allows the 51 proposed pieces to overlap. More generally, it proves
+$b_{\mathrm{fin}}(d)\ge d+8$ for every integer $d\ge44$.
 
 The previous finite benchmark located in the [priority search](audit/README.md)
 was [Grinsztajn's 321-point example in dimension 63](https://github.com/maaxgrin/borsuk-63-counterexample).
 The proof in dimension 44 is an existence proof. It gives no usable
-point count. The stronger quaternionic estimate and the asymptotic
-estimate below are research drafts with partial Lean proofs.
+point count. The [quaternionic manuscript](quaternionic.pdf) gives the
+proof of the 52-part bound. The asymptotic matrix result still has a
+partial formalization.
 
-The real projector paper appeared on Hexagon on 26 December 2026.
+The separate real projector paper, proving a 46-part lower bound,
+appeared on Hexagon on 26 December 2026.
 Read [the paper](https://hexagonmath.org/abs/2612.08623v1) or download
 the [published PDF](https://hexagonmath.org/pdf/2612.08623v1) and
 [TeX source](https://hexagonmath.org/src/2612.08623v1).
@@ -33,9 +35,8 @@ can use the closure of every smaller-diameter part. A finite selection
 of points from a compact example can lose that obstruction.
 [Glazyrin](https://arxiv.org/pdf/2612.36563#page=1) distinguishes the
 finite dimension-63 construction from the compact dimension-9 example
-and proves an unrestricted bound of 52 in dimension 44. The step that
-needs checking here is the transfer to finite sets with exact diameter
-edges. None of the papers determines the first dimension of failure.
+and proves an unrestricted bound of 52 in dimension 44. Our transfer retains enough exact diameter edges in a finite set
+to force the same numerical lower bound. None of the papers determines the first dimension of failure.
 
 ## What the literature search found
 
@@ -73,7 +74,9 @@ order five.
 
 The last paragraph of Section 7 specifies the family of finite
 configurations. The proof gives no practical point count or list of
-coordinates. The two projective papers include [the same appendix](cap-proof.tex)
+coordinates. Appendix A of the quaternionic paper gives the direct compact cap
+argument used in Lean. Its Appendix B and the real paper share a
+[general projective argument](cap-proof.tex)
 adapting the rank-one argument of [Nowicki and Eve, pp. 17–21](https://doi.org/10.5281/zenodo.25199613)
 and [Ibiapina et al.](https://arxiv.org/abs/2610.27523).
 The matrix paper uses Korsky's singular value theorem as an external
@@ -87,18 +90,20 @@ the standard library. Lean and mathlib are pinned to 4.35.0.
 ~~~sh
 python3 -B check.py
 lake exe cache get
-lake build
-lake env lean AxiomAudit.lean
+LEAN_NUM_THREADS=1 lake build
+LEAN_NUM_THREADS=1 lake env lean AxiomAudit.lean
 ~~~
 
-For the dimension-44 statement alone, after building the project, run
+For the dimension-44 theorem alone, after building the project, run
 
 ~~~sh
 lake env lean --stdin <<'LEAN'
-import FiniteBorsuk.Finite44
-#check FiniteBorsuk.finite_dim_44
-#print axioms FiniteBorsuk.finite_dim_44
-#print axioms FiniteBorsuk.finite_borsuk
+import FiniteBorsuk.Finite52
+#check FiniteBorsuk.finite_dim_44_52
+#print axioms FiniteBorsuk.finite_dim_44_52
+#print axioms FiniteBorsuk.finite_borsuk_52
+#check FiniteBorsuk.finite_borsuk_plus_eight
+#print axioms FiniteBorsuk.finite_borsuk_plus_eight
 LEAN
 ~~~
 
@@ -106,7 +111,7 @@ For a slower kernel replay of the compiled project and its vendored
 library, use Lean's checker after the build.
 
 ~~~sh
-LEAN_NUM_THREADS=2 lake env leanchecker -v Reduction Quaternionic FiniteBorsuk LeanShadow
+LEAN_NUM_THREADS=1 lake env leanchecker -v Reduction Quaternionic FiniteBorsuk LeanShadow
 ~~~
 
 [check.py](check.py) evaluates both cap fractions exactly and checks
@@ -124,7 +129,7 @@ extensionality, classical choice and quotient soundness. Hypotheses are
 visible in theorem types, so a clean axiom audit does not discharge them.
 
 [Read the audit output](audit/lean.txt) for the theorem types and any
-remaining hypotheses. The dimension-44 proof is in [the code at
+remaining hypotheses. The earlier real proof is in [the code at
 ec2e202](https://github.com/sashakolpakov/borsuk-finite/tree/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe). The [automated build](https://github.com/sashakolpakov/borsuk-finite/actions/workflows/lean.yml)
 reruns the Python checks, Lean compilation and axiom audit on proof changes.
 
@@ -173,11 +178,20 @@ supremum over compact families of lines. The proof of
 vectors. [Haar averaging](FiniteBorsuk/HurwitzAveraging.lean) gives
 one direction even for lists of arbitrary nonzero vectors with repetitions.
 
-[HurwitzOrderFive](FiniteBorsuk/HurwitzOrderFive.lean) deduces the
-$52+k$ bound in dimension $44+k$ under **one remaining hypothesis**.
-`Frame.ProjectiveCap` bounds the measure of a compact family of
-quaternionic lines containing no orthogonal pair by $5/256$.
-The manuscript proves this in its appendix. A Lean proof is still needed.
+[HurwitzOptimum](FiniteBorsuk/HurwitzOptimum.lean) proves that the
+common value is **$5/256$**. The [open cap](FiniteBorsuk/HurwitzOpenCap.lean)
+attains this measure. For the [upper bound](FiniteBorsuk/HurwitzCap.lean),
+vary two copies of a fixed compact independent set by mutually dual
+linear maps. A logarithmic term in the objective gives a strict
+second derivative test even at a stationary point of the area.
+
+[Finite52](FiniteBorsuk/Finite52.lean) applies the
+[order-five transfer](FiniteBorsuk/HurwitzOrderFive.lean) with this
+cap theorem. The conclusions `finite_dim_44_52` and `finite_borsuk_52`
+have no geometric or analytic hypotheses. The theorem
+`finite_borsuk_plus_eight` gives the cardinality bound for every
+finite indexing type. The strict gap
+$51 \cdot 5/256 = 255/256 < 1$ is what lets us pass to a finite list.
 
 Lean constructs the [lattice lists](FiniteBorsuk/HurwitzGrid.lean),
 identifies [their limits](FiniteBorsuk/HurwitzMatching.lean), and proves
@@ -222,9 +236,10 @@ and [quaternionic](Quaternionic.lean) embeddings and the proof of the
 [extra dimensions and colors](FiniteBorsuk/AugmentGeometry.lean).
 
 The real argument uses an adapted [subset of LeanShadow](third_party/LeanShadow/README.md)
-under its Apache 2.0 license. This verifies the needed real cap theorem by
-a different proof from the shared appendix. No such library is assumed for
-the other two arguments.
+under its Apache 2.0 license. Its proof of the real cap theorem differs
+from the shared appendix. The order-five proof reuses LeanShadow's
+spherical Jacobian and derivative lemmas and proves the quaternionic
+cap inequality separately.
 
 ## Rebuilding the manuscripts
 

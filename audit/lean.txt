@@ -320,6 +320,36 @@ FiniteBorsuk.Hurwitz.cap_iff_ratio : Hurwitz.Lattice.Frame.ProjectiveCap ↔ sIn
 FiniteBorsuk.Hurwitz.quaternionic_order_five (hcap : Hurwitz.Lattice.Frame.ProjectiveCap) (k : ℕ) :
   Augment.Obstruction (44 + k) (51 + k)
 'FiniteBorsuk.Hurwitz.quaternionic_order_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.beta_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.upper_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.open_cap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.isCompact_superlevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.exists_perturbed_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.column_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.bend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.logBend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.no_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Hurwitz.Lattice.Frame.compact_cap (K : Set ↑Hurwitz.Lattice.S) (hK : IsCompact K)
+  (hi : ∀ x ∈ K, ∀ y ∈ K, Hurwitz.Lattice.Frame.H ↑x ↑y ≠ 0) : Hurwitz.Lattice.angular.real K ≤ 5 / 256
+'FiniteBorsuk.Hurwitz.Lattice.Frame.compact_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.Lattice.Frame.projective_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Hurwitz.measurable_optimum : sSup Hurwitz.measurableMasses = 5 / 256
+'FiniteBorsuk.Hurwitz.measurable_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.Hurwitz.integral_optimum : sInf Hurwitz.integralRatios = 5 / 256
+'FiniteBorsuk.Hurwitz.integral_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Hurwitz.compact_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.finite_dim_44_52 :
+  ∃ S, S.Finite ∧ Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 51), Metric.diam (P a) < Metric.diam S
+'FiniteBorsuk.finite_dim_44_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.finite_borsuk_52 (k : ℕ) : Augment.Obstruction (44 + k) (51 + k)
+'FiniteBorsuk.finite_borsuk_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.finite_borsuk_plus_eight.{u_1} (d : ℕ) (hd : 44 ≤ d) :
+  ∃ S,
+    S.Finite ∧
+      Metric.diam S = √2 ∧
+        ∀ {ι : Type u_1} [inst : Fintype ι] (P : ι → Set (EuclideanSpace ℝ (Fin d))),
+          ⋃ i, P i = S → (∀ (i : ι), Metric.diam (P i) < Metric.diam S) → d + 8 ≤ Fintype.card ι
+'FiniteBorsuk.finite_borsuk_plus_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 @[reducible] def FiniteBorsuk.MatrixModel.Signed.BinaryForm : ℕ → ℕ → Type :=
 fun u t => MatrixModel.Signed.GroupWord u t →+ MatrixModel.Signed.GroupWord u t →+ ZMod 2
 def FiniteBorsuk.MatrixModel.Signed.generators : {u q t : ℕ} →
@@ -406,4 +436,4 @@ FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_form.{u_1, u_2} {X : Type u_1} [M
                   z ∂MatrixModel.spectral T.h) :
   MatrixModel.Stage q t c
 'FiniteBorsuk.MatrixModel.Pivot.Mesh.stage_from_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 3353 project and 1519 LeanShadow theorem declarations.
+Axiom audit passed for 3643 project and 1519 LeanShadow theorem declarations.

@@ -44,7 +44,7 @@ four simultaneous integer equations. We count their solutions by
 approximating frequencies in the Hurwitz order and controlling the
 loss from congruence conditions on the sampled vectors. More generally,
 we obtain transfer theorems for real, complex and quaternionic lines.
-A projective cap inequality, proved in the appendix, then gives
+A projective cap inequality, proved in Appendix~\ref{sec:cap-proof}, then gives
 $\liminf_{d\to\infty} b_{\mathrm{fin}}(d)^{1/\sqrt d}\ge 2^{\sqrt2}$.
 The argument gives no practical bound on the number of points.
 \end{abstract}
@@ -68,7 +68,7 @@ $x\in\HH^5$ gives a point $xx^*-I/5$ in this space. The squared
 Frobenius distance to the point of $y$ is $2-2|x^*y|^2$. Thus the
 pairs at distance $\sqrt2$ correspond exactly to orthogonal lines.
 For a uniform line, $r=|x_1|^2$ has density $72r(1-r)^7$. The cap
-bound of Appendix~\ref{sec:cap-proof} gives an upper bound on the
+bound of Appendix~\ref{sec:compact-cap} gives an upper bound on the
 measure of any measurable family without an orthogonal pair,
 \[
  72\int_{1/2}^1 r(1-r)^7\,dr=\frac5{256}<\frac1{51}.
@@ -93,9 +93,9 @@ than one fifty-first of the indices, so $51$ such pieces cannot
 cover the image. Section~\ref{sec:five} gives the extension to $44+k$
 dimensions. The analogous real construction in \cite{real44}, using
 lines in $\R^9$, requires at least $46$ parts in dimension $44$.
-Lean verifies that bound and the quaternionic transfer of
-independence ratios in order five. The stronger numerical conclusion
-still depends in Lean on the quaternionic cap bound.
+The proof of the $52+k$ bound, including the transfer of independence
+ratios in order five and the cap estimate of Appendix~\ref{sec:compact-cap},
+has been formalized in Lean.
 
 \subsection*{Transfer for projective spaces}
 Let $\F=\R,\C$ or $\HH$, let $m=\dim_\R\F$, and take $n\ge4m+5$ for now.
@@ -924,7 +924,8 @@ $h(x,y)$. The thresholds in this assertion are ineffective.
 
 \clearpage
 \section*{Scope and formal verification}
-The numerical bound uses Theorem~\ref{thm:rank-one-cap}, a case of
+Appendix~\ref{sec:compact-cap} proves the estimate for order five directly.
+For the general result we use Theorem~\ref{thm:rank-one-cap}, a case of
 \cite[Corollary 12]{shadow}. The asymptotic estimate alone also follows
 from the weaker bound $O(n^2/4^n)$ of Korsky \cite[Lemma 2.1]{K},
 by inner regularity and lifting a projective set to the unit sphere.
@@ -961,10 +962,12 @@ The factors $\bar r,r'$ preserve the zero congruence, hence it
 depends only on the group difference.
 
 The theorem
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/HurwitzOrderFive.lean}{\texttt{quaternionic\_order\_five}}
-deduces the $52+k$ bound from one remaining hypothesis in Lean,
-the upper bound $5/256$ for compact independent families of lines in
-$\HH^5$. Appendix~\ref{sec:cap-proof} gives the mathematical proof.
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/Finite52.lean}{\texttt{finite\_borsuk\_52}}
+combines this transfer with the
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/HurwitzCap.lean}{compact cap proof}
+to give $b_{\fin}(44+k)\ge52+k$ for every $k\ge0$. Lean also verifies
+that the common value above is
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/main/FiniteBorsuk/HurwitzOptimum.lean}{$5/256$}. The general chromatic transfer remains outside the formalization.
 
 \paragraph{Contributions.}
 Alexander Kolpakov directed the investigation. OpenAI Codex assisted
@@ -996,5 +999,147 @@ from complex and quaternionic projective caps} (2026).
 \endgroup
 \clearpage
 \appendix
+\section{The compact cap inequality in quaternionic order five}\label{sec:compact-cap}
+
+Here is a short version of the projective variation argument
+\cite{double,shadow} for the numerical bound in dimension $44$.
+We vary two copies of a single compact family. A logarithmic perturbation makes the
+second derivative test decisive even when both area gradients vanish.
+
+\begin{theorem}\label{thm:compact-cap}
+Let $\sigma$ be uniform probability on the unit sphere of $\HH^5$.
+If a measurable set contains no two vectors with $x^*y=0$, its
+measure is at most $5/256$. The same bound holds for right lines.
+\end{theorem}
+
+\begin{proof}
+For a unit vector $e$ put $r_z=|e^*z|^2$. Normalizing a real Gaussian
+vector gives the ratio of the first four squared coordinates to the
+sum of all twenty, after rotating $e$ to the first axis. The two sums of squares are independent
+gamma variables with shapes $2,8$ and common scale. Thus $r_z$
+has beta density $f(r)=72r(1-r)^7$ and upper tail
+$B(s)=(1-s)^8(1+8s)$. The cap $r_z>1/2$ is independent by Bessel's
+inequality and has mass $B(1/2)=5/256$.
+
+Suppose by inner regularity that a compact independent set $K$ has
+mass $k>5/256$. Define increasing functions on $[0,1]$ by
+\[
+ h(B(s))=1-B(1-s),\qquad
+ H(a)=\frac{h(a)+\varepsilon h(a)^2}{1+\varepsilon}.
+\]
+Since $h(k)+k>1$, choose $\varepsilon>0$ small enough that
+$H(k)+k>1$. For $a=B(s)$ in the open interval,
+$h'(a)=(s/(1-s))^6$. Hence with $\gamma(s)=144s^2(1-s)^8$,
+\[
+ \frac{H''(a)}{H'(a)}
+ =-\frac{12}{\gamma(s)}+
+   \frac{2\varepsilon h'(a)}{1+2\varepsilon h(a)}
+ >-\frac{12}{\gamma(s)} .
+\]
+
+\paragraph{Attainment.}
+Let $T$ be invertible and quaternionic linear, $U=(T^*)^{-1}$.
+Write $A=TK$, $D=UK$ for the images after normalizing every vector,
+and $a,b$ for their masses. These vary continuously in the operators
+since polar integration in the unit ball gives
+\[
+ \sigma(TK)=|\det_{\R}T|\int_K\|Tz\|^{-20}\dd\sigma(z).
+\]
+Indeed the preimage of the image cone cut off at radius one has radial
+extent $\|Tz\|^{-1}$ in direction $z$.
+
+Fix $1<c<H(k)+k$. On $H(a)+b\ge c$ both masses are bounded below
+by some $\eta>0$, since $H$ fixes the endpoints. Every set of mass
+at least $\eta$ contains a vector $z$ with $\|Vz\|\ge d\|V\|$,
+uniformly over linear maps $V$, for some $d>0$. Otherwise a sequence
+of norm-one maps would converge along a subsequence to a norm-one
+map whose kernel meets the sphere in measure at least $\eta$.
+Indeed convergence is uniform on the sphere. For every $\rho>0$
+the set where the limiting map has output norm below $\rho$
+would therefore have mass at least $\eta$. Letting $\rho$ decrease
+to zero gives the claim, whereas proper subspaces are null.
+
+Apply this observation on $A,D$ to $U^*=T^{-1},T^*=U^{-1}$
+respectively. Pulling the two vectors back and normalizing gives
+$p,q\in K$ with $\|Tp\|\le1/(d\|U\|)$ and $\|Uq\|\le1/(d\|T\|)$.
+Since $|p^*q|=|(Tp)^*Uq|$ has a positive minimum on $K^2$,
+$\|T\|\|U\|$ is bounded. With $\|T\|=1$ the superlevel is therefore
+compact, as $T^*U=I$ is closed.
+
+For a fixed unit $u_0$, maximize on this compact set
+\[
+ H(a)+b+\delta\bigl(\log\|Tu_0\|+\log\|Uu_0\|\bigr).
+\]
+The sum of logarithms is bounded there and vanishes at the identity.
+Thus for small $\delta>0$ the maximum has $H(a)+b>c$. Reciprocal
+positive rescaling changes no term, so this is a local maximum
+without the norm constraint. Both masses lie in $(0,1)$ since the
+images are proper compact sets. Let $x,y$ be the normalized images of
+$u_0$ under $T,U$.
+
+\paragraph{Second variations.}
+Choose $e$ to be a top unit eigenvector of
+$M=\int_A P_z\dd\sigma(z)$, where $P_z=zz^*$.
+For $v\in\HH^5$ vary $T,U$ by left multiplication
+by $\exp(tL_v),\exp(-tL_v)$ respectively, with
+$L_v=(ev^*+ve^*)/2$. Write $\langle w,z\rangle=\re(w^*z)$ and
+$u_v=\langle z,L_v z\rangle=\langle v,P_z e\rangle$. Summing over a real
+orthonormal basis gives
+\[
+ \sum_v u_v^2=r_z,\qquad \sum_v\|L_v z\|^2=1+4r_z .
+\]
+For the second identity the two square sums before division by four
+are $4$ and $20r_z$. The sum of the inner products of $e(v^*z)$
+and $v(e^*z)$ is $-2r_z$. Indeed, use a quaternionic orthonormal
+basis starting with $e$, multiplied by $1,i,j,k$. Only the first
+line contributes, with signs $+,-,-,-$.
+
+Put $F_{A,v}(t)=\sigma(\exp(tL_v)A)$. As a real linear map $L_v$ is symmetric.
+Each quaternionic diagonal entry contributes four times its real
+part to the real trace, so the real determinant of the exponential is
+$\exp(4t\langle v,e\rangle)$. The first two derivatives of
+$\log\|\exp(tL_v)z\|$ at zero are $u_v$ and
+$2(\|L_vz\|^2-u_v^2)$, by differentiating $z^*\exp(2tL_v)z$.
+All derivatives under the integral are bounded uniformly in $z$
+for $t$ near zero. Differentiating the area formula gives
+\[
+ d_A(v)=F_{A,v}'(0)=\langle v,4ae-20Me\rangle,\qquad
+ \sum_v F_{A,v}''(0)=-6d_A(e).
+\]
+Indeed the squared first logarithmic derivatives of the integrand
+sum to $16+240r_z$, and the second logarithmic derivatives sum to
+$-40(1+3r_z)$. The same identities hold for $D$ before reversing $t$.
+
+Set $g=-d_A(e)\ge0$, since the top eigenvalue is at least $a/5$
+by the trace. Thus $\sum_v d_A(v)^2=g^2$. For $a=B(s)$ the cap
+$r_z\ge s$ maximizes the integral of $r_z$ at this mass, by
+subtracting $s$ before comparison. Consequently
+\[
+ g\le\int_s^1(20r-4)f(r)\dd r=\gamma(s).
+\]
+For the two logarithms, normalizing $Tu_0$ and $Uu_0$ subtracts
+constants independent of $t$. The first derivative test for $v=e$
+therefore gives
+\[
+ H'd_A(e)-d_D(e)+\delta(r_x-r_y)=0,
+\]
+where $H'$ and $H''$ are evaluated at $a$. The first logarithm
+contributes $2\sum_v(\|L_vx\|^2-u_v(x)^2)=2+6r_x$ to the summed
+second derivative. The second contributes $2+6r_y$ because reversing
+$t$ leaves the second derivative unchanged. Thus
+\[
+ 0\ge H''g^2-6H'd_A(e)-6d_D(e)+\delta(4+6r_x+6r_y).
+\]
+Eliminating $d_D(e)$ and using $d_A(e)=-g$ gives
+\[
+ 0\ge H''g^2+12H'g+\delta(4+12r_y).
+\]
+The first two terms together are nonnegative by the bound on
+$H''/H'$ and $0\le g\le\gamma(s)$. The final term is positive,
+a contradiction. Lifting a family of lines to the sphere proves
+the projective statement.
+\end{proof}
+
+\clearpage
 \input{cap-proof}
 \end{document}
