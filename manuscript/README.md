@@ -52,6 +52,13 @@ run pdfLaTeX twice on that file.
 python3 -B manuscript/build.py --single > /tmp/finite44.tex
 ~~~
 
+## Version 2
+
+The [submission record](../notes/audit/finite44-hexagon-v2.json) gives the
+source hash for version 2, the manuscript commit and the revision checked
+in Lean. To reproduce the submitted file, run the export command above
+from the [audited commit](https://github.com/sashakolpakov/borsuk-finite/tree/14b524eaf12e9bfb4d539065ed2f247c4314c754).
+
 ## Hexagon v1 archive
 
 The [published PDF](hexagon-v1/published.pdf) and

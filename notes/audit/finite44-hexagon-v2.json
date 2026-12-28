@@ -1,0 +1,13 @@
+{
+  "commit": "14b524eaf12e9bfb4d539065ed2f247c4314c754",
+  "identifier": "2612.08623",
+  "proofCommit": "4a010f11412a6c008cb9b5518a9cc72be7f47253",
+  "receivedAt": "2026-12-28 21:51:06",
+  "repository": "https://github.com/sashakolpakov/borsuk-finite",
+  "sourceTreeSha256": "2e498ac1f177f5fe23050a29e090c39c7a55a4b773122cee47599aa174e9ea11",
+  "status": "submitted",
+  "texSHA256": "e32526245ddba3d3929642fe4fde04857d17a1636512f6c8981d75bb890184fa",
+  "title": "A finite counterexample to Borsuk's conjecture in dimension 44",
+  "verificationRun": "https://github.com/sashakolpakov/borsuk-finite/actions/runs/52390927032",
+  "versionId": "2612.08623v2"
+}
