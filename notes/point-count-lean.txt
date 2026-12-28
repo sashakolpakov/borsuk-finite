@@ -1,3 +1,149 @@
+def PointCount.HeightEdges : Nat → Nat → Configuration.Vector9 → Configuration.Vector9 → Prop :=
+fun M N u v =>
+  have U := PointCount.Sieve.universe M N u v;
+  ∀ (C : List Configuration.Vector9),
+    C.Sublist U →
+      PointCount.Amplification.cutoff U.length ≤ C.length →
+        PointCount.EdgeEstimate N (128 * M ^ 2) (PointCount.Records.orderedPairs (PointCount.Records.orth id) C)
+def PointCount.EdgeEstimate : Nat → Nat → Nat → Prop :=
+fun N D E =>
+  ∃ R a,
+    R ≤ Selection.pow10 72000 ∧ a ≤ Selection.pow10 950000 ∧ N ^ 16 ≤ Selection.pow10 31 * D ^ 2 * R ^ 5 * a ^ 8 * E
+PointCount.Paper.size : Selection.pow10 35500000 < PointCount.Paper.n ∧ PointCount.Paper.n < Selection.pow10 36000000
+PointCount.Paper.input_count :
+  (List.map PointCount.Projector.P PointCount.Paper.A).Nodup ∧
+    (List.map PointCount.Projector.P PointCount.Paper.A).length = PointCount.Paper.n
+PointCount.Paper.upper_bound :
+  PointCount.Paper.points.length ≤ PointCount.falling PointCount.Paper.n (Selection.pow10 16000000)
+PointCount.Paper.algebra_count :
+  PointCount.Paper.points.length =
+    BooleanCount.fact (Selection.pow10 16000000) *
+      (PointCount.BooleanAlgebra.basis PointCount.Paper.A (Selection.pow10 16000000)
+          (PointCount.independentSets PointCount.Paper.A id (Selection.pow10 16000000))
+          (PointCount.crossSupports PointCount.Paper.A id)).length
+PointCount.Paper.edges_of_grid {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
+  [Lean.Grind.OrderedRing K]
+  (data :
+    ∀ (C : List Configuration.Vector9),
+      C.Sublist PointCount.Paper.A →
+        PointCount.Amplification.cutoff PointCount.Paper.n ≤ C.length →
+          PointCount.Centers.GridEstimates K C (Selection.pow10 4000000) PointCount.SieveData.M
+            PointCount.SieveData.J) :
+  PointCount.HeightEdges PointCount.SieveData.M (Selection.pow10 4000000) PointCount.SieveData.u PointCount.SieveData.v
+PointCount.BooleanAlgebra.splitting {α : Type} {u : List α} {m : Nat} {fs gs : List (List α)} [DecidableEq α]
+  (hu : u.Nodup) : PointCount.BooleanAlgebra.Splitting u m fs gs
+PointCount.BooleanAlgebra.generated_iff {α : Type} {u : List α} {m : Nat} {fs gs : List (List α)} [DecidableEq α]
+  (hu : u.Nodup) (p q : PointCount.BooleanAlgebra.Poly α) :
+  PointCount.BooleanAlgebra.Rel u m fs gs p q ↔
+    ∀ (s : PointCount.BooleanAlgebra.Point u m fs gs),
+      PointCount.BooleanAlgebra.value s.val p = PointCount.BooleanAlgebra.value s.val q
+PointCount.BooleanAlgebra.trace_mask {α : Type} {u : List α} [DecidableEq α] (hu : u.Nodup) (m : Nat)
+  (fs gs : List (List α)) :
+  PointCount.BooleanAlgebra.multiplicationTrace hu
+      (PointCount.BooleanAlgebra.repr (PointCount.BooleanAlgebra.maskPoly (fs ++ gs))) =
+    ↑(PointCount.BooleanAlgebra.basis u m fs gs).length
+PointCount.Weighted.size_squared {K : Type} [Lean.Grind.Field K] {α : Type} [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] {u : List α} {w : α → K} {valid : α → List α → Prop}
+  {edge inside : α → α → Prop} {atoms : List (PointCount.Weighted.Draw α K)} {π : PointCount.Weighted.Draw α K → K}
+  {A B C : K} {flat : α → (α → Prop) → Prop} (nd : u.Nodup) (wn : ∀ (i : α), i ∈ u → 0 ≤ w i)
+  (unit : PointCount.Weighted.total u w = 1) (sym : ∀ (i j : α), edge i j → edge j i)
+  (geom : PointCount.Weighted.FlatData u w edge inside valid flat)
+  (law : PointCount.Weighted.Experiment u edge inside atoms π PointCount.WeightedBounds.t A B C) {pi : K}
+  (hpi : 31415 / 10000 ≤ pi) (bounds : PointCount.WeightedBounds.Squared A B C pi)
+  (small : ∀ (s : List α), s.Sublist u → PointCount.Weighted.Free edge s → PointCount.Weighted.total s w < 1 / 45) :
+  62000000000000 < u.length
+PointCount.Paper.bipartite :
+  (PointCount.bicliques PointCount.Paper.A id).length ≤ Selection.pow10 400 * Selection.pow10 4000000 ^ 90
+PointCount.Paper.membership {t : List PointCount.Projector.Matrix} :
+  t ∈ PointCount.Paper.points ↔
+    t.Nodup ∧
+      t.length = Selection.pow10 16000000 ∧
+        t ⊆ List.map PointCount.Projector.P PointCount.Paper.A ∧
+          (∀ (a : List PointCount.Projector.Matrix),
+              a.Sublist t →
+                a.length = (Selection.pow10 16000000 + 44) / 45 →
+                  ∃ i, i ∈ a ∧ ∃ j, j ∈ a ∧ i ≠ j ∧ PointCount.Projector.trace (PointCount.Projector.mul i j) = 0) ∧
+            ∀ (a b : List PointCount.Projector.Matrix),
+              a.Sublist t →
+                b.Sublist t →
+                  (a ++ b).Nodup →
+                    a.length = 10 →
+                      b.length = 10 →
+                        ∃ i, i ∈ a ∧ ∃ j, j ∈ b ∧ PointCount.Projector.trace (PointCount.Projector.mul i j) ≠ 0
+PointCount.Paper.points_nodup : PointCount.Paper.points.Nodup
+PointCount.Paper.lies_in_variety {t : List PointCount.Projector.Matrix} (mem : t ∈ PointCount.Paper.points)
+  (X : PointCount.Projector.Matrix) :
+  X ∈ t → (∀ (i j : Fin 9), X i j = X j i) ∧ PointCount.Projector.mul X X = X ∧ PointCount.Projector.trace X = 1
+PointCount.Paper.geometry {t : List PointCount.Projector.Matrix} (mem : t ∈ PointCount.Paper.points) :
+  ∃ s,
+    t = List.map PointCount.Projector.P s ∧
+      s.length = Selection.pow10 16000000 ∧
+        have p := PointCount.coordinates ∘ s.get;
+        Function.Injective p ∧
+          (∀ (i j : Fin s.length),
+              PointCount.squaredDistance (p i) (p j) ≤ 2 ∧ (i ≠ j → 0 < PointCount.squaredDistance (p i) (p j))) ∧
+            (∀ (col : Fin s.length → Fin 45),
+                ∃ i j, i ≠ j ∧ col i = col j ∧ PointCount.squaredDistance (p i) (p j) = 2) ∧
+              ¬∃ a b,
+                  Configuration.TenEach a b ∧
+                    ∀ (i : Fin s.length),
+                      i ∈ a → ∀ (j : Fin s.length), j ∈ b → PointCount.squaredDistance (p i) (p j) = 2
+PointCount.Paper.point_count
+  (edges :
+    PointCount.HeightEdges PointCount.SieveData.M (Selection.pow10 4000000) PointCount.SieveData.u
+      PointCount.SieveData.v) :
+  (Selection.pow10 1000 - 1) * PointCount.falling PointCount.Paper.n (Selection.pow10 16000000) <
+      Selection.pow10 1000 * PointCount.Paper.points.length ∧
+    PointCount.Paper.points.length ≤ PointCount.falling PointCount.Paper.n (Selection.pow10 16000000)
+PointCount.Paper.full_obstruction
+  (edges :
+    PointCount.HeightEdges PointCount.SieveData.M (Selection.pow10 4000000) PointCount.SieveData.u
+      PointCount.SieveData.v)
+  (col : (Fin 44 → Rat) → Fin 45) :
+  ∃ x,
+    x ∈ PointCount.Paper.A ∧
+      ∃ y,
+        y ∈ PointCount.Paper.A ∧
+          PointCount.coordinates x ≠ PointCount.coordinates y ∧
+            col (PointCount.coordinates x) = col (PointCount.coordinates y) ∧
+              PointCount.squaredDistance (PointCount.coordinates x) (PointCount.coordinates y) = 2
+PointCount.Paper.from_integrals {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K]
+  (data :
+    ∀ (C : List Configuration.Vector9),
+      C.Sublist PointCount.Paper.A →
+        PointCount.Amplification.cutoff PointCount.Paper.n ≤ C.length →
+          PointCount.IntegralEstimates K C (Selection.pow10 4000000) PointCount.SieveData.M PointCount.SieveData.J) :
+  PointCount.HeightEdges PointCount.SieveData.M (Selection.pow10 4000000) PointCount.SieveData.u PointCount.SieveData.v
+PointCount.mem_tuples_polynomial_iff {α : Type} [DecidableEq α] {u t : List α} {v : α → Configuration.Vector9} {m : Nat}
+  (hu : u.Nodup) (nz : ∀ (i : α), i ∈ u → v i ≠ fun x => 0)
+  (sep : ∀ (i : α), i ∈ u → ∀ (j : α), j ∈ u → i ≠ j → ¬Configuration.SameLine (v i) (v j)) :
+  t ∈ PointCount.tuples u v m ↔
+    t.length = m ∧
+      t ⊆ u ∧
+        Configuration.separation (v ∘ t.get) (List.finRange t.length) ≠ 0 ∧
+          (∀ (s : List (Fin t.length)),
+              s.Sublist (List.finRange t.length) →
+                s.length = (m + 44) / 45 → Configuration.incidence (v ∘ t.get) s = 0) ∧
+            ∀ (a b : List (Fin t.length)), Configuration.TenEach a b → Configuration.clearedCross (v ∘ t.get) a b ≠ 0
+PointCount.record_loss {α : Type} [DecidableEq α] {u : List α} (hu : u.Nodup) (edge : α → α → Bool) {m r : Nat}
+  (hn : 0 < u.length) (hi : u.length < Selection.pow10 36000000) (hr : 0 < r) (hm : m = 10 ^ 40 * r)
+  (hmn : m ≤ u.length) :
+  Selection.pow10 2000 *
+      Selection.mass (PointCount.Records.events edge (PointCount.Amplification.cutoff u.length) ((m + 44) / 45) r u)
+        (BooleanCount.layer u m) ≤
+    (BooleanCount.layer u m).length
+PointCount.bicliques_upper {α : Type} [DecidableEq α] {u : List α} (hu : u.Nodup) (v : α → Configuration.Vector9)
+  (inj : ∀ (a : α), a ∈ u → ∀ (b : α), b ∈ u → v a = v b → a = b)
+  (bd : ∀ (a : α), a ∈ u → PointCount.Bipartite.Box (Selection.pow10 4000000) (v a)) :
+  (PointCount.bicliques u v).length ≤ Selection.pow10 400 * Selection.pow10 4000000 ^ 90
+PointCount.SieveData.chart :
+  PointCount.Shift.Chart PointCount.SieveData.M PointCount.SieveData.u PointCount.SieveData.v PointCount.SieveData.w
+PointCount.LocalCount.count_scale {N D E : Nat} {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] {J i : Nat}
+  (h : PointCount.LocalCount.Inputs K (J ^ 32) (J ^ i) (PointCount.Scales.invS i) N D E) (lo : 10 ≤ J)
+  (hi : J ≤ Selection.pow10 4730) (ii : i < 16) (hN : Selection.pow10 4000000 ≤ N) :
+  N ^ 16 ≤ Selection.pow10 18 * D ^ 2 * (J ^ i) ^ 12 * PointCount.Scales.invS i ^ 17 * E
 PointCount.rational_count {α : Type} [DecidableEq α] {u : List α} (hu : u.Nodup) (v : α → Configuration.Vector9)
   {m : Nat} (records : List (List α → Bool)) (hn : Selection.pow10 35500000 ≤ u.length)
   (hm : m ≤ Selection.pow10 16000000)
@@ -41,10 +187,32 @@ Selection.select_valid {α : Type} (xs : List α) (records copies tests : List (
   (hrec : Selection.pow10 2000 * Selection.mass records xs ≤ xs.length)
   (hcopy : Selection.pow10 2000 * Selection.mass copies xs ≤ xs.length) :
   ∃ x, x ∈ xs ∧ Selection.select (records ++ copies) tests xs = some x ∧ ok x = true
+'PointCount.Paper.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.input_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.algebra_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.edges_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.BooleanAlgebra.splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.BooleanAlgebra.generated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.BooleanAlgebra.trace_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Weighted.size_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.points_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.lies_in_variety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.point_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.full_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.from_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.mem_tuples_polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.record_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.bicliques_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.SieveData.chart' depends on axioms: [propext]
+'PointCount.LocalCount.count_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.tuple_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BooleanCount.ordered_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Truncation.good_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Truncation.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Selection.select_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 308 PointCount theorem declarations.
+Axiom audit passed for 1341 PointCount theorem declarations.

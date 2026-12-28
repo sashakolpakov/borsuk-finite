@@ -2,9 +2,11 @@
 
 The [revised dimension-44 manuscript](manuscript/finite44.pdf) counts
 rational configurations that require at least **46 parts of strictly
-smaller diameter**. It extends the [Hexagon paper of 26 December
-2026](https://hexagonmath.org/abs/2612.08623v1). Hexagon received version 2 on 28 December 2026.
-See the [version 2 audit](notes/audit/real-v2.md) and [submission record](notes/audit/finite44-hexagon-v2.json).
+smaller diameter**. [Hexagon v2](https://hexagonmath.org/abs/2612.08623v2)
+is published. Its [source](https://hexagonmath.org/src/2612.08623v2)
+matches the submitted TeX byte for byte. [Page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20)
+links back to this repository and the proof revisions available at publication.
+See the [audit](notes/audit/real-v2.md) and [publication record](notes/audit/finite44-hexagon-v2.json).
 
 The construction uses the eight-dimensional variety of trace-one
 symmetric projectors in nine variables. From a specified family of
@@ -14,6 +16,14 @@ $1-10^{-1000}$ of these samples give the desired obstruction in
 $\mathbb Q^{44}$ and have no $K_{10,10}$ in their diameter graph.
 The same count equals $m!$ times the dimension of a quotient of a
 polynomial ring over $\mathbb Q$. The bound is too large for enumeration.
+
+**Lean status.** Theorem 2 is proved unconditionally. For Theorem 1,
+Lean verifies the size of the published sieve, the bipartite bound,
+the sampling losses, the projector tests and the rational geometry.
+The [strict count](verification/PointCount.lean) still requires the
+[perpendicular-pair bound](verification/PointCount/Height.lean)
+for every sufficiently large subset of the sieve. The
+[verification guide](verification/README.md) spells out this hypothesis.
 
 ## Repository guide
 
@@ -31,7 +41,7 @@ $\mathbb R^d$. In the table $k$ is a nonnegative integer.
 
 | Paper | Bound | Scope of the Lean proofs |
 | --- | --- | --- |
-| [Real projectors](manuscript/finite44.pdf) | $b_{\mathrm{fin}}(44+k)\ge46+k$ | [Existence](verification/FiniteBorsuk/Finite44.lean) and the [geometry of each tuple](verification/PointCount.lean). The [count](verification/PointCount/Rational.lean) assumes the sieve size, the bipartite bound and the independent-set estimates proved in the paper. |
+| [Real projectors](manuscript/finite44.pdf) | $b_{\mathrm{fin}}(44+k)\ge46+k$ | [Existence](verification/FiniteBorsuk/Finite44.lean) and the [geometry of each tuple](verification/PointCount.lean). The [quantitative count](verification/PointCount.lean) assumes the induced edge estimate. |
 | [Quaternionic projectors](manuscript/quaternionic.pdf) | $b_{\mathrm{fin}}(44+k)\ge52+k$ | [Unconditional existence](verification/FiniteBorsuk/Finite52.lean), including overlapping covers. This separate proof gives no practical point count. |
 | [Complex projectors](manuscript/complex.pdf) | $b_{\mathrm{fin}}(n^2-1+k)\ge 2^{n-1}+1+k$ for $n\ge5$ | No formal proof yet. At $n=7$ this gives 65 parts in dimension 48. |
 | [Matrix pairings](manuscript/matrices.pdf) | $\log b_{\mathrm{fin}}(d)\ge d^{1/2+\delta}$ for some $\delta>0$ and all sufficiently large $d$ | The [formal implication](verification/FiniteBorsuk/MatrixFinal.lean) assumes the singular-value estimate in [Korsky’s Lemma 3.1](https://hexagonmath.org/pdf/2612.05775v1#page=5). |

@@ -85,7 +85,7 @@ residues. The quantitative theorem still has inputs outside Lean.
   $1/45$ by more than $10^{-8}$. This lower bound is specific to the
   independence criterion.
 
-## Reproduction and remaining hypotheses
+## Reproduction at the submitted revision
 
 The [GitHub Actions run](https://github.com/sashakolpakov/borsuk-finite/actions/runs/52390927032)
 checked [revision 4a010f1](https://github.com/sashakolpakov/borsuk-finite/tree/4a010f11412a6c008cb9b5518a9cc72be7f47253/verification).
@@ -95,14 +95,28 @@ PointCount modules. All [five exact checks](../../verification/exact/README.md)
 passed. Direct enumeration and the trace calculation agreed on 108 of
 8,008 six-element subsets and 77,760 ordered tuples in the toy example.
 
-The [theorem types](../point-count-lean.txt) record the hypotheses.
-The input size, bound on bipartite supports, and record coverage and
-mass estimates must still be supplied for the particular sieve.
-The truncation proof takes the integral inequalities as inputs.
+The [original theorem types](https://github.com/sashakolpakov/borsuk-finite/blob/4a010f11412a6c008cb9b5518a9cc72be7f47253/notes/point-count-lean.txt)
+record the hypotheses. At that revision the input size, bound on bipartite
+supports, record coverage and mass estimates were assumptions.
+The truncation proof took the integral inequalities as inputs.
 The quotient isomorphism, weighted lower bound and general transfer
-remain written arguments. The older existence theorem is unconditional.
+were written arguments at submission. The older existence theorem is unconditional.
 
 The single-file source built with [the export script](../../manuscript/build.py)
 and the modular source have identical page renderings and text in the
 local two-pass build. All eleven bibliography entries are cited. The
 publication source has SHA-256 `e32526245ddba3d3929642fe4fde04857d17a1636512f6c8981d75bb890184fa`.
+
+## Publication and subsequent Lean proofs
+
+[Hexagon v2](https://hexagonmath.org/abs/2612.08623v2) is public. The single
+94,580-byte file in the [public archive](https://hexagonmath.org/src/2612.08623v2)
+agrees byte for byte with the export of revision `14b524e`. The
+[record](finite44-hexagon-v2.json) includes both SHA-256 values. The
+[PDF on page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20) links to
+the live repository, the existence proof and the original quantitative library.
+
+Subsequent proofs establish the sieve size, the bipartite bound and the
+record estimates. The [latest audit](../point-count-lean.txt) prints the
+remaining induced edge hypothesis. See the [new proof notes](real-v2-lean.md) and [verification guide](../../verification/README.md)
+for the correspondence between the new proofs and the paper.

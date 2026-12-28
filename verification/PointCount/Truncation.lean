@@ -25,7 +25,7 @@ theorem initial_threshold : (c 0 : R) < 17266 / 1000000000 := by
   simp only [threshold]
   grind
 
-private theorem floor_bound (i : Nat) : (1 : R) / 1000000 ≤ threshold i := by
+theorem floor_bound (i : Nat) : (1 : R) / 1000000 ≤ threshold i := by
   induction i with
   | zero => rw [threshold]; grind
   | succ i ih => rw [threshold]; grind

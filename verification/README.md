@@ -5,45 +5,107 @@ The [revised real manuscript](../manuscript/finite44.pdf) begins with a
 quantitative point count and gives the original existence result as
 Theorem 2.
 
-## Point count in Theorem 1
+## Theorem 1 and the remaining hypothesis
 
-[PointCount](PointCount.lean) uses Lean's standard library. Its two main
-conclusions have different hypotheses.
+**The quantitative proof is incomplete.** The [published PDF, page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20)
+describes [the proof available at submission](https://github.com/sashakolpakov/borsuk-finite/tree/4a010f11412a6c008cb9b5518a9cc72be7f47253/verification).
+The current [PointCount](PointCount.lean) library uses Lean's standard
+library and proves more. The [proof notes](../notes/audit/real-v2-lean.md) explain the alternative finite arguments. The [audit output](../notes/point-count-lean.txt)
+prints the actual statements and axioms.
 
-* [`PointCount.rational_count`](PointCount/Rational.lean) proves the
-  strict lower bound $(1-10^{-1000})(n)_m$ and upper bound $(n)_m$
-  for ordered tuples. The inputs include a duplicate-free list with
-  $n\ge10^{35\,500\,000}$, $m\le10^{16\,000\,000}$, at most
-  $10^{400}(10^{4\,000\,000})^{90}$ forbidden bipartite supports, and
-  record events covering all samples with an independent
-  $\lceil m/45\rceil$-set. Their total incidence count must be at most
-  $10^{-2000}\binom{n}{m}$. The proof derives the second loss, from
-  the bipartite supports, by counting subsets without replacement.
-* [`PointCount.tuple_geometry`](PointCount.lean) applies to every counted
-  tuple of positive length from nonzero representatives of distinct lines.
-  After clearing denominators it proves distinctness of the images,
-  squared distances at most two, a pair at squared distance two in a
-  single color of every 45-coloring, and exclusion of $K_{10,10}$.
+| Published assertion | Lean result | Hypotheses for the published data |
+| --- | --- | --- |
+| $10^{35\,500\,000}<n<10^{36\,000\,000}$ | [`Paper.size`](PointCount/Paper.lean) | None |
+| At most $10^{400}N^{90}$ forbidden twenty-element supports | [`Paper.bipartite`](PointCount/Paper.lean) | None |
+| The list of rational matrix tuples has no duplicates and satisfies exactly the membership conditions | [`Paper.points_nodup`, `Paper.membership`, `Paper.lies_in_variety`](PointCount.lean) | None |
+| Each tuple yields $m$ distinct rational points in dimension 44, every 45-coloring contains a diameter pair, and no $K_{10,10}$ occurs at the diameter | [`Paper.geometry`](PointCount.lean) | Membership of the tuple |
+| Upper bound $(n)_m$ on the number of tuples | [`Paper.upper_bound`](PointCount.lean) | None |
+| The number of ordered tuples equals $m!$ times the size of an explicit rational basis | [`Paper.algebra_count`](PointCount.lean) | None |
+| Strict lower bound $(1-10^{-1000})(n)_m$ and the obstruction for the full sieve | [`Paper.point_count`, `Paper.full_obstruction`](PointCount.lean) | [`HeightEdges`](PointCount/Height.lean) |
 
-The proof that the specific height sieve supplies these inputs remains
-in the paper. In particular the grid and Fourier estimates, the construction
-and mass bound for the record events, and the count in the full ball
-remain to be formalized. The finite trace calculation uses the basis
-of Boolean points. The isomorphism with the polynomial quotient over
-$\mathbb Q$ and the weighted lower bound are proved in the manuscript.
+Here `Paper` is the namespace `PointCount.Paper`. The modulus, two residue
+vectors, $N=10^{4\,000\,000}$ and $m=10^{16\,000\,000}$ are fixed in these statements.
 
-| Source | Verified step |
-| --- | --- |
-| [Configuration](PointCount/Configuration.lean) | The three cleared polynomial tests imply distinct lines, no proper 45-coloring and no complete bipartite subgraph with ten vertices on each side. |
-| [Geometry](PointCount/Geometry.lean) | The 44 coordinate labels and the rational distance identity with denominators cleared. |
-| [BooleanCount](PointCount/BooleanCount.lean) | Fixed-size subsets, monomial traces, inclusion–exclusion, idempotent masks and the factor of $m!$ for ordered tuples. |
-| [Truncation](PointCount/Truncation.lean) | The sixteen-step telescoping argument, exact cap comparison and sum of errors under the stated local estimates. |
-| [Falling](PointCount/Falling.lean) and [Occurrences](PointCount/Occurrences.lean) | Falling factorial and the upper bound $(m/n)^k$ on the fraction of samples containing a fixed $k$-set. |
-| [BicliqueLoss](PointCount/BicliqueLoss.lean) and [Count](PointCount/Count.lean) | The exponent comparison and the conditional bounds for two families of forbidden supports. |
-| [Selection](PointCount/Selection.lean) | Union bound, strict surviving fraction, and a deterministic conditional-expectation selector assuming separating decisions. |
-| [Rational](PointCount/Rational.lean) | Specialization to the two types of forbidden supports on integer representatives in nine dimensions. |
+### What would finish the numerical count?
 
-To check these proofs and their axioms, run from `verification/`.
+For each subset $C$ of at least $(1/45-10^{-7})n$ representatives, write
+$E(C)$ for its ordered perpendicular pairs and $D=128M^2$. The remaining
+[`HeightEdges`](PointCount/Height.lean) input asks for $R\le10^{72\,000}$
+and $a\le10^{950\,000}$ such that
+
+$$
+N^{16}\le10^{31}D^2R^5a^8E(C).
+$$
+
+This is the manuscript's induced edge bound with $a=1/s$.
+[`Paper.edges_of_grid`](PointCount/Centers.lean) reduces it to estimates on
+the grid cells, partnered centers and local counts. Lean proves the
+single-step and sixteen-step inequalities, selects disjoint first
+supports, checks the powers and sums the local errors. It still needs
+the actual analytic estimates for the sieve. In particular the grid
+and trimming integrals, the spherical partner and volume estimates,
+and the Fourier and incidence bounds for the local rectangles have
+to be proved. The interfaces are [`GridEstimates`](PointCount/Centers.lean),
+[`GridStep`](PointCount/Cells.lean) and [`LocalCount.Estimates`](PointCount/LocalCount.lean).
+A kernel replay checks the implications with those inputs.
+
+### Details of the formal proof
+
+* [SieveData](PointCount/SieveData.lean) checks the literal integers in
+  [sieve44.json](exact/sieve44.json) by kernel reduction. The [data check](exact/sieve_lean.py)
+  enforces byte agreement. [Sieve](PointCount/Sieve.lean) enumerates the
+  primitive integer annulus, proves the coordinate bounds and identifies
+  distinct lines. [Shift](PointCount/Shift.lean), [Coprime](PointCount/Coprime.lean),
+  [SieveLower](PointCount/SieveLower.lean) and [SieveUpper](PointCount/SieveUpper.lean)
+  prove the size bounds by two modular corrections and a coprime pair.
+* [Bipartite](PointCount/Bipartite.lean) counts supports directly by
+  decimal residue classes and generators of the two spans. It establishes
+  the upper bound used in sampling. The asymptotic for labeled copies is
+  a separate result in the paper.
+* [Records](PointCount/Records.lean) constructs and replays the greedy
+  records on a finite graph. [Tails](PointCount/Tails.lean) proves exact
+  factorial moments for sampling without replacement.
+  [Amplification](PointCount/Amplification.lean) and
+  [Sampling](PointCount/Sampling.lean) sum over records of size at most
+  $10^{-40}m$. They use a moment of order $10^{-8}m$ to bound the
+  independent-set loss by $10^{-2000}$. [Density](PointCount/Density.lean)
+  derives the record budget from the edge estimate.
+* [Occurrences](PointCount/Occurrences.lean), [BicliqueLoss](PointCount/BicliqueLoss.lean),
+  [Selection](PointCount/Selection.lean) and [Count](PointCount/Count.lean)
+  handle the second sampling loss, the strict surviving fraction and the
+  conditional-expectation argument.
+* [TupleTests](PointCount/TupleTests.lean) proves both directions of the
+  cleared polynomial tests. [Projector](PointCount/Projector.lean) and
+  [Variety](PointCount/Variety.lean) transport the count to rational
+  trace-one symmetric idempotents. [Coordinates](PointCount/Coordinates.lean)
+  gives the rational coordinates and the squared distance as an actual sum
+  over 44 positions.
+* [BooleanCount](PointCount/BooleanCount.lean) proves the Boolean trace,
+  inclusion–exclusion and the factor of $m!$. [Quotient](PointCount/Quotient.lean)
+  constructs the quotient from polynomial expressions and the generated
+  relations. Evaluation and interpolation identify it with a product of
+  copies of $\mathbb Q$. [PointAlgebra](PointCount/PointAlgebra.lean) preserves
+  the ordered bipartitions in the manuscript’s polynomial and proves the
+  count with all multiplicities included.
+* [Scales](PointCount/Scales.lean), [Truncation](PointCount/Truncation.lean),
+  [Packing](PointCount/Packing.lean), [LocalCount](PointCount/LocalCount.lean)
+  and [Analysis](PointCount/Analysis.lean) implement the reductions from
+  the local estimates.
+
+### Other statements
+
+[Weighted](PointCount/Weighted.lean) and [WeightedBounds](PointCount/WeightedBounds.lean)
+prove the finite sampling, deletion and numerical arguments in Section 10.
+The bound $n>62\,000\,000\,000\,000$ still assumes the geometric data on
+flats and bases, and a distribution of comparison outcomes with the stated
+spherical probability bounds. The general transfer theorem, the sharper
+decimal estimate, the bipartite asymptotic and the appendix’s separate
+cap proof are outside this library. The older existence proof includes
+the cap inequality needed for that result.
+
+### Reproducing the checks
+
+Run these commands from `verification/`.
 
 ~~~sh
 lake --wfail build PointCount
@@ -51,18 +113,17 @@ lake env lean -DwarningAsError=true PointCountAudit.lean
 lake env leanchecker -v PointCount
 ~~~
 
-[PointCountAudit.lean](PointCountAudit.lean) prints the hypotheses of the
-main theorems. It checks every theorem and axiom declaration from the
-eleven modules against the same three-axiom list as the original audit.
-The [saved report](../notes/point-count-lean.txt) gives the complete types.
-The final command replays the compiled proofs through the kernel.
+[PointCountAudit.lean](PointCountAudit.lean) checks all imported theorem
+and axiom declarations in the quantitative library against the same
+three-axiom list as the original audit. The last command replays each
+compiled proof through the kernel.
 
 ## Full project
 
 [FiniteBorsuk](FiniteBorsuk.lean) contains the original real,
 quaternionic and matrix arguments. The build uses mathlib 4.35.0.
 The [exact arithmetic checks](exact/README.md) use Python 3.10 or later
-and its standard library. Their README lists all five commands run in CI.
+and its standard library. Their README lists all six commands run in CI.
 
 ~~~sh
 lake exe cache get

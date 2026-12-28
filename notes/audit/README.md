@@ -1,7 +1,8 @@
 # Mathematical review and priority search
 
 The [second-version audit](real-v2.md) covers the quantitative point
-count and its Lean verification.
+count and its Lean verification. The [later proof notes](real-v2-lean.md)
+explain the three finite arguments added after publication.
 
 The reviews below are AI-assisted checks of the three drafts as of 26 December 2026.
 They have not undergone independent human peer review. Each note records

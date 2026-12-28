@@ -1,6 +1,10 @@
 # Manuscripts
 
-The [revised real paper](finite44.pdf) extends [Hexagon v1](hexagon-v1/published.pdf).
+The [revised real paper](finite44.pdf) is published as [Hexagon v2](https://hexagonmath.org/abs/2612.08623v2).
+Its [verification section](https://hexagonmath.org/pdf/2612.08623v2#page=20)
+links to the companion repository and pins the proof revisions used for
+publication. See [current Lean status](../verification/README.md) for later
+work and the [v1 archive](hexagon-v1/published.pdf) for the original paper.
 The [audited revision](../notes/audit/real-v2.md) states the rational point count on page one. The cardinality
 bound applies to the 46-part construction with real lines. The
 [52-part construction](quaternionic.pdf) uses quaternionic lines.
@@ -54,7 +58,7 @@ python3 -B manuscript/build.py --single > /tmp/finite44.tex
 
 ## Version 2
 
-The [submission record](../notes/audit/finite44-hexagon-v2.json) gives the
+The [publication record](../notes/audit/finite44-hexagon-v2.json) gives the
 source hash for version 2, the manuscript commit and the revision checked
 in Lean. To reproduce the submitted file, run the export command above
 from the [audited commit](https://github.com/sashakolpakov/borsuk-finite/tree/14b524eaf12e9bfb4d539065ed2f247c4314c754).

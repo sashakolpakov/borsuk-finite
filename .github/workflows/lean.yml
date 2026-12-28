@@ -44,5 +44,6 @@ jobs:
       - run: python3 -B check.py
       - run: python3 -B explicit44.py --test
       - run: python3 -B smaller44.py
+      - run: python3 -B sieve_lean.py --check
       - run: python3 -B pointvariety44.py
       - run: python3 -B bicliques44.py

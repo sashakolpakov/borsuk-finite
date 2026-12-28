@@ -1,6 +1,6 @@
 # Exact arithmetic checks
 
-Run the five checks from the repository root with Python 3.10 or later.
+Run the six checks from the repository root with Python 3.10 or later.
 They use only the standard library. Leave assertions enabled.
 
 ```sh
@@ -8,6 +8,7 @@ cd verification/exact
 python3 -B check.py
 python3 -B explicit44.py --test
 python3 -B smaller44.py
+python3 -B sieve_lean.py --check
 python3 -B pointvariety44.py
 python3 -B bicliques44.py
 ```
@@ -19,6 +20,13 @@ and the argument that forces 46 colors are in the
 proof from the conditional count. The Python checks do
 not formalize the quantitative point count or enumerate a counterexample
 at the stated height.
+
+[sieve_lean.py](sieve_lean.py) compares the generated
+[Lean constants](../PointCount/SieveData.lean) with [sieve44.json](sieve44.json).
+From this directory, use `python3 -B sieve_lean.py --write` to regenerate them.
+Lean checks the congruences on these integer literals by kernel reduction.
+The independent [smaller44.py](smaller44.py) check constructs the same data
+by the Chinese remainder theorem.
 
 ## Original local checks
 
