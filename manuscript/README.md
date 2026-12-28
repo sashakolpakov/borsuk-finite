@@ -1,7 +1,7 @@
 # Manuscripts
 
 The [revised real paper](finite44.pdf) extends [Hexagon v1](hexagon-v1/published.pdf).
-The draft states the rational point count on page one. The cardinality
+The [audited revision](../notes/audit/real-v2.md) states the rational point count on page one. The cardinality
 bound applies to the 46-part construction with real lines. The
 [52-part construction](quaternionic.pdf) uses quaternionic lines.
 

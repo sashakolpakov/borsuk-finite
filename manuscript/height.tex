@@ -181,11 +181,12 @@ which is false using $c_0<0.000017266$ and $\alpha<0.022203905$.
 
 Fix this scale and write $s=s_i$, $R=J^i$. In each prefix, discard
 from the good centers those without a perpendicular good partner of
-the same norm. The discarded set has volume at most $\alpha V$
-by the double-cap theorem (Appendix~\ref{sec:cap-proof})
-on each radius and polar integration. The sets are measurable since translated ball averages are continuous, so
-goodness is a closed condition on the eligible centers and the
-partner relation is compact. The remaining centers have average
+the same norm. On each sphere the discarded directions contain no perpendicular
+pair. Adjoining their antipodes preserves this property, so the projective
+cap bound (Appendix~\ref{sec:cap-proof}) applies. Polar integration gives
+volume at most $\alpha V$ in each prefix. These sets are measurable.
+Translated ball averages are continuous, so goodness is closed on the
+compact set of eligible centers and the partner relation is compact. The remaining centers have average
 volume greater than $2\cdot10^{-7}V$. We next count edges for any
 one such pair $x,y$.
 
@@ -264,7 +265,7 @@ expansion about $x,y$ gives $|t+t'|\le12s$. In fact the two
 numerators add to $-(z-x)\cdot(z'-y)$ and
 $\big||z|-|z'|\big|\le2s$. Thus $|A-B|\le 1200s^9$ on incidence,
 using $|z|,|z'|\ge1/2$ and $4<\omega_8<5$.
-Use the measure
+On $\Ball(x,s)\times\Ball(y,s)$ use the measure
 \[
  d\mu=\frac{d\Lambda}{\max(A(z),B(z'),0.005s^8)}.
 \]
@@ -381,8 +382,9 @@ same odd-prime construction at new primes. We can then sample $b$
 uniformly modulo $\ell$ in the prefix before adding the independent
 noise. This preserves the law by reduction modulo $M$. Fixing the
 two noises and substituting $b=b_0+Rz_1$, $b'=b_0+Rz_2$ leaves
-$4R^2 z_1\cdot z_2$ as the only mixed term. After absorbing separated
-phases and averaging on classes modulo $d'$, the rows are distinct
+$4R^2 z_1\cdot z_2$ as the only mixed term. Since
+$d'=q/\gcd(q,4R^2)$ divides $\ell/R$, both $z_i$ reduce uniformly
+modulo $d'$. After absorbing separated phases and averaging on classes modulo $d'$, the rows are distinct
 orthogonal characters of a group of order $(d')^7$. The claimed
 normalized norm follows by Cauchy--Schwarz, also after averaging
 over the noises.

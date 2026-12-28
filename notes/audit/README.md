@@ -1,6 +1,9 @@
 # Mathematical review and priority search
 
-These are AI-assisted checks of the three drafts as of 26 December 2026.
+The [second-version audit](real-v2.md) covers the quantitative point
+count and its Lean verification.
+
+The reviews below are AI-assisted checks of the three drafts as of 26 December 2026.
 They have not undergone independent human peer review. Each note records
 specific attempts to find errors, citations, and the scope of the formal proofs.
 

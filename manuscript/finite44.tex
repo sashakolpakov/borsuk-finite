@@ -33,7 +33,7 @@
 \raggedbottom
 \title{\bfseries A finite counterexample to Borsuk's conjecture\\ in dimension 44}
 \author{Alexander Kolpakov}
-\date{Revised draft, 28 December 2026}
+\date{Version 2, 28 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.4em}
@@ -246,8 +246,9 @@ handle the grid limit, domination and incidence identity.
 The real cap inequality there uses the adapted LeanShadow proof
 \cite{double}. Appendix~\ref{sec:cap-proof} gives a separate proof.
 
-For Theorem~\ref{config} the library \texttt{PointCount} verifies the
-finite counting argument with explicit hypotheses. Its theorem
+For Theorem~\ref{config} the
+\href{https://github.com/sashakolpakov/borsuk-finite/tree/4a010f11412a6c008cb9b5518a9cc72be7f47253/verification}{\texttt{PointCount} library at revision \texttt{4a010f1}}
+verifies the finite counting argument with explicit hypotheses. Its theorem
 \texttt{rational\_count} takes a list of distinct vertices, the lower
 bound on $n$, the upper bound on $m$, a bound of $10^{400}N^{90}$ on
 forbidden bipartite supports, and record events covering the samples
@@ -258,8 +259,9 @@ prescribed support and proves the strict lower bound and upper bound
 in the box. It also verifies the Boolean trace in the point basis,
 the $m!$ factor and the deterministic selection principle.
 
-The theorem \texttt{tuple\_geometry} requires only a counted tuple of
-positive length from nonzero representatives of distinct lines.
+The theorem \texttt{tuple\_geometry} applies to every counted tuple of
+positive length from a duplicate-free list of nonzero representatives
+of distinct lines.
 It verifies the distance and coloring conclusions and the exclusion of
 $K_{10,10}$ after clearing denominators. The three polynomial tests
 \eqref{distinct}--\eqref{nobip} are also checked in this form.
@@ -274,7 +276,7 @@ The exact computations check numerical inequalities, residue data and
 small examples.
 
 \paragraph{Versions and contributions.}
-This draft extends the real transfer paper \cite{first} by adding
+This version extends the real transfer paper \cite{first} by adding
 the point count, size bounds and the analysis of bipartite incidences.
 Alexander Kolpakov directed the investigation. OpenAI Codex assisted
 with proof discovery, checking, formalization and drafting.
@@ -311,7 +313,7 @@ combinatorial geometry I: Around Borsuk's problem}. Preprint (2015).
 \href{https://hexagonmath.org/pdf/2612.08623v1}{A finite counterexample to
 Borsuk's conjecture in dimension 44}. Hexagon 2612.08623v1 (26 December 2026).
 \bibitem{bicnotes} \emph{Complete bipartite configurations on rational
-lines in nine-space}. Companion note, \texttt{notes/bicliques44.pdf}
+lines in nine-space}. \href{https://github.com/sashakolpakov/borsuk-finite/blob/4a010f11412a6c008cb9b5518a9cc72be7f47253/notes/bicliques44.pdf}{Companion note}
 (28 December 2026).
 \bibitem{shadow} M. Nowicki and Artificial Hyperintelligence Eve.
 \href{https://doi.org/10.5281/zenodo.25199613}{Sharp higher-rank Radon

@@ -38,6 +38,12 @@ dimension 44, coloring bounds and limits on proofs by weighted
 independence. It distinguishes the open questions from the proved
 bounds and links to the individual calculations and replay commands.
 
+## Mathematical review of the revision
+
+The [version 2 audit](audit/real-v2.md) checks the quantitative argument,
+records the corrections made before submission and identifies the
+remaining hypotheses in the formal proof.
+
 ## Lean report for the revision
 
 The [point count report](point-count-lean.txt) records the theorem
