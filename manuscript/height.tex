@@ -1,0 +1,476 @@
+\section{An explicit height sieve}\label{sieve}
+
+We now return to the dimension-44 count. The representatives are
+in $\Z^9$, the height is $N=10^{4\,000\,000}$, and $n$ again denotes
+the number of available lines in Theorem~\ref{config}. In this part
+$m=10^{16\,000\,000}$ is the number to be selected. The key estimate
+is that every subset of size at least $(1/45-10^{-7})n$ contains
+many ordered perpendicular pairs. This small margin below $1/45$
+allows us to pass to just $m$ lines.
+
+Put
+\[
+ J=\prod_{p\le 3000}p^{\lfloor\log_p(10^{11})\rfloor},\qquad M=J^{32},
+ \qquad D=\{z:1/2\le |z|\le1\},\qquad V=\vol(D).
+\]
+Thus $3<V<4$. Use \eqref{recipe} at modulus $M$ in place of $M_j$.
+At every odd prime fix the lexicographically first pair of least
+nonnegative residues with $a^2+b^2=-1\bmod p$, then the first
+admissible pair of next digits at each lift. At two use the unique
+lift of the simple root in Section~\ref{sec:chart}. Write $u,v$
+for the two combined residue vectors. Our set $\mathcal A$ consists
+of the primitive vectors $x$ with $x/N\in D$ and
+\[
+ x\cdot v\equiv1\bmod M,\qquad x\equiv u\bmod 2,\qquad 2M\mid Q(x).
+\]
+Primitivity and $M>2$ select at most one representative of each line.
+The file \texttt{sieve44.json} gives the $444\,474$-bit modulus
+and the two vectors, which \texttt{smaller44.py} recomputes.
+
+Write $B$ for the product of the rank-seven complements from
+Section~\ref{sec:chart}, reduced at the modulus in use.
+By \eqref{chart} a uniform $b\in B\bmod M$ gives uniform allowed
+residues $\psi(b)$ before imposing primitivity.
+The parameter is unique modulo $M/2$. The density is
+$\rho=1/(128M^2)$ and prescribing $b\equiv b_0\bmod R$ for
+$R=J^i$, $0\le i<16$, reduces it to $\rho_R=\rho/R^7$.
+Call this class a prefix. Conditional on it, write $b=b_0+Rz_1$,
+$b'=b_0+Rz_2$ with a fixed lift of $b_0$ and independent uniform
+parameters modulo $M/R$. The nonnegative kernel
+\[
+ K=J\one_{\{J\mid 2Q(z_1-z_2)\}}
+\]
+has constant row and column means $\lambda\ge1/2$.
+
+For odd prime powers the local mass is at least $1-p^{-2}$
+by the two null vectors in Lemma~\ref{diag}. The product is at least
+$\prod_{a\ge2}(1-a^{-2})=1/2$. At two we need a sharper estimate.
+In the notation of Section~\ref{sec:chart} the plane of $z_0,e_6$
+has Gram matrix $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$.
+Write the difference $z_1-z_2=A z_0+C e_6+w$ in the induced
+orthogonal splitting. The complementary summand contains $e_8$.
+Thus $C$ and $Q(w)$ are both odd with probability $1/4$.
+On this event $2Q(z_1-z_2)=4AC+2C^2+2Q(w)$ is uniform on multiples
+of four as $A$ varies. This gives local mass at least one since
+$4\mid J$.
+
+\paragraph{The size of the height set.}
+For an exact coefficient formula for $n$, work in
+$\Z[t,y]/(y^M-1)$ and form the nine one-variable sums in the product
+\[
+ F_d(t,y)=\prod_{i=1}^9
+ \sum_{\substack{|a|\le N,\ d\mid a\\ a\equiv u_i\bmod 2}}
+                 t^{a^2}y^{a v_i}.
+\]
+Use the coefficient of the canonical representative with degree
+in $y$ below $M$. Then
+\[
+ n=\sum_{1\le d\le N}\mu_{\rm ar}(d)
+      \sum_{\substack{N^2/4\le b\le N^2\\2M\mid b}}
+           [t^b y^1]F_d(t,y),
+\]
+where $\mu_{\rm ar}$ is the M\"obius function. Multiplying the nine
+sums records the squared height and linear residue, and inversion
+removes nonprimitive vectors. A small instance of this coefficient
+calculation is checked in \texttt{smaller44.py}.
+
+\paragraph{Scales and notation.}
+Put $T=10^{680\,000}$ and set
+\[
+ r_0=10^{-5},\qquad s_i=10^{-4}3^{-i}r_i,\qquad
+ r_{i+1}=10^{-15}s_i^2\qquad(0\le i<16).
+\]
+We will repeatedly use
+\begin{equation}\label{powers}
+ M\le10^{160\,000},\quad R\le 10^{72\,000},\quad
+ 10^{-950\,000}\le s_i\le 10^{-9}\quad(i<16).
+\end{equation}
+There are 430 primes through 3000 by the elementary sieve,
+so $\log_{10}M\le32\cdot11\cdot430$. Also
+$-\log_{10}s_i\le(28+2\log_{10}3)2^i$ by summing the recursion. Write $\Ball(x,s)$ for the ball of
+radius $s$ in nine-space and $\omega_d$ for unit $d$-ball volume.
+
+\subsection{Sixteen truncations}\label{sec:trunc}
+
+We locate two small balls above the same arithmetic class. The
+thresholds $c_i$ below are chosen so that a ball in which only a
+fraction $w$ survives refinement cannot increase the truncated
+density. The total possible increase then gives a single inequality
+summed over all sixteen scales.
+Let $A\subseteq\mathcal A$ have size at least $(1/45-10^{-7})n$.
+Trim away centers $x/N$ within $2MT/N$ of the boundary of $D$.
+For each $b$ let $f(z,b)$ indicate the union of the centered half-open
+cubes of side $M/N$ about the remaining $x/N$ in residue $\psi(b)$.
+
+We claim
+\begin{equation}\label{initial}
+  (1-10^{-9}) V\rho N^9\le n\le4\rho N^9,\qquad
+  \int f\ge 1/45-2\cdot10^{-7}.
+\end{equation}
+Here $\int$ uses Lebesgue measure divided by $V$ on $\R^9$ and
+uniform probability on the parameter. Each residue gives a grid of
+mesh $M/N$, so the integral equals the trimmed count divided by
+$V\rho N^9$. The two boundary spheres have combined $h$-neighborhood
+volume at most $500h$ for $h\le 10^{-2}$ by the ball volume formula.
+This costs at most $500(2MT/N+2M/N)$ in units of $\rho N^9$, including
+the grid error. A common prime divisor must exceed $3000$.
+For $3000<p\le N/M$ the Chinese remainder theorem bounds the
+number of such vectors by $\rho M^9(3N/(Mp))^9$. For $N/M<p\le N$
+use $(3N/p)^9$. Summing these losses and dividing by $\rho N^9$ gives
+at most $3^9/(8\cdot3000^8)+3^9/(8\rho\lfloor N/M\rfloor^8)$.
+This proves \eqref{initial} and the stated range of $n$.
+
+Let $f_i$ be the average of $f$ on the product cells given by
+real cubes of side $r_i$ based at the origin and residue classes
+of $b$ modulo $J^i$. The grids are nested since the reciprocal
+widths and successive ratios $r_i/r_{i+1}$ are integers. Set
+\[
+ w=0.502,\quad \eps=10^{-6},\qquad
+ c_i=\eps+(1-\eps)w^{16-i},\qquad F_i=\int\min(f_i,c_i).
+\]
+For each $i<16$ a center $x$ at a given prefix is eligible if it lies
+in $D$, at distance at least $4r_i$ from its boundary and at distance
+at least $s_i$ from the faces of its real cell. Call it good if also
+\begin{equation}\label{good}
+ \Pr[f_{i+1}(z,b)\ge\eps]\ge w
+\end{equation}
+for uniform $z\in\Ball(x,s_i)$ and uniform $b$ in that prefix.
+Write $G_i$ for the normalized volume of the good centers averaged
+over prefixes.
+
+\begin{lemma}\label{centers}
+For at least one $i<16$ we have $G_i>\alpha+2\cdot10^{-7}$, where
+$\alpha=1-177/(128\sqrt2)$ is the real double-cap bound in nine-space.
+\end{lemma}
+\begin{proof}
+At an eligible center, let $a$ be the local average of $f_{i+1}$
+in the experiment of \eqref{good}. At a bad center the average
+of $\min(f_{i+1},c_{i+1})$ is at most
+$w c_{i+1}+(1-w)\eps=c_i$, and at most $a$. At every eligible center
+it is therefore at most
+\[
+ \min(a,c_i)+(c_{i+1}-c_i)\one_{\rm good}.
+\]
+Integrate on eligible centers. Within any real cell and prefix the
+integral of $a$ on eligible centers is at most the cell integral of
+$f_{i+1}$ by Fubini, since all averaging balls stay in that cell.
+The integral of $\min(a,c_i)$ there is thus bounded by the cell
+integral of $\min(f_i,c_i)$. Averaging on all centers would recover
+$F_{i+1}$ on the left. The integrand is at most $c_{i+1}$, so the omitted centers cost at most
+\[
+ e_i=c_{i+1}\big(500\cdot 7r_i/V+19\cdot10^{-4}3^{-i}\big).
+\]
+Indeed the real support, expanded by $s_i$, lies in the $7r_i$
+enlargement of $D$. Strips along cube faces have fraction at most
+$18s_i/r_i$ in each cube, and all contributing cubes together
+have volume at most $V+500\cdot 7r_i$. This proves
+\[
+ F_{i+1}\le F_i+(c_{i+1}-c_i)G_i+e_i .
+\]
+Now $F_{16}=\int f$, $F_0\le c_0(1+500\cdot 7r_0/V)$ and
+$\sum_i e_i<6.5\cdot10^{-7}$.
+For this last estimate use $c_{i+1}\le 0.000034\cdot2^i$,
+$\sum_i 2^i r_i<1.001\cdot10^{-5}$ and $\sum_{i\ge0}(2/3)^i=3$. If the lemma failed, telescoping gives
+\[
+ 1/45-2\cdot10^{-7}\le
+ c_0(1+500\cdot7r_0/3)
+ +(1-c_0)(\alpha+2\cdot10^{-7})+6.5\cdot10^{-7},
+\]
+which is false using $c_0<0.000017266$ and $\alpha<0.022203905$.
+\end{proof}
+
+Fix this scale and write $s=s_i$, $R=J^i$. In each prefix, discard
+from the good centers those without a perpendicular good partner of
+the same norm. The discarded set has volume at most $\alpha V$
+by the double-cap theorem (Appendix~\ref{sec:cap-proof})
+on each radius and polar integration. The sets are measurable since translated ball averages are continuous, so
+goodness is a closed condition on the eligible centers and the
+partner relation is compact. The remaining centers have average
+volume greater than $2\cdot10^{-7}V$. We next count edges for any
+one such pair $x,y$.
+
+\subsection{The two real balls}
+
+Use the symmetric perpendicularity measure
+\[
+ d\Lambda(z,z')=|z|^{-1}\,dz\,d\vol_{z^\perp}(z')
+\]
+with eight-dimensional slice volume. For bounded functions on the
+two balls, Lemma~\ref{real} in unnormalized Lebesgue measure gives
+the following identity. Indeed at fixed $z$, slicing in its direction
+contributes the Jacobian $1/|z|$, giving
+\[
+ \int A(z)B(z')\,d\Lambda
+ =\int_\R \iint A(z)B(z')\,\ee(t z\cdot z')\,dz\,dz'\,dt,
+ \qquad \ee(a)=\exp(2\pi i a).
+\]
+All real integrals in the remainder of the proof use ordinary Lebesgue
+measure. We give two estimates for localizing this identity.
+
+\begin{lemma}\label{smooth}
+Let $A,B$ be supported on balls about $x,y$ of radius $1.01s$.
+They may also depend on independent finite probability variables
+with a kernel of operator norm at most $b$ between them. Write $I(t)$
+for the inner integral above including this kernel and the two
+probability averages. For $W\ge1$ one has
+\[
+ \int_{|t|>W}|I(t)|\,dt
+ \le 10s W^{-7/2} b\|A\|_2\|B\|_2,\qquad
+ \int_\R |t I(t)|\,dt\le 50s^6 b\|A\|_2\|B\|_2 .
+\]
+In the scalar case let $\Pi$ average on disjoint cubes of side $h$
+inside the two balls, with functions supported on their unions.
+Then
+\[
+ \left|\int(AB-\Pi A\,\Pi B)\,d\Lambda\right|
+ \le 1000 h s^6\|A\|_2\|B\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+Rotate to coordinates $z=(a,u,Z)$ and $z'=(v,c,W')$ with
+$x$ on axis one and $y$ on axis two. The phase uses
+$av+cu+Z\cdot W'$. Fix $a,c$ and take the one-dimensional Fourier
+transforms in $u,v$ at frequencies $-ct,-at$. In the remaining
+seven variables the kernel has norm at most
+$\min(6s^7,|t|^{-7/2})$, by the volumes and by Plancherel.
+Tensoring with the finite kernel gives the extra factor $b$.
+Cauchy--Schwarz and one-dimensional Plancherel in $t$ cost at most
+$1/\sqrt{ac}\le3$. Integrating in $a,c$ costs at most $2.02s$
+by Cauchy--Schwarz in their support intervals. This gives both
+estimates since $|t|\min(6s^7,|t|^{-7/2})\le 4s^5$.
+
+On each cube let $A_j$ be the successive averages of $A$ over its
+first $j$ coordinates in the original grid axes. Integrating
+$A_{j-1}-A_j$ in coordinate $j$ from the left face gives $F_j$
+vanishing at both corresponding faces, with
+$\sum_j\|F_j\|_2^2\le h^2\|A\|_2^2$ by orthogonality of the differences.
+Thus $A-\Pi A=\sum_j\partial_j F_j$. Integrating by parts in the
+phase gives factors $-2\pi i t$ and replaces $B$ by $z'_j B$.
+Use the second estimate and
+$\sum_j\|z'_j B\|_2^2\le 1.01^2\|B\|_2^2$. Applying the same argument
+to the other factor proves the last inequality.
+\end{proof}
+
+\paragraph{Balancing the two marginals.}
+For $\Lambda$ restricted to the two radius-$s$ balls, write $A(z)$
+and $B(z')$ for its marginal densities. In particular
+\[
+ A(z)=\frac{\omega_8 s^8}{|z|}(1-t^2)_+^4,\qquad
+ t=\frac{y\cdot z}{s|z|}.
+\]
+For the other marginal interchange $x,y$ and $z,z'$, writing the
+corresponding scalar as $t'$. Since $|x|=|y|$ and $z\cdot z'=0$,
+expansion about $x,y$ gives $|t+t'|\le12s$. In fact the two
+numerators add to $-(z-x)\cdot(z'-y)$ and
+$\big||z|-|z'|\big|\le2s$. Thus $|A-B|\le 1200s^9$ on incidence,
+using $|z|,|z'|\ge1/2$ and $4<\omega_8<5$.
+Use the measure
+\[
+ d\mu=\frac{d\Lambda}{\max(A(z),B(z'),0.005s^8)}.
+\]
+Both marginals are dominated by Lebesgue measure. Its total mass is
+at least $0.999\omega_9 s^9$. Indeed where $A\ge0.005s^8$ the
+relative loss in the first marginal is at most $240000s$.
+Else $|t|>0.9$, so the component of $(z-x)/s$ along $y/|y|$
+has absolute value above $0.899$. The volume fraction of these tips
+is at most
+\[
+ 2(\omega_8/\omega_9)\int_{0.899}^1(1-v^2)^4\,dv
+ \le 2(5/3)\,16(0.101)^5/5 <0.00012.
+\]
+
+\paragraph{The principal integral.}
+Let $U_x,U_y$ be the unions of all grid cubes of side $h=r_{i+1}$
+meeting the two radius-$s$ balls. They fit inside the $1.01s$ balls.
+On $U_x\times U_y$ form
+\[
+ P_0=\int \E[K f(z,b) f(z',b')]\,d\Lambda ,
+\]
+with the prefix fixed. Average $f$ first over $b$ modulo $RJ$
+(that is, within each such class), which preserves this integral.
+On each fine cube and such class, if its new mean $f_{i+1}$ is at
+least $\eps$, scale the function down by $\eps/f_{i+1}$, otherwise
+set it to zero. The resulting function $g$ is dominated by the
+class average, so using $g$ on both sides can only lower $P_0$.
+Its fine cube average is $\eps\one_{\{f_{i+1}\ge\eps\}}$ and
+each factor at fixed class has squared norm at most $4\eps s^9$.
+
+Under $\mu$ and $K/\lambda$, each of the two events $f_{i+1}<\eps$ costs at most $(1-w)\omega_9 s^9$,
+by the marginal bounds. Thus both fine cube averages equal $\eps$
+on mass at least $0.003\omega_9 s^9$. Undoing the reweighting and
+then using Lemma~\ref{smooth} for each class pair gives
+\begin{equation}\label{principal}
+ P_0\ge\lambda\big(0.005\cdot0.003\cdot3\,\eps^2 s^{17}
+               -4000 h\eps s^{15}\big)
+ \ge 4\cdot10^{-17}\lambda s^{17}.
+\end{equation}
+The scaling before the real estimate saves one power of the small
+density $\eps$ in its error term.
+
+\subsection{A local count of integer points}\label{sec:local}
+
+Let $A_x,A_y$ be the trimmed lists in the chosen prefix with scaled
+centers in the two balls of radius $1.005s$. We count the solutions
+of $a\cdot b=0$ in $A_x\times A_y$.
+
+\begin{lemma}\label{edge}
+There are at least $10^{-18} R^2 s^{17}\rho_R^2 N^{16}$ such ordered pairs.
+\end{lemma}
+\begin{proof}
+Put
+\[
+ S(\theta)=(\rho_R N^9)^{-2}
+  \sum_{a\in A_x,\,b\in A_y}\ee(\theta a\cdot b).
+\]
+The count divided by $\rho_R^2N^{16}$ equals $N^2\int_{\R/\Z}S$.
+We estimate it by a sum of real incidence integrals, keeping the
+two balls localized throughout.
+
+\paragraph{Covering arcs.}
+Take $D_0=\lceil 2sN\rceil$.
+Cover the circle by arcs $\theta=a/q+\beta$ with reduced $a/q$,
+$q\le D_0$ and $|\beta|\le1/(qD_0)$, using Dirichlet approximation.
+Put $t=N^2\beta$. On each arc
+\begin{equation}\label{localminor}
+ |S(\theta)|\le
+ \frac{5\cdot90^9\,s^{18}}{\rho_R\big(q(1+s^2|t|)\big)^{9/2}} .
+\end{equation}
+Indeed translate the integer boxes about their respective centers
+by integer vectors to fit in $[-D_0,D_0]^9$. This introduces only
+separated phases. The one-coordinate norm estimate of
+\eqref{onecoord} is
+$30D_0/\sqrt{q(1+D_0^2|\beta|)}$. Take its ninth tensor power and use $2sN\le D_0\le3sN$.
+Each indicator has squared norm at most $5s^9\rho_R N^9$
+by the grid cubes inside a ball of radius $1.01s$.
+
+Keep $q\le T$, $|t|\le W_q=T/(qs^2)$. These arcs are inside
+the covering arcs and disjoint, since $D_0 T\le N^2s^2$ and
+$2T^2<N^2s^2$. Integrating \eqref{localminor} elsewhere with at most
+$q$ numerators gives error at most
+$10^{21}\rho_R^{-1}s^{16} T^{-5/2}$ in the normalized count.
+Indeed, substitute $u=s^2t$. Above $T$ the denominator sum is
+bounded by $\sum_{q>T} q^{-7/2}$. For $q\le T$ the integral tail
+costs at most $(4/7)(T/q)^{-7/2}$ before the $q^{-7/2}$ factor.
+
+\paragraph{Centered grids.}
+At denominator $q$ take $\ell=\operatorname{lcm}(M,q)$.
+Use a uniform permitted residue $\xi\bmod\ell$ in the prefix, obtained
+by adding independent uniform noise $M h_0$ to $\psi(b)$ modulo
+$\ell$. Let $g_q(z,\xi)$ indicate the centered cubes of side $\ell/N$
+about the scaled points of $A_x$ in that residue. Use $h_q(z',\xi')$
+for $A_y$ with an independent draw. They are supported in the
+$1.01s$ balls by \eqref{powers}. Define
+\[
+ I_{a/q}(t)=\iint \E\!\left[
+ g_q(z,\xi)h_q(z',\xi')\ee((a/q)\xi\cdot\xi'+t z\cdot z')\right]\,dz\,dz'.
+\]
+Each atom has the same mass as in $S$, since
+$(\ell/N)^9/(\rho_R\ell^9)=1/(\rho_R N^9)$. In a product of cubes the
+dot product changes by at most $4\ell/N$ and its mean is unchanged.
+By $|\ee(v)-1-2\pi i v|\le20v^2$ the replacement costs at most
+$8000s^{18}(Mq t/N)^2$ pointwise. Summing and integrating on the
+kept arcs costs at most $6000s^{12}M^2T^4/N^2$.
+
+The arithmetic kernel for this denominator has operator norm at most
+\[
+ (d')^{-7/2},\qquad
+ d=q/\gcd(q,R^2),\quad d'=d/\gcd(d,4).
+\]
+Indeed lift the local hyperbolic pairs to modulus $\ell$, with the
+same odd-prime construction at new primes. We can then sample $b$
+uniformly modulo $\ell$ in the prefix before adding the independent
+noise. This preserves the law by reduction modulo $M$. Fixing the
+two noises and substituting $b=b_0+Rz_1$, $b'=b_0+Rz_2$ leaves
+$4R^2 z_1\cdot z_2$ as the only mixed term. After absorbing separated
+phases and averaging on classes modulo $d'$, the rows are distinct
+orthogonal characters of a group of order $(d')^7$. The claimed
+normalized norm follows by Cauchy--Schwarz, also after averaging
+over the noises.
+
+By Lemma~\ref{smooth}, extending each integral to all $t$ costs at
+most $50s^{17}T^{-7/2}\gcd(q,4R^2)^{7/2}$. Summing costs at most
+$6400 s^{17} R^7 T^{-3/2}$. The three errors just obtained sum
+to less than $10^{-25}R^2s^{17}$. Indeed after division they are
+bounded by
+\[
+ 128\cdot10^{21}M^2R^5s^{-1}T^{-5/2},\qquad
+ 6000s^{-5} M^2T^4/N^2,\qquad 6400 R^5T^{-3/2},
+\]
+respectively, so \eqref{powers} suffices. We have reduced the
+normalized count to
+\begin{equation}\label{sum}
+ \sum_{q\le T}\ \sum_{a\bmod q}^{*}
+ \int\E[g_q(z,\xi)h_q(z',\xi')\ee((a/q)\xi\cdot\xi')]\,d\Lambda .
+\end{equation}
+Here the star denotes reduced fractions including $0/1$.
+
+\paragraph{The principal group.}
+All $q\mid R^2J$ use the same grid of side $M/N$. The characters
+sum to $R^2K$. Denote the resulting contribution by $R^2 P$.
+The grid indicators agree with $f$ on $U_x,U_y$ since the enlarged
+balls allow for the grid boundaries. Positivity and \eqref{principal}
+give $P\ge P_0\ge4\cdot10^{-17}\lambda s^{17}$.
+
+\paragraph{Primes outside the sieve.}
+For $1<e\le M$, $\gcd(e,M)=1$, group all denominators $q=e q_0$
+with $q_0\mid R^2J$. They are at most $M^2<T$ and all use the
+same grid of side $Me/N$. By the Chinese remainder theorem the
+character sum factors into $R^2 K$ times the sum of characters of
+exact order $e$ applied to the two extra residues' dot product.
+Those residues are independent uniform vectors modulo $e$ in
+\emph{nine} coordinates, independent of the old residues.
+Each individual character has normalized operator norm $e^{-9/2}$,
+so the extra kernel has norm at most $e^{-7/2}$.
+
+Average the two indicators over the extra residues to get
+$\bar g_e,\bar h_e$ at fixed old residues. Write
+$P_e=\int\E[K\bar g_e\bar h_e]\,d\Lambda$.
+Since indicators square to themselves, Cauchy--Schwarz first on
+the extra residues and then under $K\,d\Lambda$ bounds the absolute
+group contribution by
+\[
+ R^2 e^{-7/2}\sqrt{80\lambda s^{17}P_e}.
+\]
+Here the mass of the $1.01s$ balls under $\Lambda$ is at most
+$80s^{17}$ by the slice volume bound.
+
+We have $P_e\le 2P$. Indeed at fixed old residues both grids spread
+the very same atoms with the same masses. Compare both to the central
+phases for $|t|\le W=10^{10}/s^2$. A dot product moves by at most
+$4M^2/N$, and each real mass is at most $5s^9$. Apply
+Lemma~\ref{smooth} beyond $W$. This gives
+\[
+ |P_e-P|/\lambda
+ \le 2000s^{18}M^2 W^2/N +100s^{10}W^{-7/2}
+ <10^{-25}s^{17}.
+\]
+All such $e$ are odd and exceed 3000. Thus the sum of the absolute
+group bounds relative to $R^2P$ is at most
+\[
+ \sqrt{\frac{160}{4\cdot10^{-17}}}
+ \sum_{\substack{e>3000\\e\ {\rm odd}}} e^{-7/2}
+ \le 2\cdot10^9\cdot\frac{1}{5}\,2999^{-5/2}<0.82 .
+\]
+The intervals of length two ending at the odd integers give the last
+integral comparison.
+
+\paragraph{Remaining denominators.}
+For every remaining $q$ the reduced order $d$ above either exceeds
+$M$ or is divisible by $p^{v_p(J)+1}$ for some $p\le3000$.
+Otherwise its part on the small primes divides $J$, so the
+corresponding part of $q$ divides $R^2J$ and its coprime part
+was already treated. For each $d$ there are at most $R^2\varphi(d)$
+fractions since multiplication by $R^2$ takes them to fractions of
+order $d$. Apply the arithmetic norm pointwise after real inversion.
+As $d'\ge d/4$, the total absolute cost divided by $R^2 s^{17}$
+is at most
+\[
+ 80\cdot128\left(\tfrac23 M^{-3/2}
+       +2\cdot430\cdot(10^{11})^{-5/2}\right)<10^{-19}.
+\]
+Here $p^{v_p(J)+1}>10^{11}$ and $\sum_{k\ge1} k^{-5/2}<2$.
+For the negligible first term even $J\ge 2^{36}$ suffices.
+Combining the three groups and the integration errors gives a
+lower bound $(0.18\cdot4\cdot10^{-17}/2-10^{-19}-10^{-25})R^2s^{17}$
+on the normalized count, proving the lemma.
+\end{proof}

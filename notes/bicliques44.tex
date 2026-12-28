@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Complete bipartite configurations on rational lines in nine-space}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\raggedbottom
+\title{\bfseries Complete bipartite configurations on rational lines in nine-space}
+\author{Research note}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The variety of two lists of ten projective points in nine-space
+with all one hundred cross inner products zero has eight rational
+components. We determine their singular loci. For the orthogonality
+graph on rational lines of height at most $B$, the number of labeled
+copies of $K_{10,10}$ is asymptotic to a positive constant times $B^{90}$.
+We give an absolutely convergent series for the constant, an elementary
+error bound, and a concentration estimate. A set of $O(B^8)$ vertices
+accounts for all but $O(B^{89})$ copies.
+\end{abstract}
+
+\section{The finite graph and the count}
+
+For $B\ge 1$ let $G_B$ have as vertices the rational lines in $\Q^9$
+whose primitive integral representative has Euclidean length at most
+$B$. Choose the sign by requiring the first nonzero entry to be positive.
+Join two lines when their dot product is zero. This uses the full
+ball, with no congruence restrictions. For $B\ge 1$ the graph is the
+diameter graph of the projectors $P_x=xx^{\mathsf T}/(x\cdot x)$ in
+the 44-dimensional trace-one affine space of real symmetric matrices.
+Indeed the squared Frobenius distance is
+$2-2(x\cdot y)^2/((x\cdot x)(y\cdot y))$, and the ball contains the
+coordinate axes.
+
+Let $C(B)$ count ordered lists $(x_1,\ldots,x_{10},y_1,\ldots,y_{10})$
+of twenty distinct vertices such that $x_i\perp y_j$ for every $i,j$.
+Edges within a list are allowed. To count subgraph copies with the
+labeling forgotten, divide by $2(10!)^2$. We also count configurations
+by the two ranks, meaning the dimensions of the spans of the $x_i$
+and of the $y_j$.
+
+Write $\cH_d$ for the rational vector subspaces of dimension $d$ in
+$\Q^9$. For $L\in\cH_d$ let
+\[
+ D(L)=\operatorname{covol}(L\cap\Z^9),\qquad
+ c_d=\frac{\omega_d}{2\zeta(d)}\quad(d\ge2),
+\]
+where volume is taken in the real span, $\omega_d$ is the volume of
+the Euclidean unit $d$-ball, and $\zeta(d)=\sum_{k\ge1}k^{-d}$.
+Put $U=2^{512}$. All unspecified logarithms are natural.
+
+\begin{theorem}\label{main}
+The positive constant
+\[
+ \mathfrak C=\sum_{d=2}^{7}(c_d c_{9-d})^{10}
+                  \sum_{L\in\cH_d}D(L)^{-20}
+\]
+is given by absolutely convergent sums. For every $B\ge 1$,
+\[
+ \big|C(B)-\mathfrak C B^{90}\big|
+      \le U^{26}B^{89}(1+\log B).
+\]
+There is also the direct bound
+\begin{equation}\label{absolute}
+ C(B)\le U^{25}B^{90}=2^{12800}B^{90}<10^{4000}B^{90}.
+\end{equation}
+The terms of index $d$ count the leading contribution from rank
+$(d,9-d)$. The number of configurations with rank sum below nine
+is $O(B^{80})$, and this order is attained.
+\end{theorem}
+
+\section{Components and singularities}
+
+Work over $\Q$ with geometric points taken over an algebraic closure.
+Write $X,Y$ for the two matrices of ten nonzero vector columns, taken
+up to individual scalings. In $(\PP^8)^{20}$ take the reduced variety
+\[
+ \cV=\{X^{\mathsf T}Y=0\}.
+\]
+This variety allows repeated columns projectively. The point count in
+Theorem~\ref{main} imposes distinctness.
+
+\begin{theorem}\label{geometry}
+The irreducible components of $\cV$ are
+\[
+ \cV_r=\{(X,Y)\in\cV:\ \operatorname{rank}X\le r,\
+             \operatorname{rank}Y\le9-r\},\qquad 1\le r\le8 .
+\]
+Each is rational over $\Q$ of dimension $70+r(9-r)$.
+At a point of ranks $(a,b)$, the whole variety is singular exactly
+when $a+b<9$. The component $\cV_r$ through the point is singular
+there exactly when $a<r$ and $b<9-r$.
+\end{theorem}
+
+\begin{proof}
+The dot form is nondegenerate. If $X^{\mathsf T}Y=0$, a subspace
+$L$ of dimension $r$ with
+$\operatorname{im}X\subseteq L\subseteq(\operatorname{im}Y)^\perp$
+exists precisely when $a\le r\le9-b$. Over $\Gr(r,9)$ choose the ten
+first lines in $L$ and the ten second lines in $L^\perp$.
+This is locally a product with $(\PP^{r-1})^{10}\times
+(\PP^{8-r})^{10}$ on Grassmannian charts. On the chart of graphs
+of matrices $A$ one can use the column bases
+$\binom{I}{A}$ and $\binom{-A^{\mathsf T}}{I}$. The resulting
+irreducible rational parameter space maps onto $\cV_r$, which is closed
+by its equations and minors. On the nonempty open subset of ranks
+$(r,9-r)$ the inverse recovers $L=\operatorname{im}X$ by minors.
+This proves rationality and gives dimension
+$r(9-r)+10(r-1)+10(8-r)$. These open subsets belong to no other
+$\cV_j$, proving the component assertion.
+
+When $a=r$ the same inverse works throughout this open rank condition
+on $\cV_r$. When $b=9-r$ use $L=(\operatorname{im}Y)^\perp$ instead.
+The parameter space is smooth, so in either case the component is smooth.
+If $a+b=9$, there is only one component through the point.
+If $a+b<9$, at least two distinct components pass through it, which
+precludes smoothness of their union.
+
+To see the remaining component singularities, suppose $a<r$, $b<9-r$.
+Work with nonzero affine columns, which locally just adds twenty
+invertible scale coordinates. Select $a$ and $b$ independent columns
+on the respective sides, with spans $E,F$. The choices of these
+columns subject to $E\perp F$ form a smooth base. One first chooses
+an independent $a$-tuple and then an independent $b$-tuple in its
+annihilator. The dot product is a perfect pairing between
+$F^\perp/E$ and $E^\perp/F$, each of dimension $h=9-a-b$.
+Use local dual frames of these quotients and lift them to the two
+spaces, possible by choosing nonzero minors. The other columns have
+free coefficients along $E,F$, respectively. In the quotient coordinates
+they form matrices $S,T$ with $h$ rows and $10-a,10-b$ columns.
+The remaining conditions are exactly
+\[
+ S^{\mathsf T}T=0,\qquad \operatorname{rank}S\le r-a,\qquad
+ \operatorname{rank}T\le9-r-b .
+\]
+Nonvanishing of the lifted columns is an open condition.
+At the point in question $S=T=0$. The reduced variety in these
+coordinates contains every coordinate axis through zero, since
+both rank allowances are positive. Its tangent space there is
+therefore the whole matrix space, while the product equation makes
+the variety proper in that space. This proves singularity.
+\end{proof}
+
+\section{Elementary lattice estimates}
+
+We give the estimates with ample numerical slack to make the error in
+Theorem~\ref{main} explicit. No asymptotic count of rational
+Grassmannian points is required.
+
+\begin{lemma}\label{height}
+For $1\le d\le8$ one has $D(L)=D(L^\perp)\ge1$.
+For $T\ge1$ and $w\ge10$,
+\begin{align}
+ \#\{L\in\cH_d:D(L)\le T\}
+      &\le U T^9(1+\log_2 T)^7,\label{heightcount}\\
+ \sum_{L\in\cH_d:\,D(L)>T}D(L)^{-w}
+      &\le U^2 T^{9-w}(1+\log_2 T)^7.\label{tail}
+\end{align}
+The sum over all $L\in\cH_d$ of $D(L)^{-w}$ is at most $U^2$ as well.
+\end{lemma}
+
+\begin{proof}
+The lattice $L\cap\Z^9$ is saturated. Its basis extends to an integral
+basis of $\Z^9$, as follows by integer row and column elimination
+(the nonzero diagonal factors must be units by saturation).
+Thus the wedge of the basis vectors has relatively prime coordinates.
+Its Euclidean norm is $D(L)$ by the Gram determinant identity, so is
+at least one. The Hodge star acts by signed permutations on exterior
+coordinates and sends this wedge to a decomposable vector spanning
+the exterior line of $L^\perp$. Two primitive integer generators of
+a rational line agree up to sign. Applying the same argument to
+$L^\perp$ proves equality of the two covolumes.
+
+Any lattice of rank $d$ has a basis $v_1,\ldots,v_d$ with
+\[
+ \prod_i |v_i|\le (2/\sqrt3)^{d(d-1)/2}\operatorname{covol}(\Lambda)
+\]
+where $\Lambda$ denotes the lattice. Indeed take a shortest nonzero
+vector $v_1$, which is primitive in the lattice, and project
+perpendicularly to this vector. The projection is a lattice, by
+extending $v_1$ to a basis, and its covolume is divided by $|v_1|$.
+Every nonzero projected vector has length at least $\sqrt3|v_1|/2$,
+since its lift can be adjusted to have parallel component of length
+at most $|v_1|/2$. Lifting a basis of the projection in this way
+multiplies each length by at most $2/\sqrt3$. Induction from rank
+one proves the bound.
+
+For $L\in\cH_d$ we therefore have an integral basis with product of
+lengths at most $2^{28}D(L)$. Assign $k_j=\lfloor\log_2|v_j|\rfloor$,
+all nonnegative. If $D(L)\le T$, their sum is at most
+$m=28+\lfloor\log_2 T\rfloor$. At most $5^9 2^{9k_j}$ integer
+vectors are possible in bin $k_j$ by counting in a box. For fixed
+sum $l$ there are at most $(l+1)^7$ choices of bins. Hence the
+count is at most
+\[
+ 5^{72}\sum_{l=0}^m 2^{9l}(l+1)^7
+ \le 2\cdot5^{72}2^{9m}(m+1)^7
+ \le U T^9(1+\log_2 T)^7.
+\]
+For the tail take dyadic bins $[2^jT,2^{j+1}T)$ for $j\ge0$.
+The same argument at $T=1$ includes all the subspaces. The required
+bound follows from
+\[
+ 2^9 U\sum_{j\ge0}2^{-j(w-9)}
+       (2+j+\log_2T)^7
+ \le 2^{16}U(1+\log_2T)^7
+           \sum_{j\ge0}(j+1)^7 2^{-j}
+ \le U^2(1+\log_2T)^7
+\]
+after multiplying by $T^{9-w}$. In the last step use
+$(j+1)^7\le7!\binom{j+7}{7}$.
+\end{proof}
+
+\begin{lemma}\label{tuples}
+For $2\le d\le8$, let $T_L(B)$ count ordered lists of ten distinct
+vertices of $G_B$ spanning $L\in\cH_d$. Then
+\begin{align}
+ T_L(B)&\le U^{10} B^{10d}D(L)^{-10},\label{upper}\\
+ \left|T_L(B)-(c_d B^d/D(L))^{10}\right|
+   &\le U^{11} B^{10d-1}(1+\log B)D(L)^{-9}.\label{difference}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Abbreviate $D=D(L)$ and let $N(R)$ count nonzero vectors of
+$\Lambda=L\cap\Z^9$ of length at most $R$. We first show for $R\ge1$
+that
+\begin{equation}\label{discrepancy}
+ |N(R)-\omega_d R^d/D|\le U R^{d-1}.
+\end{equation}
+If there exist $d$ independent vectors of length at most $R$, round
+coefficients in their basis of the real span. Every point of the
+span is within $dR/2$ of the sublattice they generate, hence within
+$dR/2$ of $\Lambda$. A nearest-point cell of $\Lambda$ has volume
+$D$, since its translates tile up to boundaries. The cells about
+points of the ball therefore give
+\begin{equation}\label{shortspan}
+ N(R)+1\le\omega_d(1+d/2)^d R^d/D .
+\end{equation}
+If there are no such independent vectors, the count lies in a
+space of dimension at most $d-1$, where disjoint balls of radius
+$1/2$ give $N(R)+1\le (2R+1)^{d-1}$. This proves
+\eqref{discrepancy} for $R<D$ in both cases.
+
+For $R\ge D$ use the basis from Lemma~\ref{height}. Each length
+is at most $2^{28}D$ since the others are at least one. The centered
+fundamental parallelepiped lies in a ball of radius $u=2^{30}D$.
+Tiling bounds $(N(R)+1)D$ between
+$\omega_d\max(R-u,0)^d$ and $\omega_d(R+u)^d$. The discrepancy
+including the possible count of zero is at most
+\[
+ 1+d\omega_d 2^{30}(1+2^{30})^{d-1}R^{d-1}\le U R^{d-1},
+\]
+using $\omega_d\le2^d$. This proves \eqref{discrepancy}.
+
+Let $P_L(B)$ count lines before imposing the spanning condition.
+Every nonzero vector is a positive integral multiple of a unique
+primitive signed vector, and saturation makes primitivity the
+same in $\Lambda$ and $\Z^9$. Thus
+\[
+ 2P_L(B)=\sum_{k\le B}\mu(k)N(B/k),\qquad
+ |P_L(B)-c_d B^d/D|\le U B^{d-1}(1+\log B).
+\]
+Here $\mu$ is the M\"obius function. Inserting \eqref{discrepancy}
+costs at most $U B^{d-1}(1+\log B)$ before dividing by two.
+Extending $\sum\mu(k)k^{-d}$ to $1/\zeta(d)$ costs at most
+$2^d B^d D^{-1}\lfloor B\rfloor^{1-d}/(d-1)$ by absolute summation,
+also within the stated bound after division.
+
+If the lines do not span $L$, then $T_L(B)=0$ and $2^{28}D>B$
+by the basis bound. This gives both conclusions directly.
+Otherwise \eqref{shortspan} gives $P_L(B)\le U B^d/D$.
+Among the $P_L(B)^{10}$ lists with repetitions, those with a
+repetition or a deficient span number at most
+\[
+ 10P_L(B)^9\big(9+(2B+1)^{d-1}\big).
+\]
+Indeed a repeated entry can be prescribed by one of the other nine,
+and in a deficient list some entry is in the span of the other nine,
+a space of dimension at most $d-1$. The same packing argument as above
+bounds choices in that space.
+Applying $|a^{10}-b^{10}|\le10\max(a,b)^9|a-b|$ now gives
+\eqref{difference}, since $9+(2B+1)^{d-1}\le(9+3^7)B^{d-1}$.
+\end{proof}
+
+\section{Summation and concentration}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Distinctness forces both ranks to be at least two. Conversely the
+two lists on orthogonal subspaces cannot share a line, by positive
+definiteness over $\R$. For rank sum nine the right span is the
+orthogonal complement of the left span. The contribution is exactly
+\[
+ \sum_{d=2}^7\sum_{L\in\cH_d} T_L(B)T_{L^\perp}(B).
+\]
+Using \eqref{upper} and \eqref{difference} once for each side
+in the product difference, and using $D(L^\perp)=D(L)$, gives error
+at most
+\[
+ 2U^{21}B^{89}(1+\log B)D(L)^{-19}
+\]
+per subspace. Summing gives error at most
+$12U^{23}B^{89}(1+\log B)$. The series for $\mathfrak C$
+converges by Lemma~\ref{height}, and coordinate subspaces alone
+give positive terms.
+
+For any pair of ranks $a,b\ge2$ with $a+b\le9$ sum
+$T_L(B)T_K(B)$ over $L\in\cH_a$, $K\in\cH_b$ with $K\subset L^\perp$.
+Dropping that inclusion only increases the sum. By \eqref{upper} and
+Lemma~\ref{height} this costs at most $U^{24}B^{10(a+b)}$
+for each rank pair. There are fewer than 49 pairs. This proves
+\eqref{absolute}, since $49<U$ and $2^{16}<10^5$. Restricting
+the estimate to $a+b\le8$ gives at most $49U^{24}B^{80}$,
+which together with the rank-sum-nine error yields the stated
+asymptotic. Taking two disjoint coordinate four-spaces supplies a
+positive term of order $B^{80}$ by \eqref{difference}.
+\end{proof}
+
+In fact the same argument gives the asymptotic on every singular
+rank stratum. For fixed $a,b\ge2$ with $a+b<9$, divide the count by
+$B^{10(a+b)}$. Its limit is
+\[
+ (c_a c_b)^{10}
+ \sum_{L\in\cH_a}\ \sum_{\substack{K\in\cH_b\\ K\subset L^\perp}}
+             D(L)^{-10}D(K)^{-10}.
+\]
+Termwise limits follow from \eqref{difference}. The product of
+the summable majorants in \eqref{upper} permits passage to the sum.
+Thus the singular locus contributes strictly lower order even though
+it has configurations of several different ranks.
+
+\begin{corollary}\label{concentrate}
+For $T\ge1$ keep all vertices of $G_B$ lying on any rational subspace
+of dimension two through seven with $D(L)\le T$.
+At most
+\[
+ U^{25}\left(B^{90}T^{-11}(1+\log_2T)^7+B^{80}\right)
+\]
+labeled copies use a vertex outside this collection. In particular,
+taking $T=B^{1/9}$ retains $O(B^8)$ vertices and misses at most
+$O(B^{89})$ labeled copies.
+\end{corollary}
+
+\begin{proof}
+For rank sum nine the two spans have the same covolume. A missed
+copy therefore has $D(L)>T$ and the bound follows by
+\eqref{upper} and \eqref{tail} with $w=20$. The singular contribution
+was bounded in the preceding proof. At $T=B^{1/9}$,
+$T^{-11}(1+\log_2 T)^7=O(B^{-1})$.
+For $B\ge2^{32}$ every retained $L$ is spanned by its short
+vectors since $2^{28}T\le B$. On each such $L$ the bound
+\eqref{shortspan} applies. In each dimension \eqref{heightcount}
+and a dyadic sum give
+$\sum_{D(L)\le T} D(L)^{-1}=O(T^8(1+\log_2 T)^7)$.
+Thus the vertex count is $O(B^7 T^8(1+\log_2T)^7)=O(B^8)$.
+\end{proof}
+
+The full graph has order $B^9$ by the same ball count and
+M\"obius inversion in $\Z^9$. The concentration result measures
+how the copies are distributed among vertices. It does not give
+a chromatic bound on their union.
+
+\section{An exact count at squared height two}
+
+The 81 lines at $B=\sqrt2$ have representatives $e_i$ and
+$e_i\pm e_j$ for $i<j$. The point count in this case is
+\[
+ C(\sqrt2)=86\,331\,531\,544\,158\,987\,878\,400\,000.
+\]
+Here is a direct calculation. Leave the sides distinguished but
+forget the order within each side. If any coordinate belongs to
+both supports, a line on each side using it must use the same
+two-coordinate support, with opposite relative signs. No other
+chosen line can use either of those two coordinates. Thus all
+shared coordinates occur in disjoint pairs. Outside these pairs
+the two supports are disjoint.
+
+There are $i^2$ available lines on $i$ coordinates. If $j$ pairs
+are shared, each side needs at least $\lceil\sqrt{10-j}\rceil$
+more coordinates. This rules out $j\ge2$, since $2j$ slots are
+already used by the pairs and there are only nine slots.
+With no shared pairs the possible support sizes are $(4,4)$,
+$(4,5)$ and $(5,4)$. Their total contribution is
+\[
+ \binom94\binom{16}{10}
+ \left[5\binom{16}{10}
+ +2\left(\binom{25}{10}-5\binom{16}{10}\right)\right].
+\]
+Indeed a ten-set on five coordinates omitting an index cannot omit
+two. With one shared pair choose its two indices and the sign on the
+first side. The remaining support sizes can be $(3,3)$, $(3,4)$
+or $(4,3)$. The contribution is
+\[
+ 2\binom92\binom73
+ \left[4+2\left(\binom{16}{9}-4\right)\right].
+\]
+Multiplying the sum by $(10!)^2$ yields the displayed count.
+
+The exact checker \texttt{bicliques44.py} independently uses
+coordinate supports and common perpendicular subspaces. It gives
+the following labeled counts.
+\[
+\begin{array}{cr}
+\text{Ranks}&\text{Count}\\ \hline
+(4,4)&532\,960\,594\,905\,303\,613\,440\,000\\
+(4,5)&42\,899\,285\,474\,626\,842\,132\,480\,000\\
+(5,4)&42\,899\,285\,474\,626\,842\,132\,480\,000
+\end{array}
+\]
+The first row lies on the singular locus. The two other rows lie
+on the two components of maximal dimension.
+\end{document}

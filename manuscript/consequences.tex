@@ -1,0 +1,133 @@
+\section{Consequences for coloring and partitions}
+We return to general order $n$. Let $G_n$ be the orthogonality graph of $S^{n-1}$ and $G_n^{\Q}$
+the graph on rational lines. These lines have rational homogeneous
+coordinates. Normalized unit representatives need not have rational
+entries. The fractional chromatic number of a finite graph is the minimum
+total nonnegative weight on independent sets such that the sets
+containing each vertex have combined weight at least one. Write
+$\chi_f^{\rm fin}(G)$ for the supremum of these numbers over finite
+subgraphs of $G$.
+
+Ibiapina et al.\ \cite[Corollary 4.6 and (4.8)]{double} compute the
+measurable fractional chromatic number of $G_n$ and give the
+corresponding upper bound for $\chi_f^{\rm fin}(G_n)$. We obtain the
+matching lower bound for $n\ge7$. The comparison of ordinary colorings
+with measurable covers below is related to the transfer for Euclidean
+distances of Davies \cite{D} and the comparison between Euclidean and
+spherical colorings of Pokutta \cite{P}.
+
+\begin{corollary}\label{fractional}
+For $n\ge7$ we have
+\[
+ \chi_f^{\rm fin}(G_n^{\Q})=\chi_f^{\rm fin}(G_n)=1/\alpha_n .
+\]
+Also the minimum number of measurable independent sets covering
+almost every point of $S^{n-1}$ equals $\chi(G_n^{\Q})=\chi(G_n)$,
+where ordinary colorings have no measurability requirement.
+\end{corollary}
+\begin{proof}
+The fractional chromatic number of a finite graph is at least its
+order divided by its independence number, by summing the coverage
+constraints. This gives the lower bounds by transfer. Conversely,
+rotate a measurable independent set of positive measure $s$ at random
+and intersect with a finite family of representatives. Give each
+independent subset weight equal to its probability divided by $s$.
+The total weight is $1/s$ and each vertex is covered with weight one.
+Let $s$ approach $\alpha_n$.
+
+Finitely many open caps of angular radius less than $\pi/4$ cover
+the sphere by compactness, so the coloring numbers here are finite.
+Suppose rational lines are colored with $k$ colors. Apply the two
+weak limit passages above simultaneously to the $k$ color indicators
+on the lists, with proportional vectors colored alike. Their limiting
+densities $f_i$ sum to one almost everywhere, since the total measures
+converge to the full probability. Thus for almost every $b$,
+simultaneously for all colors,
+the sets $\{h_{i,b}>0\}$ have zero internal incidence and
+\[
+ \sum_{i=1}^k h_{i,b}(\theta)
+   =\int_{1/2}^1 s^{n-2}\,ds>0
+ \quad\text{for almost every }\theta .
+\]
+Fix one such $b$. Taking density-one
+points gives the required measurable independent sets. Conversely,
+a random rotation places any finite set of directions inside such
+an almost-everywhere cover with probability one. Every finite subgraph
+is therefore $k$-colorable. By compactness the whole graph is
+$k$-colorable, since edge conditions are closed in the product of
+finite discrete color spaces and have the finite intersection property.
+Finally one representative of each rational line gives an induced
+subgraph of $G_n$.
+\end{proof}
+
+\subsection*{Exponential rates}
+Write $\chi(\R^n)$ for the ordinary chromatic number of the graph
+joining pairs at Euclidean distance one. We can now compare three
+growth rates. For the finite Borsuk number, we take the square root
+of the dimension as the scale in the exponent because the space of
+projectors in the construction has ambient dimension quadratic in $n$.
+
+\begin{corollary}\label{rates}
+We have
+\[
+ \lim_{n\to\infty}\chi(G_n)^{1/n}=\sqrt2,\qquad
+ \liminf_{n\to\infty}\chi(\R^n)^{1/n}\ge\sqrt2,\qquad
+ \liminf_{d\to\infty}\bfins(d)^{1/\sqrt d}\ge 2^{1/\sqrt2}.
+\]
+\end{corollary}
+
+For comparison, the finite constructions of Akhiiarov, Koshelev,
+Kupavskii and Raigorodskii \cite{A} give the base $1.37$ for all
+large dimensions in the last bound, and $1.3839$ along a subsequence.
+The real projector construction gives the base
+$2^{1/\sqrt2}\approx1.6325$.
+
+\begin{proof}
+For $a=1/\sqrt2+O(1/n)$, the area fraction of the double cap
+$\{|x_1|>a\}$ satisfies
+\[
+ \frac{\int_a^1(1-s^2)^{(n-3)/2}\,ds}
+      {\int_0^1(1-s^2)^{(n-3)/2}\,ds}
+ =2^{-n/2+o(n)}.
+\]
+Indeed, bound the numerator above by its maximum integrand and
+below by $n^{-1}(1-(a+1/n)^2)^{(n-3)/2}$ using the first interval
+of length $1/n$. The denominator has logarithm $o(n)$ by the same
+bounds starting at zero. Thus $\alpha_n=2^{-n/2+o(n)}$ by the
+double-cap theorem. Corollary~\ref{fractional} gives
+$\chi(G_n)\ge1/\alpha_n$.
+
+For the matching upper bound choose a maximal set of points on the
+sphere with chordal distances at least $1/(2n)$. Disjoint open balls
+of radius $1/(4n)$ around them lie in the ball of radius $1+1/(4n)$.
+Comparing volumes bounds the number $M$ of points by $(1+4n)^n$.
+By maximality and the relation between arc and chord, every point of
+the sphere lies within angle $1/n$ of one of the chosen points.
+
+A uniformly centered double cap of angular radius $\pi/4-2/n$ hits
+any fixed point with probability $s_n=2^{-n/2+o(n)}$ by the integral
+estimate above. With $\ell=\lceil(1+\log M)/s_n\rceil$ independent
+choices, the expected number of missed points in the net is
+$M(1-s_n)^\ell\le M e^{-\ell s_n}<1$. Fix a choice covering the net.
+Enlarging each cap by $1/n$ covers the sphere and still excludes
+perpendicular pairs within each double cap. This gives a coloring
+with at most $\ell=2^{n/2+o(n)}$ colors.
+
+Scaling the sphere by $1/\sqrt2$ takes perpendicular pairs to unit
+distances, so $\chi(\R^n)\ge\chi(G_n)$. The Euclidean lower bound
+also follows from Davies \cite{D} and the double-cap theorem by
+restricting a measurable coloring to a generic translate of this
+scaled sphere, using Fubini.
+
+Finally, set $d_n=n(n+1)/2-1$. For each $V\in\mathcal V_n$ with a
+perpendicular pair, the projector images require at least $|V|/i(V)$
+pieces by Section~\ref{intro}. Taking the supremum gives
+$\bfins(d_n)\ge1/\alpha_n$. For general large $d$, choose the
+largest $n$ with $d_n\le d$. Embed the configuration isometrically in
+$\R^d$ and use $n/\sqrt d\to\sqrt2$ to obtain
+\[
+ \frac{\log_2\bfins(d)}{\sqrt d}
+       \ge\frac{n/2+o(n)}{\sqrt d}
+       =\frac1{\sqrt2}+o(1).
+\]
+\end{proof}

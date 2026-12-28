@@ -1,8 +1,8 @@
-name: Verify Lean proofs
+name: Verify Lean proofs and exact calculations
 on:
   push:
     branches: [main]
-    paths: ['**.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'check.py', '.github/workflows/lean.yml']
+    paths: ['verification/**', '.github/workflows/lean.yml']
   pull_request:
   workflow_dispatch:
 
@@ -19,10 +19,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -B check.py
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
+          lake-package-directory: verification
           auto-config: "false"
           build: "true"
           use-mathlib-cache: "true"
+      - run: lake env lean -DwarningAsError=true PointCountAudit.lean
+        working-directory: verification
+      - run: lake env leanchecker -v PointCount
+        working-directory: verification
       - run: lake env lean AxiomAudit.lean
+        working-directory: verification
+
+  exact:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: verification/exact
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B check.py
+      - run: python3 -B explicit44.py --test
+      - run: python3 -B smaller44.py
+      - run: python3 -B pointvariety44.py
+      - run: python3 -B bicliques44.py

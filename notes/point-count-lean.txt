@@ -1,0 +1,50 @@
+PointCount.rational_count {α : Type} [DecidableEq α] {u : List α} (hu : u.Nodup) (v : α → Configuration.Vector9)
+  {m : Nat} (records : List (List α → Bool)) (hn : Selection.pow10 35500000 ≤ u.length)
+  (hm : m ≤ Selection.pow10 16000000)
+  (upper : (PointCount.bicliques u v).length ≤ Selection.pow10 400 * Selection.pow10 4000000 ^ 90)
+  (cover : PointCount.Covered u m (PointCount.independentSets u v m) records)
+  (loss : Selection.pow10 2000 * Selection.mass records (BooleanCount.layer u m) ≤ (BooleanCount.layer u m).length) :
+  (PointCount.tuples u v m).Nodup ∧
+    (Selection.pow10 1000 - 1) * PointCount.falling u.length m <
+        Selection.pow10 1000 * (PointCount.tuples u v m).length ∧
+      (PointCount.tuples u v m).length ≤ PointCount.falling u.length m
+PointCount.tuple_geometry {α : Type} [DecidableEq α] {u t : List α} (hu : u.Nodup) {v : α → Configuration.Vector9}
+  {m : Nat} (positive : 0 < m) (nz : ∀ (i : α), i ∈ u → v i ≠ fun x => 0)
+  (sep : ∀ (i : α), i ∈ u → ∀ (j : α), j ∈ u → i ≠ j → ¬Configuration.SameLine (v i) (v j))
+  (mem : t ∈ PointCount.tuples u v m) :
+  have x := v ∘ t.get;
+  t.length = m ∧
+    (∀ (i j : Fin t.length),
+        0 < PointCount.distanceDenominator (x i) (x j) ∧
+          PointCount.distanceNumerator (x i) (x j) ≤ 2 * PointCount.distanceDenominator (x i) (x j) ∧
+            (i ≠ j → PointCount.distanceNumerator (x i) (x j) ≠ 0)) ∧
+      (∀ (col : Fin t.length → Fin 45), ∃ i j, i ≠ j ∧ col i = col j ∧ PointCount.DiameterPair (x i) (x j)) ∧
+        ¬∃ s r,
+            Configuration.TenEach s r ∧
+              ∀ (i : Fin t.length), i ∈ s → ∀ (j : Fin t.length), j ∈ r → PointCount.DiameterPair (x i) (x j)
+BooleanCount.ordered_count {α : Type} [DecidableEq α] {u : List α} (hu : u.Nodup) (m : Nat) (fs gs : List (List α)) :
+  ↑(BooleanCount.ordered u m (fs ++ gs)).length = ↑(BooleanCount.fact m) * BooleanCount.traceIE u m [] (fs ++ gs)
+Truncation.good_scale {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R]
+  [Lean.Grind.OrderedRing R] (F G e : Nat → R) (a : R) (cap_le : a ≤ 1) (cap_eq : 2 * (128 * (1 - a)) ^ 2 = 177 ^ 2)
+  (initial : F 0 ≤ Truncation.c 0 * (1 + 35 / 3000)) (final : 1 / 45 - 2 / 10000000 ≤ F 16)
+  (step : ∀ (i : Nat), i < 16 → F (i + 1) ≤ F i + (Truncation.c (i + 1) - Truncation.c i) * G i + e i)
+  (total : Truncation.errors e 16 ≤ 65 / 100000000) : ∃ i, i < 16 ∧ a + 2 / 10000000 < G i
+Truncation.error_sum {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R]
+  [Lean.Grind.OrderedRing R] (r d e : Nat → R) (r0 : r 0 = 1 / 100000) (d0 : d 0 = 1)
+  (hr : ∀ (i : Nat), i ≤ 16 → 0 ≤ r i) (hd : ∀ (i : Nat), i ≤ 16 → 0 ≤ d i)
+  (ratio : ∀ (i : Nat), i < 16 → 2002 * r (i + 1) ≤ r i) (third : ∀ (i : Nat), i < 16 → 3 * d (i + 1) = d i)
+  (err : ∀ (i : Nat), i < 16 → e i ≤ Truncation.c (i + 1) * (3500 / 3 * r i + 19 / 10000 * d i)) :
+  Truncation.errors e 16 ≤ 65 / 100000000
+Selection.select_valid {α : Type} (xs : List α) (records copies tests : List (α → Bool)) (ok : α → Bool)
+  (positive : 0 < xs.length) (sep : Selection.Separates tests xs)
+  (cover : ∀ (x : α), x ∈ xs → ok x = false → ∃ e, e ∈ records ++ copies ∧ e x = true)
+  (hrec : Selection.pow10 2000 * Selection.mass records xs ≤ xs.length)
+  (hcopy : Selection.pow10 2000 * Selection.mass copies xs ≤ xs.length) :
+  ∃ x, x ∈ xs ∧ Selection.select (records ++ copies) tests xs = some x ∧ ok x = true
+'PointCount.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.tuple_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCount.ordered_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncation.good_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncation.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.select_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 308 PointCount theorem declarations.

@@ -1,0 +1,69 @@
+\section{A lower bound for examples using independence ratios}
+
+How far could the size in Theorem~\ref{config} be reduced while
+still forcing a perpendicular pair in every $k$-subset? We give a
+necessary condition valid even with weights and irrational lines.
+In this section $n$ is the size of any such configuration.
+
+\begin{theorem}\label{size}
+Let $n$ distinct lines in $\R^9$ carry nonnegative weights $w_i$
+summing to one. If every perpendicular-pair-free subset has weight
+strictly below $1/45$, then $n>62\,000\,000\,000\,000$.
+\end{theorem}
+The conclusion applies to the independence-ratio argument. A graph can still require 46 colors without satisfying its hypothesis.
+
+\begin{proof}
+Choose unit representatives $X_i$ and write $N_i$ for the lines
+perpendicular to $X_i$. Pick a seven-dimensional subspace $F_i$
+of $X_i^\perp$ of largest weight, and let $h_i=w(N_i\setminus F_i)$.
+In eight independent draws from the weights, the probability of
+obtaining a basis of $X_i^\perp$ is at least $h_i^8$. At each
+step the previous successful draws span at most seven dimensions,
+so at least $h_i$ weight remains available inside $X_i^\perp$
+outside their span. The basis events are disjoint for distinct $i$,
+since the perpendicular line of a hyperplane is unique. Therefore
+\[
+ \sum_i h_i^8\le1,\qquad \sum_i h_i\le n^{7/8}.
+\]
+
+Draw $G$ uniformly on $S^8$ and score each line by
+$x_i=(G\cdot X_i)^2$. Keep scores above $t=3999/8000$.
+Delete $i$ if $\|\operatorname{proj}_{F_i}G\|^2>x_i$.
+For each surviving edge, charge the deletion of its lighter endpoint
+to the endpoint $i$ with smaller \emph{score}. Ties in scores occur
+with probability zero. The other endpoint $j$ lies outside $F_i$,
+since otherwise $i$ would already have been deleted. The weight $w_j$ bounds the charge. If $B$ is the probability that two fixed
+perpendicular lines both pass the score threshold, the event that
+both pass and $i$ scores lower has probability $B/2$. Thus the expected
+total charge is at most $(B/2)\sum_i h_i$.
+
+Let $A$ be the probability of passing the score threshold and $C$ the
+probability of passing and then being deleted by the subspace test.
+Write $r=1-2t$. We have
+\begin{align*}
+ A&=1-\frac{35}{16}\sqrt t\,(1-t+3t^2/5-t^3/7),\\
+ B&\le\frac{2r^{9/2}}{9\pi t},&
+ C&\le\frac{7(1-t)^{5/2}r^{3/2}}{3\pi\sqrt t}.
+\end{align*}
+Indeed $x_i$ has density $35(1-x)^3/(32\sqrt x)$.
+The joint density of two perpendicular scores is
+$7(1-x-y)^{5/2}/(2\pi\sqrt{xy})$ on their simplex, by normalizing
+nine independent standard Gaussians. Integrate over $x,y>t$ using
+$\sqrt{xy}\ge t$ to obtain the bound on $B$.
+Conditional on $x_i=x$, the one coordinate in $X_i^\perp$
+missing from $F_i$ takes a fraction $U$ of the remaining squared
+length with law $\mathrm{Beta}(1/2,7/2)$. Its distribution function
+is at most $32\sqrt{u}/(5\pi)$. Deletion requires $t<x<1/2$
+and $U<(1-2x)/(1-x)$. Multiply the distribution bound by the score density, use
+$(1-x)^{5/2}/\sqrt x\le(1-t)^{5/2}/\sqrt t$ and integrate to
+obtain the estimate for $C$.
+
+Using $\pi>3.1415$ and squaring positive quantities gives
+\[
+ A>0.0222280834,\qquad B<8.741\cdot10^{-18},\qquad
+ C<7.35\cdot10^{-7}.
+\]
+The resulting independent set has expected weight at least
+$A-C-Bn^{7/8}/2$, which exceeds $1/45$ for
+$n\le62\cdot10^{12}$. This proves the claim.
+\end{proof}

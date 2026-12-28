@@ -1,0 +1,107 @@
+\section{Counting complete bipartite configurations}\label{sec:bipartite}
+
+We bound the number of copies of $K_{10,10}$ available to a sample
+by counting in the full ball, without congruence conditions. The
+height of a rational line is the length of either primitive integral
+representative. Let $C(B)$ count ordered lists of twenty distinct
+rational lines of height at most $B$ in $\Q^9$ with each of the first
+ten perpendicular to each of the last ten. Edges within either list
+are allowed.
+
+\paragraph{The incidence variety.}
+Write $X,Y$ for the two matrices of ten columns, each column taken up
+to scaling. The reduced variety $X^{\mathsf T}Y=0$ in
+$(\mathbb P^8)^{20}$ has eight geometrically irreducible components
+\[
+ \mathcal W_r=\{X^{\mathsf T}Y=0,\quad
+   \operatorname{rank}X\le r,\quad \operatorname{rank}Y\le9-r\},
+ \qquad 1\le r\le8.
+\]
+Each is rational over $\Q$ of dimension $70+r(9-r)$. Indeed the rank
+conditions on an incident pair say exactly that there is an $r$-plane
+$L$ with $\operatorname{im}X\subseteq L\subseteq(\operatorname{im}Y)^\perp$.
+Choosing $L$ first gives a bundle over the Grassmannian with fiber
+$(\mathbb P^{r-1})^{10}\times(\mathbb P^{8-r})^{10}$. On a graph
+chart the bases of $L,L^\perp$ are the columns of
+$\binom{I}{A},\binom{-A^{\mathsf T}}{I}$, respectively. The bundle
+is thus rational and maps onto $\mathcal W_r$. On the nonempty open
+set of ranks $(r,9-r)$ one recovers $L=\operatorname{im}X$ by minors.
+This proves the dimension and rationality assertions. These open
+sets belong to no other member of the list, and the rank sum is at
+most nine, so the list is complete. Distinctness in $C(B)$ rules out
+the two end components. See \cite{bicnotes} for the singular loci
+and a quantitative error term in the following asymptotic.
+
+Let $\mathcal H_d$ consist of the rational $d$-dimensional subspaces
+of $\Q^9$. Write $D(L)$ for the covolume of $L\cap\Z^9$ in its real
+span, $\omega_d$ for the unit ball volume in $\R^d$, and
+$c_d=\omega_d/(2\zeta(d))$ for $d\ge2$.
+
+\begin{lemma}\label{bipcount}
+For $B\ge1$ we have $C(B)<10^{400}B^{90}$. As $B\to\infty$,
+\[
+ C(B)\sim \mathfrak C B^{90},\qquad
+ \mathfrak C=\sum_{d=2}^7(c_d c_{9-d})^{10}
+                  \sum_{L\in\mathcal H_d}D(L)^{-20}.
+\]
+The series converges absolutely and $\mathfrak C>0$.
+\end{lemma}
+
+\begin{proof}
+First, $D(L)=D(L^\perp)\ge1$. The lattice $L\cap\Z^9$ is saturated,
+so a basis extends to a basis of $\Z^9$. Its exterior product is
+therefore primitive and has norm $D(L)$. The Hodge star permutes
+exterior coordinates up to signs and takes this product to a primitive
+generator of the exterior line of $L^\perp$, proving the claim.
+
+For $2\le d\le7$ choose a basis $v_1,\ldots,v_d$ of each such lattice
+with $\prod_j |v_j|\le 2^{d(d-1)/2}D(L)$. To see existence, project
+along a shortest nonzero vector $v_1$. It is primitive, so the
+projection is a lattice of covolume $D(L)/|v_1|$. Lift a basis of
+the projection with components along $v_1$ of length at most
+$|v_1|/2$. Each lift has length at least $|v_1|$ and hence at most
+twice its projected length. Together with $v_1$ these lifts form a
+basis, giving the bound by induction. Since the basis determines $L$,
+\[
+ \sum_{L\in\mathcal H_d}D(L)^{-10}
+ \le 2^{210}\left(\sum_{0\ne v\in\Z^9}|v|^{-10}\right)^d
+ <2^{364}.
+\]
+Indeed $2^j\le |v|<2^{j+1}$ contains at most $5^9\,2^{9j}$ vectors
+for $j\ge0$, so the inner sum is at most $2\cdot5^9<2^{22}$.
+
+Let $T_L(B)$ count ordered ten-tuples of distinct lines of height
+at most $B$ spanning $L$. If such a tuple exists, rounding in a
+basis of the span drawn from its representatives shows that every
+point of the span is within $dB/2$ of the lattice. The nearest-point
+cells about lattice points of norm at most $B$ have volume $D(L)$
+each, disjoint interiors, and union inside the ball of radius
+$(1+d/2)B$. Since $\omega_d\le2^d$ and $(d+2)^d<2^{23}$, we obtain
+\[
+ T_L(B)\le (2^{23}B^d/D(L))^{10},\qquad
+ \sum_{L\in\mathcal H_d}T_L(B)<2^{594}B^{10d}.
+\]
+For ranks $a,b\ge2$ with $a+b\le9$, dropping perpendicularity
+between the spans bounds their contribution by $2^{1188}B^{10(a+b)}$.
+There are at most $36$ rank pairs, giving the asserted bound since
+$36\cdot2^{1188}<2^{1200}<10^{400}$. Ranks summing to less than
+nine contribute only $O(B^{80})$.
+
+For fixed $L$, let $N_L(R)$ count nonzero lattice vectors of length
+at most $R$. Tiling by a bounded fundamental parallelepiped gives
+$N_L(R)\sim\omega_d R^d/D(L)$ and $N_L(R)\ll_L R^d$ for all $R>0$.
+By M\"obius inversion the number of lines before imposing the span
+condition is $\frac12\sum_{j\ge1}\mu(j)N_L(B/j)\sim c_d B^d/D(L)$,
+by dominated convergence using $\sum j^{-d}<\infty$. Repeated entries
+or deficient span cost $O_L(B^{10d-1})$ tuples. Indeed, after fixing
+nine entries, a repeated tenth has at most nine choices. In a deficient
+tuple some entry lies in the span of the others, of dimension at most
+$d-1$, with at most $(2B+1)^{d-1}$ choices by packing balls of radius
+$1/2$ about the integral representatives.
+
+Thus $T_L(B)/B^{10d}\to(c_d/D(L))^{10}$. For rank sum nine the
+spans are $L,L^\perp$, and they share no real line. Summing
+$T_L(B)T_{L^\perp}(B)/B^{90}$ now gives the stated limit by dominated
+convergence, using the summable majorant $2^{460}D(L)^{-20}$.
+Coordinate subspaces already give positive terms.
+\end{proof}

@@ -1,0 +1,329 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=0.94in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164967}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A finite counterexample to Borsuk's conjecture in dimension 44},pdfauthor={Alexander Kolpakov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\bfins}{b_{\mathrm{fin}}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\mathbf 1}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ball}{\mathcal B}
+\raggedbottom
+\title{\bfseries A finite counterexample to Borsuk's conjecture\\ in dimension 44}
+\author{Alexander Kolpakov}
+\date{Revised draft, 28 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+We count rational configurations of $m=10^{16\,000\,000}$ points in
+dimension $44$ that require at least $46$ pieces of strictly smaller
+diameter. Their diameter graphs contain no $K_{10,10}$. In an explicit
+finite family of rational lines of height at most $10^{4\,000\,000}$,
+more than a fraction $1-10^{-1000}$ of the ordered samples of $m$
+distinct lines have both properties after taking rank-one projectors.
+The dimension of an explicit quotient of a polynomial ring over
+$\Q$ counts the unordered configurations. We prove the estimate using sixteen successive truncations,
+a Fourier count of perpendicular pairs and a bound for rational points
+on a bipartite incidence variety. More generally, in every order $n\ge7$
+the infimum of the independence ratios of finite orthogonality graphs
+on rational lines equals the measurable spherical independence ratio.
+Lean~4 verifies the existence bound of $d+2$ pieces for all $d\ge44$.
+For the quantitative count, Lean verifies the finite deduction from the sieve and counting estimates proved here.
+\end{abstract}
+
+\section{The rational point count}\label{intro}
+
+How many points suffice for a finite counterexample in dimension 44,
+and how many configurations realize the obstruction? The first version
+\cite{first} proved existence by a limiting argument. We now give a
+finite family and count its successful configurations.
+
+Let $Y$ be the eight-dimensional variety of rank-one orthogonal
+projectors over $\Q$,
+\[
+ Y=\{P\in\operatorname{Mat}_9:P=P^{\mathsf T},\ P^2=P,\ \operatorname{tr}P=1\}.
+\]
+For $(P_1,\ldots,P_m)\in Y^m$ write $d_{ij}=\operatorname{tr}(P_i P_j)$.
+Define the locally closed subvariety $\mathcal U_{m,k}\subseteq Y^m$ by
+\begin{align}
+ &\prod_{i<j}(1-d_{ij})\ne0,\label{distinct}\\
+ &\prod_{\{i,j\}\subset S}d_{ij}=0
+      && (S\subseteq [m],\ |S|=k),\label{indep}\\
+ &\sum_{i\in S,\ j\in T}d_{ij}\ne0
+      && (|S|=|T|=10,\ S\cap T=\varnothing).\label{nobip}
+\end{align}
+Here $S,T\subseteq[m]$ and the product in \eqref{indep} is over unordered
+pairs of distinct indices. Set
+\[
+ N=10^{4\,000\,000},\qquad m=10^{16\,000\,000},\qquad k=\lceil m/45\rceil .
+\]
+For the set $\mathcal A$ of primitive vectors of length at most $N$
+specified in Section~\ref{sieve}, let
+$\mathcal P=\{P_x=xx^{\mathsf T}/(x\cdot x):x\in\mathcal A\}$.
+Write $n=|\mathcal P|$ and $(n)_m=n(n-1)\cdots(n-m+1)$.
+
+\begin{theorem}[Rational point count]\label{config}
+We have $10^{35\,500\,000}<n<10^{36\,000\,000}$ and
+\[
+ \boxed{\quad
+ (1-10^{-1000})(n)_m
+ < \#\big(\mathcal U_{m,k}(\Q)\cap\mathcal P^m\big)
+ \le (n)_m .\quad}
+\]
+Every counted point gives a set of $m$ rational points in dimension
+44 requiring at least 46 parts of smaller diameter and having no
+$K_{10,10}$ in its diameter graph. The full set $\mathcal P$ already
+requires at least 46 parts.
+\end{theorem}
+
+\paragraph{Rational lines.}
+The image line recovers $[x]$ from $P_x$. Indeed an idempotent of
+trace one has rank one, and symmetry makes its image perpendicular
+to its kernel. Thus $[x]\mapsto P_x$ identifies $Y$ with the complement
+of $Q(x)=x\cdot x=0$ in $\mathbb P^8$, proving rationality and the
+dimension assertion. Every rational line lies in this open set.
+Its height is the length of a primitive integer representative.
+The sieve selects at most one representative of each line.
+
+On rational points $d_{ij}=(x_i\cdot x_j)^2/(Q(x_i)Q(x_j))$ lies
+in $[0,1]$. The open conditions may be replaced by the single equation
+$uD_*=1$ with $D_*$ the product of the quantities required to be
+nonzero. The extra variable is then unique, so this does not change
+the count. We need no rational parametrization of $\mathcal U_{m,k}$.
+
+\paragraph{From configurations to partitions.}
+For a finite set of positive diameter, join pairs at that distance.
+A part has strictly smaller diameter exactly when it contains no
+edge. Thus the minimum number of parts equals the chromatic number
+of the diameter graph, even if a cover may overlap. Write $\bfins(d)$
+for the largest such minimum in $\R^d$. It is finite by scaling to
+diameter one and partitioning a containing unit cube into cubes of
+side less than $1/\sqrt d$.
+
+The squared Frobenius distance is $2-2d_{ij}$.
+Equation \eqref{distinct} ensures distinctness and \eqref{indep}
+forces every $k$-set to contain a pair at distance $\sqrt2$.
+Thus each part of smaller diameter has at most $k-1$ points and
+$45(k-1)<m$. Nonnegativity makes \eqref{nobip} exactly the required
+exclusion. To obtain rational coordinates translate by $-I_9/9$,
+reflect the diagonal in the hyperplane normal to $(-2,1,\ldots,1)$
+and drop its now zero first entry. Replace consecutive pairs
+$(a,b)$ of strict upper triangular entries by $(a+b,a-b)$.
+The reflection takes the all-ones vector to $3e_1$, and
+$(a+b)^2+(a-b)^2=2(a^2+b^2)$. These $8+36=44$ rational coordinates
+therefore preserve all distances.
+
+\paragraph{A finite algebra for the count.}
+There is a second description which eliminates the ordering.
+Index variables $z_i$ by the $n$ points of $\mathcal P$, put
+$z_S=\prod_{i\in S}z_i$, and write $S\perp T$ for all cross inner
+products vanishing. Define
+\[
+ A_k(z)=\sum_{\substack{|S|=k\\\text{no perpendicular pair in }S}}z_S,
+ \qquad
+ B_{10}(z)=\sum_{\substack{|S|=|T|=10\\ S\perp T}}z_Sz_T .
+\]
+In the second sum disjointness is automatic. Then the count in the
+box equals $m!\dim_\Q \mathcal R$, where
+\[
+ \mathcal R=\Q[z_1,\ldots,z_n]\Big/
+  \Big(z_i^2-z_i\ (1\le i\le n),\ \sum_i z_i-m,\ A_k,\ B_{10}\Big).
+\]
+Indeed the Boolean quotient splits as a product of copies of $\Q$
+indexed by subsets. The other equations keep precisely the factors
+indexed by valid subsets, since sums of nonnegative integers vanish
+only termwise. Before imposing the last two equations the trace of
+multiplication by $z_S$ on the size-$m$ layer is
+$\binom{n-|S|}{m-|S|}$, taken as zero if $|S|>m$.
+Thus the dimension can alternatively be computed as the trace of
+the product of $1-z_F$ over all forbidden supports $F$. Each factor
+is an idempotent. This provides an exact finite calculation for small
+instances. For example, take the sixteen lines of squared height at most
+two supported in the first four coordinates. Choose six lines, require
+a perpendicular pair in each triple, and exclude $K_{2,2}$. The
+algebra has dimension 108, giving 77,760 ordered points.
+The script \texttt{pointvariety44.py} checks the trace against
+direct enumeration of all $\binom{16}{6}=8008$ subsets.
+
+The bipartite test has a shorter description. The spans of two
+perpendicular families have dimensions summing to at most nine.
+One therefore has dimension at most four. Enumerate subspaces $L$
+spanned by at most four input lines and test whether both $L$ and
+$L^\perp$ contain ten selected lines. This gives exactly the same
+forbidden locus on Boolean points. The related variety of the two
+families, allowing repeated lines, has eight rational components.
+Section~\ref{sec:bipartite} counts its rational points with distinct entries.
+
+Theorem~\ref{size} below gives a complementary lower bound.
+Any proof using independent weight below $1/45$ on real lines
+in nine-space requires more than $62$ trillion distinct lines.
+This restriction concerns the certificate used in \eqref{indep}.
+It does not bound the size needed for a proof by ordinary coloring.
+
+\paragraph{Why finiteness matters.}
+Kalai \cite[Problem 2.2]{K} asked whether finite and unrestricted
+Borsuk numbers coincide. On an infinite set, a piece can have full
+diameter even if no two of its points realize that distance.
+For example, the nine-dimensional counterexample of OpenAI \cite{O}
+uses the space of all lines in $\R^4$ with perpendicular pairs as
+diameter pairs. For any \emph{finite} selection the graph of pairs
+at that original diameter is eight-colorable. Choose coordinates in
+which no representative has a zero entry, possible since each forbidden
+condition excludes a null set of rotations. Orient each vector to have
+positive first coordinate and color by the signs of the other three.
+Within one color the dot product is positive. Each color class thus
+has diameter strictly below that of the full example.
+
+Grinsztajn \cite{G} gives a finite example with $321$ points in
+dimension $63$. In dimension $44$, Glazyrin \cite{Gl} obtains a lower
+bound of $52$ for the unrestricted problem and discusses the obstacle
+to passing to finite sets. We use real lines in $\R^9$ and show that
+a finite selection retains enough \emph{exact} diameter pairs.
+
+\paragraph{Two routes to dimension 44.}
+The transfer argument in Sections~\ref{sec:transfer}--\ref{sec:finish}
+works in every order $n\ge7$ and yields the following result.
+\begin{theorem}\label{main}
+For every integer $k\ge0$ there is a finite set $S\subset\R^{44+k}$
+of diameter $\sqrt2$ that cannot be covered by $45+k$ subsets of
+strictly smaller diameter. In particular,
+\[
+                   \bfins(d)\ge d+2\qquad(d\ge44).
+\]
+\end{theorem}
+
+The Lean theorems
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe/FiniteBorsuk/Finite44.lean#L62-L77}{\texttt{finite\_dim\_44} and \texttt{finite\_borsuk}}
+give the case $k=0$ and the general statement, respectively.
+
+For the stronger statement of Theorem~\ref{config} we work directly
+at one finite height. Section~\ref{sieve} shows that
+any sufficiently large subset of the sieve has many perpendicular
+pairs. Section~\ref{sec:bipartite} bounds the number of complete
+bipartite configurations. Section~\ref{sample} combines these
+estimates by counting the samples that violate \eqref{indep}
+or \eqref{nobip}. The finite calculation uses the same congruence
+charts, Fourier estimates and double-cap bound as the transfer proof.
+It requires no rate of convergence for its two weak limits.
+
+\input{transfer}
+\input{height}
+\input{bipartite}
+\input{selection}
+\input{weighted}
+\input{consequences}
+
+\section*{Scope of the formal verification}
+The \href{https://github.com/sashakolpakov/borsuk-finite/tree/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe}{Lean~4 proof at revision \texttt{ec2e202}}
+establishes Theorem~\ref{main} without additional hypotheses.
+It treats the list version of \eqref{goal} at $n=9$ to the precision
+needed for the strict $1/45$ comparison. The files
+\texttt{RealRiemann}, \texttt{RealMajor} and \texttt{RealMoment}
+handle the grid limit, domination and incidence identity.
+The real cap inequality there uses the adapted LeanShadow proof
+\cite{double}. Appendix~\ref{sec:cap-proof} gives a separate proof.
+
+For Theorem~\ref{config} the library \texttt{PointCount} verifies the
+finite counting argument with explicit hypotheses. Its theorem
+\texttt{rational\_count} takes a list of distinct vertices, the lower
+bound on $n$, the upper bound on $m$, a bound of $10^{400}N^{90}$ on
+forbidden bipartite supports, and record events covering the samples
+with an independent $k$-set. It assumes that the total number of
+incidences with these events is at most $10^{-2000}\binom nm$.
+Lean derives the bipartite loss by counting subsets containing a
+prescribed support and proves the strict lower bound and upper bound
+in the box. It also verifies the Boolean trace in the point basis,
+the $m!$ factor and the deterministic selection principle.
+
+The theorem \texttt{tuple\_geometry} requires only a counted tuple of
+positive length from nonzero representatives of distinct lines.
+It verifies the distance and coloring conclusions and the exclusion of
+$K_{10,10}$ after clearing denominators. The three polynomial tests
+\eqref{distinct}--\eqref{nobip} are also checked in this form.
+The sixteen-step argument in \texttt{Truncation.good\_scale} assumes the
+initial, final and local integral estimates and an error bound.
+
+The derivation of the counting hypotheses from the height sieve,
+the full-ball estimate and the record construction remain in the
+paper. So do the identification with the polynomial quotient, the
+weighted lower bound, the general transfer and the coloring corollaries.
+The exact computations check numerical inequalities, residue data and
+small examples.
+
+\paragraph{Versions and contributions.}
+This draft extends the real transfer paper \cite{first} by adding
+the point count, size bounds and the analysis of bipartite incidences.
+Alexander Kolpakov directed the investigation. OpenAI Codex assisted
+with proof discovery, checking, formalization and drafting.
+The \href{https://github.com/sashakolpakov/borsuk-finite}{companion repository}
+separates manuscripts, research notes and verification code.
+
+\clearpage
+\appendix
+\input{cap-proof}
+
+\small
+\begin{thebibliography}{99}
+\bibitem{A} A. Akhiiarov, M. Koshelev, A. Kupavskii and A. Raigorodskii.
+\href{https://arxiv.org/abs/2610.39460v3}{A polynomial method over
+formal power series}. Preprint (2026).
+\bibitem{D} J. Davies.
+\href{https://arxiv.org/abs/2610.12301}{Measurable obstructions for
+unmeasurable colourings}. Preprint (2026).
+\bibitem{Gl} A. Glazyrin.
+\href{https://arxiv.org/abs/2612.36563}{Lower bounds for Borsuk numbers
+from complex and quaternionic projective caps}. Preprint (2026).
+\bibitem{G} M. Grinsztajn.
+\href{https://github.com/maaxgrin/borsuk-63-counterexample}{A
+63-dimensional counterexample to Borsuk's conjecture}. Proof note (2026).
+\bibitem{double} A. Ibiapina, C. A. Gomes, A. Pio, S. Belo and E. Ferreira.
+\href{https://arxiv.org/abs/2610.27523}{An orthogonality inequality
+in $\mathbb{RP}^{n-1}$ and the double-cap conjecture}. Preprint (2026).
+See also the authors' \href{https://github.com/allenibiapina/LeanShadow}
+{Lean formalization of the cap theorem}.
+\bibitem{K} G. Kalai.
+\href{https://arxiv.org/abs/1505.04952}{Some old and new problems in
+combinatorial geometry I: Around Borsuk's problem}. Preprint (2015).
+\bibitem{first} A. Kolpakov.
+\href{https://hexagonmath.org/pdf/2612.08623v1}{A finite counterexample to
+Borsuk's conjecture in dimension 44}. Hexagon 2612.08623v1 (26 December 2026).
+\bibitem{bicnotes} \emph{Complete bipartite configurations on rational
+lines in nine-space}. Companion note, \texttt{notes/bicliques44.pdf}
+(28 December 2026).
+\bibitem{shadow} M. Nowicki and Artificial Hyperintelligence Eve.
+\href{https://doi.org/10.5281/zenodo.25199613}{Sharp higher-rank Radon
+transform inequalities, a proposed resolution of Rubin's conjectures
+2.4 and 4.2, complete extremizer classification, and exact Grassmannian
+shadow bounds over real, complex and quaternionic spaces}, version 1.0 (2026), Corollary 12.
+\bibitem{O} OpenAI.
+\href{https://github.com/openai/math/blob/main/lean/docs/156.md}
+{A nine-dimensional counterexample to Borsuk's covering assertion}.
+Preprint (2026).
+\bibitem{P} S. Pokutta.
+\href{https://lemmata.iol.berlin/html/2612.00022}{Unit-distance
+colorings of Euclidean space and its spheres}. Preprint (2026).
+\end{thebibliography}
+\end{document}

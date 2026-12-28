@@ -1,0 +1,236 @@
+\section{The projective cap bound}\label{sec:cap-proof}
+
+We include the rank-one case of the shadow argument of Nowicki and
+Eve \cite[Theorem 10 and Corollary 12, pp.~17--21]{shadow}, adapted
+to two families of lines by taking the orthogonal complement in the
+second variable. Their proof builds on the projective variations
+of Ibiapina, Gomes, Pio, Belo and Ferreira \cite{double}.
+In rank one the compactness needed in this argument follows from
+an explicit two-step kernel. We give the details to isolate the
+geometric input from the higher-rank results.
+
+Let $\mathbb F=\mathbb R,\mathbb C$ or $\mathbb H$ have real
+dimension $m$, and let $n\ge3$. On the right lines in $\mathbb F^n$
+let $\sigma$ be the invariant probability induced by the unit sphere.
+Write $x$ for a unit representative of the line $[x]$, $x^*$ for
+conjugate transpose, and $P_x=xx^*$. For a fixed unit vector $e$,
+the random variable $r=|e^*x|^2$ has density
+\[
+ f(r)=c\,r^{m/2-1}(1-r)^{m(n-1)/2-1},\qquad 0<r<1,
+ \qquad B(s)=\int_s^1 f(r)\,dr .
+\]
+Indeed one may take $e$ to be the first coordinate vector and
+normalize a vector of independent real standard Gaussians. The
+first $m$ squares and the remaining $m(n-1)$ squares have independent
+gamma sums with the same scale, giving the stated beta density.
+Define
+\[
+ h(a)=1-B(1-B^{-1}(a)),\qquad 0\le a\le1 .
+\]
+This is a continuous increasing function with endpoints zero and
+one, smooth with positive derivative on the open interval.
+
+\begin{theorem}[Rank-one cap bound]\label{thm:rank-one-cap}
+Let $A,D$ be measurable families of lines. Suppose a uniform
+orthogonal pair lies in $A\times D$ with probability zero. Then
+\[
+ h(\sigma(A))+\sigma(D)\le1 .
+\]
+In particular, a measurable family containing no orthogonal pair
+has probability at most $B(1/2)$. Equality in this last bound
+forces agreement up to a null set with an open cap
+$\{[x]: |e^*x|^2>1/2\}$.
+\end{theorem}
+
+\begin{proof}
+A uniform orthogonal pair is sampled by choosing the first line
+uniformly, then the second uniformly inside its perpendicular space.
+Its law is symmetric by invariance. Let $R$ be the self-adjoint
+averaging operator on $L^2(\sigma)$ defined by this second choice.
+
+\paragraph{Existence of maximizing pairs.}
+The operator $R$ is compact. In two steps from $[x]$, choose
+$[y]\perp[x]$ and then $[z]\perp[y]$. Since $x\in y^\perp$,
+$|x^*z|^2$ has the beta law with parameters $m/2,m(n-2)/2$.
+The stabilizer of $[x]$ is transitive on each level of this
+quantity, as follows by choosing the phase of $z$ and rotating
+its component in $x^\perp$. Comparing with the density $f$ shows
+that $R^2$ has kernel
+\[
+ c'\bigl(1-|x^*z|^2\bigr)^{-m/2}
+\]
+relative to $\sigma$. Its truncations are bounded kernels, hence
+compact operators. The discarded nonnegative symmetric kernel has
+constant row integral tending to zero by integrability, so its
+operator norm tends to zero by Cauchy--Schwarz. Thus $R^2$ is
+compact and so is $R$, since
+$\|Rg\|_2^2=\langle g,R^2g\rangle$.
+
+For any continuous increasing $H:[0,1]\to[0,1]$ with endpoints
+zero and one, maximize $H(\sigma(A))+\sigma(D)$ under the stated
+zero-incidence constraint. Allow functions $0\le u,v\le1$ in place
+of indicators, with $\langle u,Rv\rangle=0$ and with the two
+integrals as arguments of the objective. This relaxation attains
+its maximum by weak compactness in $L^2$ and compactness of $R$,
+which preserves the constraint under simultaneous weak limits.
+The sets $\{u>0\}$ and $\{v>0\}$ still have zero incidence because
+the integrand on orthogonal pairs is nonnegative, and their masses
+can only increase. Thus a maximizing pair of sets exists.
+
+\paragraph{Matrix derivatives.}
+Use the real inner product $\langle U,V\rangle=\operatorname{Re}
+\operatorname{tr}(UV)$ on the space $\mathcal S$ of traceless
+Hermitian matrices. Hermitian matrices diagonalize in an orthonormal
+basis over each field. Indeed, as real self-adjoint maps their
+eigenspaces are invariant under right scalar multiplication, and
+one can take orthonormal bases over $\mathbb F$ in those eigenspaces.
+For a measurable family $A$ put
+\[
+ F_A(Z)=\sigma(e^Z A)=\int_A\|e^Zx\|^{-mn}\,d\sigma([x]),
+ \qquad Z\in\mathcal S .
+\]
+Here $e^Z$ acts on lines. To get the identity, take the cone of $A$
+inside the unit ball after applying $e^Z$, pull it back and integrate
+in polar coordinates. The real determinant of $e^Z$ is one.
+This formula is real analytic in $Z$, since the squared norm is
+positive uniformly in $x$ near any fixed real $Z$ and the power
+series for the negative power converges locally uniformly.
+
+Write $G_A,Q_A$ for the gradient and Hessian of $F_A$ at zero.
+Differentiating gives
+\[
+ \begin{split}
+ g_x&=m(I-nP_x),\qquad G_A=\int_A g_x\,d\sigma,\\
+ Q_A[T,T]&=\int_A\left(\langle g_x,T\rangle^2
+    -2mn\|(I-P_x)Tx\|^2\right)d\sigma .
+ \end{split}
+\]
+Indeed $\|e^{tT}x\|^2=x^*e^{2tT}x$, and the second derivative
+of its logarithm at zero is $4(\|Tx\|^2-(x^*Tx)^2)$.
+
+Identify symmetric bilinear forms on $\mathcal S$ with symmetric
+tensors via the inner product. Let $\Psi$ be the linear map from
+these tensors to Hermitian matrices specified by
+$\Psi(T\otimes T)=T^2$, using the symmetrized product
+$(TU+UT)/2$ for mixed terms. It takes positive semidefinite
+forms to positive semidefinite matrices by spectral decomposition.
+We have
+\begin{equation}\label{eq:cap-contraction}
+ \Psi(Q_A)=-\frac{m(n-2)}2\,G_A .
+\end{equation}
+Indeed, take $x$ to be the first basis vector. An orthonormal basis
+of the Hermitian off-diagonal block touching its row and column
+consists of matrices with one entry $\gamma/\sqrt2$ below the
+first diagonal entry and its conjugate in the transposed position,
+where $\gamma$ ranges over the standard real basis of $\mathbb F$.
+The sum of the squares of these matrices is
+$m(I+(n-2)P_x)/2$. The negative term of the Hessian integrand
+is $-mn$ times the squared norm of the projection onto this block.
+Subtracting $mn$ times that sum from $g_x^2$ gives
+$-m(n-2)g_x/2$ as claimed.
+
+\paragraph{Variations and the zero-gradient case.}
+Suppose a maximizing pair has masses $a=\sigma(A)$ and $b=\sigma(D)$
+strictly between zero and one, with $H$ smooth near $a$ and
+$H'(a)>0$. The pair $(e^ZA,e^{-Z}D)$ still has zero incidence.
+The action is a smooth diffeomorphism of the manifold of ordered
+orthogonal lines, which preserves null sets for its smooth invariant
+measure. Equivalently, in local charts one may first choose a line
+and then a line in its orthogonal complement using smooth local
+orthonormal frames. The law has smooth positive density there.
+Maximality at zero gives
+\[
+ G_D=H'(a)G_A,\qquad
+ H''(a)G_A^2-m(n-2)H'(a)G_A\preceq0 ,
+\]
+by applying \eqref{eq:cap-contraction} to the nonpositive Hessian of
+$H(F_A(Z))+F_D(-Z)$.
+
+We show $G_A\ne0$. Otherwise let $j\ge2$ be the first nonconstant
+Taylor degree of $F_A$ at zero. Such a degree exists. At a density
+point $[e]$ of $A$, contract the line of $e$ by $\epsilon$ and fix
+$e^\perp$, then multiply the map by a positive scalar to make
+its real determinant one. This gives a map $e^Z$ whose inverse
+acts as $w\mapsto\epsilon w$ in the chart $[e+w]$, $w\perp e$,
+of full measure. Thus $F_A(Z)$ tends to one. Indeed, on each bounded
+set in the chart the smooth density is bounded, and the fraction
+missing $A$ after contraction tends to zero by the density-point
+property. The probability of the complement of large bounded sets
+is arbitrarily small. Hence $F_A$ is nonconstant.
+
+Put
+\[
+ U(Z)=H'(a)(F_A(Z)-a)+F_D(-Z)-b .
+\]
+Taylor expansion of $H$ and maximality give $U(Z)\le O(\|Z\|^{2j})$.
+The average of $U$ over each unitary conjugacy orbit of $Z$ is
+zero. In fact, averaging $\|e^Zx\|^{-mn}$ over uniform $[x]$
+gives one by the volume formula, and likewise for $-Z$.
+Consequently every Taylor term of $U$ of degree below $2j$ vanishes.
+Otherwise the first nonzero such homogeneous term is nonpositive
+everywhere by the displayed upper bound and has zero average on
+each orbit, a contradiction.
+
+For small $Y,Z$ set
+\[
+ T(Y,Z)=\tfrac12\log(e^Ze^{2Y}e^Z).
+\]
+This is analytic and traceless Hermitian by positivity and real
+determinant one. Polar decomposition writes $e^Ye^Z=K e^{T(Y,Z)}$
+with $K$ unitary. Its inverse adjoint is $e^{-Y}e^{-Z}=K e^{-T(Y,Z)}$.
+Thus, writing $A_Z=e^Z A$, $D_Z=e^{-Z}D$, we have
+\[
+ U(T(Y,Z))=H'(a)(F_{A_Z}(Y)-a)+F_{D_Z}(-Y)-b .
+\]
+At $Y=0$ its first and second $Y$ derivatives are respectively
+$O(\|Z\|^{2j-1})$ and $O(\|Z\|^{2j-2})$, since $T(0,Z)=Z$.
+Taking the gradient and applying \eqref{eq:cap-contraction} to the
+Hessian gives
+\[
+ H'(a)G_{A_Z}-G_{D_Z}=O(\|Z\|^{2j-1}),\qquad
+ H'(a)G_{A_Z}+G_{D_Z}=O(\|Z\|^{2j-2}).
+\]
+It follows that $G_{A_Z}=O(\|Z\|^{2j-2})$. The $Y$ derivative of
+$T$ at $(0,Z)$ is invertible with bounded inverse near $Z=0$
+because it is the identity at the origin. Since
+$F_{A_Z}(Y)=F_A(T(Y,Z))$, this gives
+$\nabla F_A(Z)=O(\|Z\|^{2j-2})$, contradicting the nonzero
+Taylor term of degree $j-1$ in this gradient.
+
+\paragraph{Comparison with the beta tail.}
+The nonzero traceless matrix $G_A$ has a negative eigenvalue
+$-\gamma$, with unit eigenvector $e$. Put $s=B^{-1}(a)$.
+The integral of $m(nr-1)$, where $r=|e^*x|^2$, over a set of
+mass $a$ is largest on the upper tail. Hence
+\[
+ \gamma=\int_A m(nr-1)\,d\sigma
+ \le\int_s^1 m(nr-1)f(r)\,dr
+ =2s(1-s)f(s)=:\gamma_* .
+\]
+The last identity follows by differentiation, and equality forces
+the upper tail up to null sets since the law has no atoms.
+The second variation on $e$ now gives
+\[
+ \frac{H''(a)}{H'(a)}
+ \le-\frac{m(n-2)}{\gamma}
+ \le-\frac{m(n-2)}{\gamma_*}
+ =\frac{h''(a)}{h'(a)} .
+\]
+For the last identity use
+$h'(a)=f(1-s)/f(s)=(s/(1-s))^{m(n-2)/2}$.
+
+If the asserted inequality failed, let
+\[
+ H_\epsilon(x)=
+ \frac{\int_0^x e^{\epsilon t}h'(t)\,dt}
+      {\int_0^1 e^{\epsilon t}h'(t)\,dt}.
+\]
+For small $\epsilon>0$ the violation persists by uniform convergence
+to $h$. The maximum then exceeds one, hence has both masses in
+$(0,1)$ by the uniform marginals. Yet
+$H_\epsilon''/H_\epsilon'=h''/h'+\epsilon$ contradicts the preceding
+comparison. This proves the inequality. For $D=A$ it becomes
+$B(s)\le B(1-s)$, or $s\ge1/2$. At equality the pair is a maximizing
+pair with $H=h$, and equality throughout the comparison forces
+agreement with a cap as claimed.
+\end{proof}

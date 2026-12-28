@@ -1,0 +1,114 @@
+\section{Selecting and counting the configurations}\label{sample}
+
+Write $G$ for the orthogonality graph on $\mathcal A$ and
+$\theta=1/45-10^{-7}$. We first deduce from Lemma~\ref{edge} that
+every $A$ of size at least $\theta n$ contains at least
+\begin{equation}\label{dense}
+ 10^{-31}\rho^2 N^{16} R^{-5}s^8
+\end{equation}
+ordered edges for some $R,s$ in \eqref{powers}. Indeed, for each
+prefix choose a maximal $3s$-separated set of the good centers with
+partners. The $3s$-balls cover all such centers. Their total volume
+over prefixes exceeds $2\cdot10^{-7}V R^7$, so the number chosen
+is at least $10^{-12}R^7s^{-9}$. For each chosen center use one partner.
+Within a prefix the first balls of radius $1.005s$ are disjoint.
+Different prefixes give disjoint vertex sets. Thus the ordered
+counts add, giving \eqref{dense} since $\rho_R=\rho/R^7$.
+In particular, every independent subset has size below $n/45$,
+so the full set $\mathcal P$ requires at least 46 parts of smaller
+diameter. We impose the bipartite exclusion only on the samples.
+
+\paragraph{Encoding the exceptional configurations.}
+Fix an ordering of the vertices. For any independent set $I$ start
+with $C=\mathcal A$ and an empty record $F$. While $|C|\ge\theta n$,
+choose the first vertex of maximum degree in $G[C]$. If it belongs
+to $I$, record it in $F$ and remove it and its neighbors from $C$.
+Otherwise just remove it. In the end $I\subseteq C\cup F$.
+The record $F$ alone determines the final $C$ by repeating the same
+algorithm with the membership test in $F$. On every recorded step,
+at least the number in \eqref{dense} divided by $n$ vertices leave.
+Since $n\le 4\rho N^9$, \eqref{powers} gives
+\[
+ |F|\le 16\cdot10^{31} N^2\max_{i<16}(J^{5i}s_i^{-8})
+ \le 16\cdot10^{31+8\,000\,000+360\,000+7\,600\,000}
+ <10^{-20}m .
+\]
+
+We count $m$-subsets of the $n$ lines. If one contains an independent
+$k$-set, with $k=\lceil m/45\rceil$, it contains that set's record
+$F$, say of size $j$, and at least $k-j$ other vertices from its
+$C$. For each possible record the fraction containing $F$ is
+$\binom mj/\binom nj$. Among these the remaining fraction with
+at least this many vertices in $C$ is at most
+$\exp(-4\cdot10^{-16}m)$. To see this, in the remaining $m-j$ draws
+without replacement the mean success fraction is
+$p=|C|/(n-j)\le1/45-9\cdot10^{-8}$.
+The threshold exceeds $(m-j)p$ by at least $5\cdot10^{-8}m$.
+For the success count $Y$,
+\[
+ \E e^{tY}\le(1+p(e^t-1))^{m-j}\qquad(t>0).
+\]
+Expand the product over draws and use that any $l$ prescribed draws
+all succeed with probability at most $p^l$. Apply the exponential
+bound at $t=10^{-8}$ using $e^t\le1+t+t^2$.
+After summing over records the extra factor is at most
+\[
+ \sum_{j\le10^{-20}m}\binom mj\le
+ (e\cdot10^{20})^{10^{-20}m}\le \exp(5\cdot10^{-19}m).
+\]
+The first inequality follows by weighting the binomial sum with
+$(10^{-20})^j$. Hence the fraction lost to independent $k$-sets
+is below $10^{-2000}$.
+
+\paragraph{Removing the bipartite incidence locus.}
+By Lemma~\ref{bipcount}, the total number of labeled copies of
+$K_{10,10}$ on rational lines of height at most $N$ is at most
+$10^{400}N^{90}$. A given copy occurs in at most a fraction
+$(m/n)^{20}$ of the subsets under consideration. Thus the additional
+fraction lost is below
+\[
+ 10^{400}N^{90}(m/n)^{20}
+ \le 10^{400+360\,000\,000-390\,000\,000}<10^{-2000}.
+\]
+Each surviving subset has $m!$ orderings and all are rational points
+of the configuration variety. This proves the point count in
+Theorem~\ref{config}.
+
+\paragraph{Size in decimal notation.}
+Write $C$ for the count in Theorem~\ref{config}. Its normalized size $C^{1/m}$ and
+the size $n$ of the height set satisfy
+\[
+ 7.27494685888868408272862
+ <\frac{C^{1/m}}{10^{35\,732\,398}}
+ \le\frac{n}{10^{35\,732\,398}}
+ <7.27494685888868408272863 .
+\]
+Indeed $(1-10^{-40})n<C^{1/m}\le n$ follows from the count and
+$m/n<10^{-1000}$. Before trimming, the volume and primitivity errors
+in \eqref{initial} give
+\[
+ \left|\frac{n}{\rho N^9}-
+      \frac{32\pi^4}{945}\frac{511}{512}\right|
+ \le \frac{3^9}{8\cdot3000^8}+10^{-36}.
+\]
+For this comparison use only the grid boundary width $2M/N$
+and the two common-divisor bounds above. The rational certificate
+\texttt{smaller44.py} forms $J$ exactly and bounds $\pi$ by the
+32- and 33-term alternating sums in
+$16\arctan(1/5)-4\arctan(1/239)$. Substitution verifies the displayed
+interval without computing the large coordinate algebra.
+
+\paragraph{A deterministic selection rule.}
+Order the primitive representatives lexicographically. One can take the first surviving subset.
+There is also a rule using only counts of completions. List the
+exceptional events indexed by records and by labeled copies above.
+Given a partial decision on the vertices, count completions into
+each event by binomial coefficients. The record event prescribes
+$F$ and a lower bound on the number in the disjoint set $C$, and
+a copy event prescribes twenty vertices. At each step keep the
+feasible branch with smaller sum of event counts divided by the
+number of completions, preferring exclusion in a tie. This ratio
+cannot increase because the parent ratio is the weighted average of
+the two branch ratios. It starts below one and is a nonnegative
+integer at the end, hence vanishes. The rule is finite and has
+prohibitive running time.
