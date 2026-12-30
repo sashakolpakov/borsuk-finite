@@ -78,8 +78,12 @@ perpendicular good centers of equal norm in a single prefix.
 
 The [incidence measure](FiniteBorsuk/HeightIncidenceLaw.lean) has a
 [Fourier representation](FiniteBorsuk/HeightIncidenceFourier.lean).
-[HeightPrincipal](FiniteBorsuk/HeightPrincipal.lean) bounds simultaneous
-survival given the two marginal identities.
+[HeightIncidenceSlices](FiniteBorsuk/HeightIncidenceSlices.lean) verifies
+the two marginal identities used in [HeightPrincipal](FiniteBorsuk/HeightPrincipal.lean).
+[HeightSurvival](FiniteBorsuk/HeightSurvival.lean) proves the lower bound on
+the incidence integral of the cell means. [HeightFineGrid](FiniteBorsuk/HeightFineGrid.lean)
+checks these means against the hypotheses of the
+[cube smoothing theorem](FiniteBorsuk/HeightArcCubes.lean).
 [HeightArcSpace](FiniteBorsuk/HeightArcSpace.lean) proves the localized
 Fourier tail and first moment estimates in the original coordinates.
 

@@ -182,6 +182,16 @@ then puts a lower bound on the incidence mass where both means are
 at least $10^{-6}$. [HeightGate](../../verification/FiniteBorsuk/HeightGate.lean)
 checks the exact effect of thinning on each fine cell.
 
+[HeightIncidenceSlices](../../verification/FiniteBorsuk/HeightIncidenceSlices.lean)
+proves both slice identities for the restriction of the incidence
+measure to two open balls. [HeightSurvival](../../verification/FiniteBorsuk/HeightSurvival.lean)
+obtains $45\cdot 10^{-18}\lambda s^{17}$ for the projected functions.
+[HeightArcCubes](../../verification/FiniteBorsuk/HeightArcCubes.lean)
+proves the two-sided smoothing bound by averaging over the original
+nine axes. [HeightFineGrid](../../verification/FiniteBorsuk/HeightFineGrid.lean)
+identifies the cells and derives the squared norm bound
+$4\varepsilon s^9$ from [HeightEnergy](../../verification/FiniteBorsuk/HeightEnergy.lean).
+
 ## Fourier expansion of a local rectangle
 
 [HeightArcIntegral](../../verification/FiniteBorsuk/HeightArcIntegral.lean)

@@ -92,6 +92,17 @@ open FiniteBorsuk
 #print axioms Height.incidence_support
 #print axioms Height.Incidence.identity
 #print axioms Height.Incidence.projection
+#print axioms Height.incidence_fourier
+#print axioms Height.slices
+#print axioms Height.slices_fourier
+#print axioms Height.survival
+#print axioms Height.sites_size
+#print axioms Height.total_volume
+#print axioms Height.Thin.energy
+#print axioms Height.Thin.is_mean
+#print axioms Height.Thin.norm_bound
+#print axioms HeightArc.Smooth.cube_smoothing
+#print axioms RankCap.incidence_eq
 #print axioms HeightArc.Smooth.local_moment
 #print axioms HeightArc.Smooth.local_tail
 #print axioms HeightArc.Smooth.paired_weighted
