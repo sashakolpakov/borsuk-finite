@@ -29,6 +29,14 @@ open FiniteBorsuk
 #check PointCount.Weighted.Geometry.weighted_bound
 #print axioms PointCount.Weighted.Geometry.weighted_bound
 #print axioms RealSharp.System.upper
+#print axioms RealSharp.lower_bound
+#print axioms RealSharp.fractional_of_transfer
+#print axioms RealSharp.joint_limit
+#print axioms RealSharp.System.arithmetic_decay_shift
+#print axioms Height.omitted_volume
+#print axioms Height.boundary_volume
+#print axioms Height.extend_val
+#print axioms Height.avg_children
 #print axioms RealSharp.System.mesh_limit
 #print axioms RealSharp.tensor_bound
 #print axioms Augment.augment

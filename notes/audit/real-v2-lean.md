@@ -96,6 +96,29 @@ This pays for all $(n+1)^{r+1}$ possible records and leaves a total
 loss at most $10^{-2000}$. The argument can ignore the requirement
 that the sample contain the record.
 
+## Arithmetic classes and the real grid
+
+[PrefixTotals](../../verification/PointCount/PrefixTotals.lean) proves the
+exact density of permitted residues on any translated grid of side a
+positive multiple of $M$. At prefix modulus $R=J^i$ the density is
+$1/(128M^2R^7)$. The factor 128 comes from the $2^7$ parameter values
+per chart image. [PrefixKernel](../../verification/PointCount/PrefixKernel.lean)
+checks the inner-product test modulo $R^2J$ for arbitrary lifts.
+[PrefixMeans](../../verification/PointCount/PrefixMeans.lean) gives
+the exact row and column sums in a prefix and proves the common mean
+is at least $1/2$.
+
+[HeightBoundary](../../verification/FiniteBorsuk/HeightBoundary.lean)
+bounds the shell volume between $3$ and $7/2$ and bounds the volume
+within $h$ of its boundary by $500h$ for $0\le h\le 1/100$.
+[HeightCubes](../../verification/FiniteBorsuk/HeightCubes.lean)
+uses half-open cubes in nine-dimensional Euclidean space and closed
+inequalities for the eligible centers. For a cube of side $r$, the volume
+lost to the face strips is at most $18sr^8$ when $0<2s\le r$.
+[HeightError](../../verification/FiniteBorsuk/HeightError.lean) combines
+these estimates at the specified reciprocal scales, with the same
+normalization by $V$ as the paper.
+
 ## What remains
 
 The [analytic interface](../../verification/PointCount/Centers.lean)

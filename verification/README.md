@@ -142,6 +142,12 @@ This implication still requires those estimates in each dimension.
 [RealSharpMesh](FiniteBorsuk/RealSharpMesh.lean) proves the translated mesh
 limit and [RealSharpTensor](FiniteBorsuk/RealSharpTensor.lean) proves the
 bilinear integral estimate used for cancellation.
+[RealSharpAveraging](FiniteBorsuk/RealSharpAveraging.lean) proves the
+reverse inequality by random rotation, derives the fractional coloring
+identity from transfer and constructs simultaneous weak limits for the
+color classes. [RealSharpLaws](FiniteBorsuk/RealSharpLaws.lean) and
+[RealSharpDual](FiniteBorsuk/RealSharpDual.lean) provide the polar and
+arithmetic measures and the character estimate.
 
 The sharper decimal estimate, the bipartite asymptotic and the appendix’s
 separate cap proof remain outside this library. The existing dimension-44
