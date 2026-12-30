@@ -58,6 +58,19 @@ A kernel replay checks the implications with those inputs.
   distinct lines. [Shift](PointCount/Shift.lean), [Coprime](PointCount/Coprime.lean),
   [SieveLower](PointCount/SieveLower.lean) and [SieveUpper](PointCount/SieveUpper.lean)
   prove the size bounds by two modular corrections and a coprime pair.
+* [PrefixSieve](PointCount/PrefixSieve.lean) identifies the paper's
+  modular chart with the sieve predicate and characterizes collisions.
+  [PrefixTotals](PointCount/PrefixTotals.lean) proves that each chart
+  output has $2^7$ preimages modulo $M$. For $0\le i\le16$ and $R=J^i$,
+  every translated grid of side $Mt$ contains exactly
+  $(Mt)^9/(128M^2R^7)$ vectors in each prescribed prefix. This counts
+  residue classes before trimming and removal of nonprimitive vectors.
+* [PrefixKernel](PointCount/PrefixKernel.lean) identifies divisibility
+  of the inner product by $R^2 J$ with the support of the arithmetic
+  kernel for lifts with a common prefix. [PrefixMeans](PointCount/PrefixMeans.lean)
+  computes its row and column means, which coincide and are at least
+  $1/2$. The proof uses the actual null vectors checked in
+  [PrefixKernelData](PointCount/PrefixKernelData.lean).
 * [Bipartite](PointCount/Bipartite.lean) counts supports directly by
   decimal residue classes and generators of the two spans. It establishes
   the upper bound used in sampling. The asymptotic for labeled copies is

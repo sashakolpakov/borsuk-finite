@@ -1,6 +1,7 @@
 import PointCount.Centers
 import PointCount.Coordinates
 import PointCount.PointAlgebra
+import PointCount.PrefixKernel
 import PointCount.Weighted
 
 /-!

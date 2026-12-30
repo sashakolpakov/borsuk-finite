@@ -10,6 +10,88 @@ fun N D E =>
   ∃ R a,
     R ≤ Selection.pow10 72000 ∧ a ≤ Selection.pow10 950000 ∧ N ^ 16 ≤ Selection.pow10 31 * D ^ 2 * R ^ 5 * a ^ 8 * E
 PointCount.Paper.size : Selection.pow10 35500000 < PointCount.Paper.n ∧ PointCount.Paper.n < Selection.pow10 36000000
+PointCount.Paper.mem_iff_chart (x : Configuration.Vector9) :
+  x ∈ PointCount.Paper.A ↔
+    PointCount.Sieve.Primitive x ∧
+      ↑(Selection.pow10 4000000) ^ 2 ≤ 4 * Configuration.dot x x ∧
+        Configuration.dot x x ≤ ↑(Selection.pow10 4000000) ^ 2 ∧
+          ∃ b, PointCount.Prefix.Cong (↑PointCount.SieveData.M) x (PointCount.Paper.prefixChart b)
+PointCount.Paper.prefix_collision (b c : PointCount.Prefix.Param) :
+  PointCount.Prefix.Cong (↑PointCount.SieveData.M) (PointCount.Paper.prefixChart b) (PointCount.Paper.prefixChart c) ↔
+    PointCount.Prefix.Cong (↑PointCount.Paper.halfM) b c
+PointCount.Paper.prefix_lifts (a b : PointCount.Prefix.Param) :
+  PointCount.Prefix.Cong (↑PointCount.SieveData.M) (PointCount.Paper.prefixChart a) (PointCount.Paper.prefixChart b) ↔
+    ∃ d,
+      PointCount.Prefix.Cong (↑PointCount.SieveData.M) a
+          (PointCount.Prefix.plus b (↑PointCount.Paper.halfM) (PointCount.Prefix.digits d)) ∧
+        ∀ (e : Fin 7 → Fin 2),
+          PointCount.Prefix.Cong (↑PointCount.SieveData.M) a
+              (PointCount.Prefix.plus b (↑PointCount.Paper.halfM) (PointCount.Prefix.digits e)) →
+            e = d
+PointCount.Paper.sieve_prefix {i : Nat} (hi : i ≤ 16) (o : PointCount.Prefix.Param) {x : Configuration.Vector9}
+  (h : x ∈ PointCount.Paper.A) :
+  (PointCount.Prefix.box o (PointCount.SieveData.J ^ i)).length = (PointCount.SieveData.J ^ i) ^ 7 ∧
+    ∃ b₀,
+      b₀ ∈ PointCount.Prefix.box o (PointCount.SieveData.J ^ i) ∧
+        PointCount.Prefix.InPrefix PointCount.SieveData.M (PointCount.SieveData.J ^ i) PointCount.Paper.prefixChart b₀
+            x ∧
+          ∀ (c₀ : PointCount.Prefix.Vec 7),
+            c₀ ∈ PointCount.Prefix.box o (PointCount.SieveData.J ^ i) →
+              PointCount.Prefix.InPrefix PointCount.SieveData.M (PointCount.SieveData.J ^ i)
+                  PointCount.Paper.prefixChart c₀ x →
+                c₀ = b₀
+PointCount.Paper.binary_count (o b : PointCount.Prefix.Param) :
+  (PointCount.Prefix.count o PointCount.SieveData.M fun a =>
+      PointCount.Prefix.Cong (↑PointCount.SieveData.M) (PointCount.Paper.prefixChart a)
+        (PointCount.Paper.prefixChart b)) =
+    2 ^ 7
+PointCount.Paper.allowed_density (o : Configuration.Vector9) :
+  128 * PointCount.SieveData.M ^ 2 *
+      PointCount.Prefix.count o PointCount.SieveData.M
+        (PointCount.Prefix.Allowed (↑PointCount.Paper.halfM) PointCount.SieveData.u PointCount.SieveData.v) =
+    PointCount.SieveData.M ^ 9
+PointCount.Paper.prefix_grid_density {i t : Nat} (hi : i ≤ 16) (ht : 0 < t) (o : Configuration.Vector9)
+  (b₀ : PointCount.Prefix.Param) :
+  128 * PointCount.SieveData.M ^ 2 * (PointCount.SieveData.J ^ i) ^ 7 *
+      PointCount.Prefix.count o (PointCount.SieveData.M * t)
+        (PointCount.Prefix.InPrefix PointCount.SieveData.M (PointCount.SieveData.J ^ i) PointCount.Paper.prefixChart
+          b₀) =
+    (PointCount.SieveData.M * t) ^ 9
+PointCount.Paper.kernel_lower (o : PointCount.Prefix.Param) :
+  PointCount.SieveData.J ^ 7 ≤
+    2 * PointCount.SieveData.J * PointCount.Prefix.count o PointCount.SieveData.J PointCount.Paper.kernelTest
+PointCount.Paper.kernel_means {i : Nat} (hi : i ≤ 16) (o a : PointCount.Prefix.Param) :
+  have L := PointCount.Prefix.box o (PointCount.SieveData.M / PointCount.SieveData.J ^ i);
+  (List.map (fun x => PointCount.Paper.prefixKernel x a) L).sum * PointCount.SieveData.J ^ 7 =
+      PointCount.SieveData.J * PointCount.Prefix.count (fun x => 0) PointCount.SieveData.J PointCount.Paper.kernelTest *
+        L.length ∧
+    (List.map (fun x => PointCount.Paper.prefixKernel a x) L).sum * PointCount.SieveData.J ^ 7 =
+        PointCount.SieveData.J *
+            PointCount.Prefix.count (fun x => 0) PointCount.SieveData.J PointCount.Paper.kernelTest *
+          L.length ∧
+      PointCount.SieveData.J ^ 7 ≤
+        2 *
+          (PointCount.SieveData.J *
+            PointCount.Prefix.count (fun x => 0) PointCount.SieveData.J PointCount.Paper.kernelTest)
+PointCount.Paper.kernel_dot {i : Nat} {x y : Configuration.Vector9} (hi : i < 16) (o z t : PointCount.Prefix.Param)
+  (hx :
+    PointCount.Prefix.Cong (↑PointCount.SieveData.M) x
+      (PointCount.Paper.prefixChart (PointCount.Prefix.plus o (↑PointCount.SieveData.J ^ i) z)))
+  (hy :
+    PointCount.Prefix.Cong (↑PointCount.SieveData.M) y
+      (PointCount.Paper.prefixChart (PointCount.Prefix.plus o (↑PointCount.SieveData.J ^ i) t))) :
+  ↑((PointCount.SieveData.J ^ i) ^ 2 * PointCount.SieveData.J) ∣ Configuration.dot x y ↔
+    PointCount.Paper.kernelSupport z t
+PointCount.Paper.kernel_weight {i : Nat} {x y : Configuration.Vector9} (hi : i < 16) (o z t : PointCount.Prefix.Param)
+  (hx :
+    PointCount.Prefix.Cong (↑PointCount.SieveData.M) x
+      (PointCount.Paper.prefixChart (PointCount.Prefix.plus o (↑PointCount.SieveData.J ^ i) z)))
+  (hy :
+    PointCount.Prefix.Cong (↑PointCount.SieveData.M) y
+      (PointCount.Paper.prefixChart (PointCount.Prefix.plus o (↑PointCount.SieveData.J ^ i) t))) :
+  PointCount.Prefix.indicator ((PointCount.SieveData.J ^ i) ^ 2 * PointCount.SieveData.J)
+      (↑((PointCount.SieveData.J ^ i) ^ 2 * PointCount.SieveData.J) ∣ Configuration.dot x y) =
+    (PointCount.SieveData.J ^ i) ^ 2 * PointCount.Paper.prefixKernel z t
 PointCount.Paper.input_count :
   (List.map PointCount.Projector.P PointCount.Paper.A).Nodup ∧
     (List.map PointCount.Projector.P PointCount.Paper.A).length = PointCount.Paper.n
@@ -188,6 +270,17 @@ Selection.select_valid {α : Type} (xs : List α) (records copies tests : List (
   (hcopy : Selection.pow10 2000 * Selection.mass copies xs ≤ xs.length) :
   ∃ x, x ∈ xs ∧ Selection.select (records ++ copies) tests xs = some x ∧ ok x = true
 'PointCount.Paper.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.mem_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.prefix_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.prefix_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.sieve_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.binary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.allowed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.prefix_grid_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.kernel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.kernel_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.kernel_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Paper.kernel_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.input_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.algebra_count' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -215,4 +308,4 @@ Selection.select_valid {α : Type} (xs : List α) (records copies tests : List (
 'Truncation.good_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Truncation.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Selection.select_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 1341 PointCount theorem declarations.
+Axiom audit passed for 1731 PointCount theorem declarations.

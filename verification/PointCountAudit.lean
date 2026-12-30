@@ -6,6 +6,17 @@ import Lean
 #print PointCount.HeightEdges
 #print PointCount.EdgeEstimate
 #check PointCount.Paper.size
+#check PointCount.Paper.mem_iff_chart
+#check PointCount.Paper.prefix_collision
+#check PointCount.Paper.prefix_lifts
+#check PointCount.Paper.sieve_prefix
+#check PointCount.Paper.binary_count
+#check PointCount.Paper.allowed_density
+#check PointCount.Paper.prefix_grid_density
+#check PointCount.Paper.kernel_lower
+#check PointCount.Paper.kernel_means
+#check PointCount.Paper.kernel_dot
+#check PointCount.Paper.kernel_weight
 #check PointCount.Paper.input_count
 #check PointCount.Paper.upper_bound
 #check PointCount.Paper.algebra_count
@@ -36,6 +47,17 @@ import Lean
 #check Selection.select_valid
 
 #print axioms PointCount.Paper.size
+#print axioms PointCount.Paper.mem_iff_chart
+#print axioms PointCount.Paper.prefix_collision
+#print axioms PointCount.Paper.prefix_lifts
+#print axioms PointCount.Paper.sieve_prefix
+#print axioms PointCount.Paper.binary_count
+#print axioms PointCount.Paper.allowed_density
+#print axioms PointCount.Paper.prefix_grid_density
+#print axioms PointCount.Paper.kernel_lower
+#print axioms PointCount.Paper.kernel_means
+#print axioms PointCount.Paper.kernel_dot
+#print axioms PointCount.Paper.kernel_weight
 #print axioms PointCount.Paper.input_count
 #print axioms PointCount.Paper.upper_bound
 #print axioms PointCount.Paper.algebra_count
@@ -88,6 +110,12 @@ run_cmd do
       `PointCount.Density, `PointCount.Distance, `PointCount.Falling,
       `PointCount.Geometry, `PointCount.Height, `PointCount.LocalCount,
       `PointCount.Occurrences, `PointCount.Packing, `PointCount.Paper,
+      `PointCount.PrefixCount, `PointCount.PrefixTotals,
+      `PointCount.PrefixPairs, `PointCount.PrefixBezout, `PointCount.PrefixNull,
+      `PointCount.PrefixNullCount, `PointCount.PrefixSlice, `PointCount.PrefixPopulation,
+      `PointCount.PrefixLinear, `PointCount.PrefixKernelData,
+      `PointCount.PrefixMeans, `PointCount.PrefixKernel,
+      `PointCount.Prefix, `PointCount.PrefixBasis, `PointCount.PrefixSieve,
       `PointCount.PointAlgebra, `PointCount.Projector, `PointCount.Quotient,
       `PointCount.Rational, `PointCount.Records, `PointCount.Sampling,
       `PointCount.Scales, `PointCount.Selection, `PointCount.Shift,
