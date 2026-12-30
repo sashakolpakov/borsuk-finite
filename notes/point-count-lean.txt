@@ -92,6 +92,31 @@ PointCount.Paper.kernel_weight {i : Nat} {x y : Configuration.Vector9} (hi : i <
   PointCount.Prefix.indicator ((PointCount.SieveData.J ^ i) ^ 2 * PointCount.SieveData.J)
       (↑((PointCount.SieveData.J ^ i) ^ 2 * PointCount.SieveData.J) ∣ Configuration.dot x y) =
     (PointCount.SieveData.J ^ i) ^ 2 * PointCount.Paper.prefixKernel z t
+PointCount.Prefix.Split.perfect {m w g : Int} {u v : Configuration.Vector9} (h : PointCount.Prefix.Split m u v)
+  (k : PointCount.Prefix.Basis m u v w g) (x y : PointCount.Prefix.Param)
+  (he :
+    ∀ (z : PointCount.Prefix.Param),
+      m ∣
+        Configuration.dot (PointCount.Prefix.lift u v w g z) (PointCount.Prefix.lift u v w g x) -
+          Configuration.dot (PointCount.Prefix.lift u v w g z) (PointCount.Prefix.lift u v w g y)) :
+  PointCount.Prefix.Cong m x y
+PointCount.Prefix.mixed_dot {m w g : Int} {u v : Configuration.Vector9} (h : PointCount.Prefix.Split m u v)
+  (k : PointCount.Prefix.Basis m u v w g) (R : Int) (o : PointCount.Prefix.Param) (n p : Configuration.Vector9)
+  (x y b c : PointCount.Prefix.Param) :
+  m ∣
+    Configuration.dot
+        (PointCount.Prefix.diff (PointCount.Prefix.shift u v w g R o n x) (PointCount.Prefix.shift u v w g R o n y))
+        (PointCount.Prefix.diff (PointCount.Prefix.shift u v w g R o p b) (PointCount.Prefix.shift u v w g R o p c)) -
+      4 * R ^ 2 *
+        Configuration.dot (PointCount.Prefix.diff (PointCount.Prefix.lift u v w g x) (PointCount.Prefix.lift u v w g y))
+          (PointCount.Prefix.diff (PointCount.Prefix.lift u v w g b) (PointCount.Prefix.lift u v w g c))
+PointCount.Prefix.Strong.square {m w g : Int} {u v : Configuration.Vector9} (h : PointCount.Prefix.Strong m u v)
+  (k : PointCount.Prefix.Basis m u v w g) :
+  ∃ x y a b,
+    PointCount.Prefix.Cong m x u ∧
+      PointCount.Prefix.Cong m y v ∧ PointCount.Prefix.Strong (m * m) x y ∧ PointCount.Prefix.Basis (m * m) x y a b
+PointCount.Prefix.fresh_frame (a b c d m : Int) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = m - 1) :
+  ∃ x y, PointCount.Prefix.Split m x y ∧ PointCount.Prefix.Basis m x y 1 1
 PointCount.Paper.input_count :
   (List.map PointCount.Projector.P PointCount.Paper.A).Nodup ∧
     (List.map PointCount.Projector.P PointCount.Paper.A).length = PointCount.Paper.n
@@ -281,6 +306,10 @@ Selection.select_valid {α : Type} (xs : List α) (records copies tests : List (
 'PointCount.Paper.kernel_means' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.kernel_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.kernel_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Prefix.Split.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Prefix.mixed_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Prefix.Strong.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Prefix.fresh_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.input_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PointCount.Paper.algebra_count' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -308,4 +337,4 @@ Selection.select_valid {α : Type} (xs : List α) (records copies tests : List (
 'Truncation.good_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Truncation.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Selection.select_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit passed for 1731 PointCount theorem declarations.
+Axiom audit passed for 1796 PointCount theorem declarations.

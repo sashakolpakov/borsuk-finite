@@ -17,6 +17,10 @@ import Lean
 #check PointCount.Paper.kernel_means
 #check PointCount.Paper.kernel_dot
 #check PointCount.Paper.kernel_weight
+#check PointCount.Prefix.Split.perfect
+#check PointCount.Prefix.mixed_dot
+#check PointCount.Prefix.Strong.square
+#check PointCount.Prefix.fresh_frame
 #check PointCount.Paper.input_count
 #check PointCount.Paper.upper_bound
 #check PointCount.Paper.algebra_count
@@ -58,6 +62,10 @@ import Lean
 #print axioms PointCount.Paper.kernel_means
 #print axioms PointCount.Paper.kernel_dot
 #print axioms PointCount.Paper.kernel_weight
+#print axioms PointCount.Prefix.Split.perfect
+#print axioms PointCount.Prefix.mixed_dot
+#print axioms PointCount.Prefix.Strong.square
+#print axioms PointCount.Prefix.fresh_frame
 #print axioms PointCount.Paper.input_count
 #print axioms PointCount.Paper.upper_bound
 #print axioms PointCount.Paper.algebra_count
@@ -110,6 +118,7 @@ run_cmd do
       `PointCount.Density, `PointCount.Distance, `PointCount.Falling,
       `PointCount.Geometry, `PointCount.Height, `PointCount.LocalCount,
       `PointCount.Occurrences, `PointCount.Packing, `PointCount.Paper,
+      `PointCount.PrefixArcDual, `PointCount.PrefixArcLift,
       `PointCount.PrefixCount, `PointCount.PrefixTotals,
       `PointCount.PrefixPairs, `PointCount.PrefixBezout, `PointCount.PrefixNull,
       `PointCount.PrefixNullCount, `PointCount.PrefixSlice, `PointCount.PrefixPopulation,

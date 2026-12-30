@@ -1,6 +1,8 @@
 import PointCount.Centers
 import PointCount.Coordinates
 import PointCount.PointAlgebra
+import PointCount.PrefixArcDual
+import PointCount.PrefixArcLift
 import PointCount.PrefixKernel
 import PointCount.Weighted
 

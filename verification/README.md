@@ -138,7 +138,10 @@ defines the independence ratios on families of distinct rational lines.
 and [RealSharpSieve](FiniteBorsuk/RealSharpSieve.lean) controls losses when
 passing to primitive vectors. [RealSharpCombine](FiniteBorsuk/RealSharpCombine.lean)
 deduces the upper bound on the infimum from the marked transfer estimates.
-This implication still requires those estimates in each dimension.
+[RealSharpTransfer](FiniteBorsuk/RealSharpTransfer.lean) supplies the
+estimates and proves `RealSharp.finite_transfer`. For every $n\ge 7$,
+the infimum of the finite ratios equals the supremum of the spherical
+measures of measurable independent sets.
 [RealSharpMesh](FiniteBorsuk/RealSharpMesh.lean) proves the translated mesh
 limit and [RealSharpTensor](FiniteBorsuk/RealSharpTensor.lean) proves the
 bilinear integral estimate used for cancellation.
@@ -147,7 +150,10 @@ reverse inequality by random rotation, derives the fractional coloring
 identity from transfer and constructs simultaneous weak limits for the
 color classes. [RealSharpLaws](FiniteBorsuk/RealSharpLaws.lean) and
 [RealSharpDual](FiniteBorsuk/RealSharpDual.lean) provide the polar and
-arithmetic measures and the character estimate.
+arithmetic measures and the character estimate. The weak convergence
+of the grids and the bound on the major arcs are in
+[RealSharpRiemann](FiniteBorsuk/RealSharpRiemann.lean) and
+[RealSharpMajor](FiniteBorsuk/RealSharpMajor.lean).
 
 The sharper decimal estimate, the bipartite asymptotic and the appendix’s
 separate cap proof remain outside this library. The existing dimension-44

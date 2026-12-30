@@ -37,6 +37,14 @@ open FiniteBorsuk
 #print axioms Height.boundary_volume
 #print axioms Height.extend_val
 #print axioms Height.avg_children
+#print axioms HeightArc.principal_sum
+#print axioms HeightArc.integral_actual
+#print axioms HeightArc.rectangle_dissection
+#print axioms HeightArc.minor_scaled
+#print axioms HeightArc.outside_group_l2
+#print axioms RealSharp.System.riemann_proved
+#print axioms RealSharp.System.major_proved
+#print axioms RealSharp.finite_transfer
 #print axioms RealSharp.System.mesh_limit
 #print axioms RealSharp.tensor_bound
 #print axioms Augment.augment

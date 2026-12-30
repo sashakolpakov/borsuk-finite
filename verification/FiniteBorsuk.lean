@@ -9,6 +9,12 @@ import FiniteBorsuk.DoubleCap
 import FiniteBorsuk.Finite44
 import FiniteBorsuk.Finite52
 import FiniteBorsuk.GroupSlices
+import FiniteBorsuk.HeightArcBase
+import FiniteBorsuk.HeightArcCharacters
+import FiniteBorsuk.HeightArcGroup
+import FiniteBorsuk.HeightArcIntegral
+import FiniteBorsuk.HeightArcMinor
+import FiniteBorsuk.HeightArcOutside
 import FiniteBorsuk.HeightBoundary
 import FiniteBorsuk.HeightCubes
 import FiniteBorsuk.HeightDigits
@@ -286,6 +292,7 @@ import FiniteBorsuk.RealRiemann
 import FiniteBorsuk.RealRoots
 import FiniteBorsuk.RealRotation
 import FiniteBorsuk.RealSeries
+import FiniteBorsuk.RealSharpAngular
 import FiniteBorsuk.RealSharpAveraging
 import FiniteBorsuk.RealSharpCombine
 import FiniteBorsuk.RealSharpCounting
@@ -297,12 +304,15 @@ import FiniteBorsuk.RealSharpLaws
 import FiniteBorsuk.RealSharpLevels
 import FiniteBorsuk.RealSharpLines
 import FiniteBorsuk.RealSharpLists
+import FiniteBorsuk.RealSharpMajor
 import FiniteBorsuk.RealSharpMesh
 import FiniteBorsuk.RealSharpMinor
+import FiniteBorsuk.RealSharpRiemann
 import FiniteBorsuk.RealSharpSieve
 import FiniteBorsuk.RealSharpTail
 import FiniteBorsuk.RealSharpTensor
 import FiniteBorsuk.RealSharpThinning
+import FiniteBorsuk.RealSharpTransfer
 import FiniteBorsuk.RealSlices
 import FiniteBorsuk.RealWeights
 import FiniteBorsuk.SamplePair

@@ -119,6 +119,18 @@ lost to the face strips is at most $18sr^8$ when $0<2s\le r$.
 these estimates at the specified reciprocal scales, with the same
 normalization by $V$ as the paper.
 
+## Fourier expansion of a local rectangle
+
+[HeightArcIntegral](../../verification/FiniteBorsuk/HeightArcIntegral.lean)
+integrates the actual exponential sum to count ordered perpendicular pairs
+in two sublists of the sieve. It also splits the integral across disjoint
+arcs and their complement. [HeightArcCharacters](../../verification/FiniteBorsuk/HeightArcCharacters.lean)
+sums the principal characters. [HeightArcMinor](../../verification/FiniteBorsuk/HeightArcMinor.lean)
+and [HeightArcOutside](../../verification/FiniteBorsuk/HeightArcOutside.lean)
+give the scaled minor arc estimate and an operator bound on the finite
+group. The finite chart lifting identities can be replayed in the
+core library [PrefixArcLift](../../verification/PointCount/PrefixArcLift.lean).
+
 ## What remains
 
 The [analytic interface](../../verification/PointCount/Centers.lean)
