@@ -38,6 +38,12 @@ decimal approximation in the paper uses additional analytic estimates.
 
 ## The bipartite support bound
 
+[Biclique.bipcount](../../verification/FiniteBorsuk/BicliqueAsymptotic.lean)
+proves the bound $C(B)<10^{400}B^{90}$ for $B\ge1$, summability of each
+series over rational planes of dimensions 2 through 7, positivity of
+the leading coefficient and convergence of the ratio to one. The
+finite sampling argument can use the following simpler bound.
+
 [The proof](../../verification/PointCount/Bipartite.lean) works in
 the coordinate box for $N=10^b$. On each side choose independent
 integer generators from the span, in order of increasing size.
@@ -119,6 +125,18 @@ lost to the face strips is at most $18sr^8$ when $0<2s\le r$.
 these estimates at the specified reciprocal scales, with the same
 normalization by $V$ as the paper.
 
+[HeightTerminal](../../verification/FiniteBorsuk/HeightTerminal.lean)
+starts with the actual trimmed vectors at the last arithmetic level.
+Partitioning the vectors by their unique tags gives the integral of
+the field as the trimmed count times $(M/N)^9/(M/2)^7$, before division
+by $V$. [HeightTree](../../verification/FiniteBorsuk/HeightTree.lean)
+forms each preceding table from the next one by integrating on real
+cells and averaging on the children of an arithmetic prefix. The
+[one-step estimate](../../verification/FiniteBorsuk/HeightOneStep.lean)
+uses the ball and child probability law. The sixteen inequalities in
+[HeightAggregate](../../verification/FiniteBorsuk/HeightAggregate.lean)
+then give a good scale whenever the final mass is large enough.
+
 ## Fourier expansion of a local rectangle
 
 [HeightArcIntegral](../../verification/FiniteBorsuk/HeightArcIntegral.lean)
@@ -133,10 +151,11 @@ core library [PrefixArcLift](../../verification/PointCount/PrefixArcLift.lean).
 
 ## What remains
 
-The [analytic interface](../../verification/PointCount/Centers.lean)
-separates the per-cell integral estimates, the mass and covering
-estimates for good centers, and the [local arc estimates](../../verification/PointCount/LocalCount.lean).
-Lean verifies their numerical consequences. Proving those estimates
-for every large subset of this particular sieve is the missing step
-for the strict lower bound. The unconditional existence proof uses an
+[HeightIntegration](../../verification/FiniteBorsuk/HeightIntegration.lean)
+combines the cap inequality, final mass and local analytic inputs.
+It accounts for the discarded directions by polar integration and
+selects disjoint first supports using a covering bound. The strict
+lower bound for the ordered tuple count still needs the
+[local arc estimates](../../verification/PointCount/LocalCount.lean)
+on all relevant pairs of balls in the actual sieve. The unconditional existence proof uses an
 asymptotic argument, which supplies no threshold for this fixed height.

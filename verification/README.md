@@ -41,13 +41,15 @@ This is the manuscript's induced edge bound with $a=1/s$.
 [`Paper.edges_of_grid`](PointCount/Centers.lean) reduces it to estimates on
 the grid cells, partnered centers and local counts. Lean proves the
 single-step and sixteen-step inequalities, selects disjoint first
-supports, checks the powers and sums the local errors. It still needs
-the actual analytic estimates for the sieve. In particular the grid
-and trimming integrals, the spherical partner and volume estimates,
-and the Fourier and incidence bounds for the local rectangles have
-to be proved. The interfaces are [`GridEstimates`](PointCount/Centers.lean),
-[`GridStep`](PointCount/Cells.lean) and [`LocalCount.Estimates`](PointCount/LocalCount.lean).
-A kernel replay checks the implications with those inputs.
+supports, checks the powers and sums the local errors. The real-variable
+proofs in [HeightAggregate](FiniteBorsuk/HeightAggregate.lean) construct a
+good scale from a lower bound on the final mass. [HeightTerminal](FiniteBorsuk/HeightTerminal.lean)
+identifies this mass exactly for a trimmed subset. [HeightBands](FiniteBorsuk/HeightBands.lean)
+bounds the loss near the two boundary spheres. [HeightPopulation](FiniteBorsuk/HeightPopulation.lean)
+bounds the loss from common prime divisors in the actual sieve.
+The local Fourier and incidence estimates for the two lists in each
+rectangle still need to be combined to prove
+[`LocalCount.Inputs`](PointCount/LocalCount.lean).
 
 ### Details of the formal proof
 
@@ -155,8 +157,11 @@ of the grids and the bound on the major arcs are in
 [RealSharpRiemann](FiniteBorsuk/RealSharpRiemann.lean) and
 [RealSharpMajor](FiniteBorsuk/RealSharpMajor.lean).
 
-The sharper decimal estimate, the bipartite asymptotic and the appendix’s
-separate cap proof remain outside this library. The existing dimension-44
+[BicliqueAsymptotic](FiniteBorsuk/BicliqueAsymptotic.lean) proves
+`Biclique.bipcount`, the uniform upper bound for complete bipartite
+configurations and the asymptotic with positive leading coefficient.
+The separate algebraic description of the irreducible components,
+the sharper decimal estimate and the appendix’s cap proof remain open. The existing dimension-44
 existence proof includes the real cap inequality it uses.
 
 ### Reproducing the checks
