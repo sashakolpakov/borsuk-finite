@@ -1,5 +1,8 @@
 # Mathematical review and priority search
 
+The [version 3 audit](real-v3.md) covers the completed Lean formalization,
+the source comparison and the [Hexagon submission](finite44-hexagon-v3.json).
+
 The [second-version audit](real-v2.md) covers the quantitative point
 count and its Lean verification. The [later proof notes](real-v2-lean.md)
 explain the three finite arguments added after publication.

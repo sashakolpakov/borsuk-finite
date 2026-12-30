@@ -7,6 +7,11 @@
 *.fdb_latexmk
 __pycache__/
 
+# Private submission metadata and receipts
+/.publication/
+hexagon_*.local
+.hexagon.local
+
 !finite44.pdf
 !quaternionic.pdf
 !matrices.pdf

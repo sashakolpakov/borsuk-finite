@@ -57,6 +57,15 @@ run pdfLaTeX twice on that file.
 python3 -B manuscript/build.py --single > /tmp/finite44.tex
 ~~~
 
+## Version 3
+
+Hexagon received version 3 on 30 December 2026. The
+[submission record](../notes/audit/finite44-hexagon-v3.json) identifies
+the [manuscript commit](https://github.com/sashakolpakov/borsuk-finite/tree/c6ef4d6818143b56e278fed6573f9519badf2f9a)
+and the [proof commit](https://github.com/sashakolpakov/borsuk-finite/tree/0f9ddc1810f541b562eb2f837feb0f710895ee4f/verification).
+Use the export command above at the manuscript commit to reproduce the
+deposited source.
+
 ## Version 2
 
 The [publication record](../notes/audit/finite44-hexagon-v2.json) gives the

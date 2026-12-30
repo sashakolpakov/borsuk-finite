@@ -34,3 +34,13 @@ produced a 94,145-byte file with SHA-256
 The modular and single-file sources compiled without warnings. Across
 23 pages the extracted text, rendered pages at 120 dpi and destinations
 of all 130 links agreed.
+
+## Hexagon submission
+
+The [submission record](finite44-hexagon-v3.json) identifies the
+[manuscript revision](https://github.com/sashakolpakov/borsuk-finite/tree/c6ef4d6818143b56e278fed6573f9519badf2f9a).
+Hexagon received `2612.08623v3` on 30 December 2026. The source check
+returned no warnings. The final TeX pass had no warnings, and the
+server preview matched the repository PDF in text, rendering at 120 dpi
+and link destinations. The revision preserves the authorship,
+human-understanding and license declarations from version 2.
