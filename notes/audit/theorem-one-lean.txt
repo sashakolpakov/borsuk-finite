@@ -1,0 +1,52 @@
+def Selection.pow10 : ℕ → ℕ :=
+fun k => 10 ^ k
+FiniteBorsuk.Height.theorem_one :
+  (pow10 35500000 < Paper.n ∧ Paper.n < pow10 36000000) ∧
+    Paper.points.Nodup ∧
+      ((pow10 1000 - 1) * falling Paper.n (pow10 16000000) < pow10 1000 * Paper.points.length ∧
+          Paper.points.length ≤ falling Paper.n (pow10 16000000)) ∧
+        (∀ t ∈ Paper.points, ∃ s ∈ Paper.samples, t = List.map Projector.P s ∧ Paper.EuclideanSample s) ∧
+          (∃ s ∈ Paper.samples, Paper.EuclideanSample s) ∧
+            Paper.FullMetric ∧
+              ∀ (col : (Fin 44 → ℚ) → Fin 45),
+                ∃ x ∈ Paper.A,
+                  ∃ y ∈ Paper.A,
+                    coordinates x ≠ coordinates y ∧
+                      col (coordinates x) = col (coordinates y) ∧ squaredDistance (coordinates x) (coordinates y) = 2
+FiniteBorsuk.Height.selected_sample : HeightSelector.chosen ∈ Paper.samples
+def PointCount.Paper.FullMetric : Prop :=
+have S := Set.range (RationalProjector.point ∘ Paper.A.get);
+S.Finite ∧
+  (∀ x ∈ S, ∀ (i : Fin 44), ∃ q, x.ofLp i = ↑q) ∧
+    Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S
+FiniteBorsuk.Height.height_edges : HeightEdges SieveData.M (pow10 4000000) SieveData.u SieveData.v
+FiniteBorsuk.Height.full_obstruction (col : (Fin 44 → ℚ) → Fin 45) :
+  ∃ x ∈ Paper.A,
+    ∃ y ∈ Paper.A,
+      coordinates x ≠ coordinates y ∧
+        col (coordinates x) = col (coordinates y) ∧ squaredDistance (coordinates x) (coordinates y) = 2
+FiniteBorsuk.Height.decimal_count :
+  have D := ↑(pow10 35732398);
+  have c := ↑Paper.points.length ^ (↑(pow10 16000000))⁻¹;
+  7.27494685888868408272862 < c / D ∧ c / D ≤ ↑Paper.n / D ∧ ↑Paper.n / D < 7.27494685888868408272863
+'FiniteBorsuk.Height.decimal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.full_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBorsuk.finite_dim_44_exact :
+  ∃ p,
+    have S := Set.range p;
+    Function.Injective p ∧
+      S.Finite ∧
+        S.ncard = pow10 16000000 ∧
+          (∀ x ∈ S, ∀ (i : Fin 44), ∃ q, x.ofLp i = ↑q) ∧
+            Metric.diam S = √2 ∧
+              (¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S) ∧
+                ¬∃ a b, Configuration.TenEach a b ∧ ∀ i ∈ a, ∀ j ∈ b, dist (p i) (p j) = Metric.diam S
+'FiniteBorsuk.Height.local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.height_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.point_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.exact_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.selected_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.full_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.Height.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.finite_dim_44_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theorem 1, the exact Euclidean statement and the axiom audit passed.

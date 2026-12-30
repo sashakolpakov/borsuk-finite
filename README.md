@@ -17,23 +17,23 @@ $\mathbb Q^{44}$ and have no $K_{10,10}$ in their diameter graph.
 The same count equals $m!$ times the dimension of a quotient of a
 polynomial ring over $\mathbb Q$. The bound is too large for enumeration.
 
-**Lean status.** Lean proves Theorem 2 unconditionally. A separate
-[proof with rational coordinates](verification/FiniteBorsuk/Rational44.lean)
-gives a finite subset of $\mathbb Q^{44}$ of diameter $\sqrt 2$ with
-no cover by 45 sets of smaller diameter. It gives no size bound.
-[CounterexampleAudit](verification/CounterexampleAudit.lean) checks
-the statements and their axiom dependencies.
+**Lean status.** [Theorem 1](verification/FiniteBorsuk/HeightConclusions.lean)
+proves the strict count for the published sieve and the obstruction
+for the full sieve. Its Euclidean conclusion, `finite_dim_44_exact`,
+gives exactly $10^{16\,000\,000}$ rational points of diameter $\sqrt 2$
+in dimension 44. No 45 sets of smaller diameter cover them, and their
+diameter graph contains no $K_{10,10}$. The
+[statement and axiom audit](verification/TheoremOneAudit.lean)
+checks these parameters directly.
 
-For Theorem 1,
-Lean verifies the size of the published sieve, the bipartite bound,
-the sampling losses, the projector tests and the rational geometry.
-The [Euclidean conclusion](verification/FiniteBorsuk/RationalSamples.lean)
-holds for every surviving sample. The
-[weighted lower bound](verification/FiniteBorsuk/WeightedLaw.lean) in
-Section 10 is also proved. The [strict count](verification/PointCount.lean) still requires the
-[perpendicular-pair bound](verification/PointCount/Height.lean)
-for every sufficiently large subset of the sieve. The
-[verification guide](verification/README.md) spells out this hypothesis.
+[Theorem 2](verification/FiniteBorsuk/Finite44.lean) extends the obstruction
+to every dimension $d\ge44$. A separate
+[proof over rational points](verification/FiniteBorsuk/Rational44.lean)
+uses asymptotic transfer in dimension 44. The
+[weighted lower bound](verification/FiniteBorsuk/WeightedLaw.lean)
+in Section 10 applies to independence certificates on arbitrary lines.
+See the [verification guide](verification/README.md) and
+[proof notes](notes/audit/real-v2-lean.md) for the entry points.
 
 ## Repository guide
 

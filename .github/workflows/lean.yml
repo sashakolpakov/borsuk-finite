@@ -29,6 +29,8 @@ jobs:
         working-directory: verification
       - run: lake env lean -DwarningAsError=true PaperAudit.lean
         working-directory: verification
+      - run: lake env lean -DwarningAsError=true TheoremOneAudit.lean
+        working-directory: verification
       - run: lake env lean -DwarningAsError=true CounterexampleAudit.lean
         working-directory: verification
       - run: lake env leanchecker -v PointCount

@@ -9,9 +9,10 @@ import PointCount.Weighted
 /-!
 Theorem 1 of the dimension-44 manuscript. The size of the concrete
 height sieve, the exact description of the points counted, and the
-geometry of every such point are unconditional. The number of surviving
-tuples and the obstruction for the whole sieve still require the induced
-edge estimate from Section 7. See also Paper.from_integrals.
+geometry of every such point are unconditional here. The counting
+theorems take the induced edge estimate from Section 7 as input.
+FiniteBorsuk.HeightProof proves that input for the published sieve.
+FiniteBorsuk.HeightConclusions gives the unconditional conclusions.
 -/
 
 set_option autoImplicit false

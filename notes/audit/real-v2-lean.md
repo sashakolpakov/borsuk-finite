@@ -2,8 +2,10 @@
 
 [Theorem 1](https://hexagonmath.org/pdf/2612.08623v2#page=1) counts
 ordered tuples of rational projectors. The [Lean entry point](../../verification/PointCount.lean)
-uses the same tuple space and parameters. The numerical lower bound
-still requires [one induced edge estimate](../../verification/PointCount/Height.lean).
+uses the same tuple space and parameters. The [end-to-end proof](../../verification/FiniteBorsuk/HeightConclusions.lean)
+discharges the induced edge estimate on the stated arithmetic family.
+[TheoremOneAudit](../../verification/TheoremOneAudit.lean) checks the
+conclusions with all parameters explicit.
 Three finite arguments differ from the published proofs.
 
 ## The variety and the finite algebra
@@ -81,6 +83,9 @@ from the product of the nine coordinate sums.
 
 [HeightDecimalMass](../../verification/FiniteBorsuk/HeightDecimalMass.lean)
 proves the sharper comparison with the volume of the shell in Section 9.
+[HeightDecimalScale](../../verification/FiniteBorsuk/HeightDecimalScale.lean)
+cancels the powers of ten symbolically. [HeightDecimalCount](../../verification/FiniteBorsuk/HeightDecimalCount.lean)
+proves the printed 23-decimal interval for the two normalized sizes.
 [HeightPi](../../verification/FiniteBorsuk/HeightPi.lean) supplies rational
 bounds on $\pi$ using nested square roots, and
 [HeightRootCount](../../verification/FiniteBorsuk/HeightRootCount.lean)
@@ -314,13 +319,22 @@ bounds $P_e-P$ at the specified height. [HeightArcSeries](../../verification/Fin
 gives all three finite sum bounds, including the spacing by two in the
 sum over odd integers.
 
-## What remains
+## From the local count to Theorem 1
+
+[HeightOutsideTotal](../../verification/FiniteBorsuk/HeightOutsideTotal.lean)
+sums the supplementary coprime groups. [HeightRemainder](../../verification/FiniteBorsuk/HeightRemainder.lean)
+bounds the remaining groups by the order of each character after
+multiplication by $R^2$. [HeightGroupEstimate](../../verification/FiniteBorsuk/HeightGroupEstimate.lean)
+combines the real part of the principal term with the three errors
+from the arc dissection. [HeightProof](../../verification/FiniteBorsuk/HeightProof.lean)
+constructs all eleven estimates for the actual sublists in the two
+balls. The local argument applies to every qualifying pair of centers.
 
 [HeightIntegration](../../verification/FiniteBorsuk/HeightIntegration.lean)
-combines the cap inequality, final mass and local analytic inputs.
-It accounts for the discarded directions by polar integration and
-selects disjoint first supports using a covering bound. The strict
-lower bound for the ordered tuple count still needs the
-[local arc estimates](../../verification/PointCount/LocalCount.lean)
-on all relevant pairs of balls in the actual sieve. The unconditional existence proof uses an
-asymptotic argument, which supplies no threshold for this fixed height.
+accounts for discarded directions by polar integration and selects
+disjoint first supports by a covering argument. With the local estimates
+proved, [HeightReduction](../../verification/FiniteBorsuk/HeightReduction.lean)
+supplies the edge inequality for every large sublist.
+[HeightConclusions](../../verification/FiniteBorsuk/HeightConclusions.lean)
+states the count for ordered rational projector tuples, the obstruction
+on the full input, and the exact Euclidean counterexample.

@@ -26,13 +26,23 @@ lake build FiniteBorsuk.Rational44 FiniteBorsuk.Finite44
 lake env lean -DwarningAsError=true CounterexampleAudit.lean
 ~~~
 
-## Theorem 1 and the remaining hypothesis
+## Theorem 1 at the specified height
 
-**The quantitative proof is incomplete.** The [published PDF, page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20)
-describes [the proof available at submission](https://github.com/sashakolpakov/borsuk-finite/tree/4a010f11412a6c008cb9b5518a9cc72be7f47253/verification).
-The current [PointCount](PointCount.lean) library uses Lean's standard
-library and proves more. The [proof notes](../notes/audit/real-v2-lean.md) explain the alternative finite arguments. The [audit output](../notes/point-count-lean.txt)
-prints the actual statements and axioms.
+[HeightConclusions](FiniteBorsuk/HeightConclusions.lean) proves the point
+count and exhibits an injective function from $\operatorname{Fin}(10^{16\,000\,000})$
+to real Euclidean 44-space. The theorem states rationality, cardinality,
+diameter, the cover obstruction and the forbidden diameter subgraph.
+[TheoremOneAudit](TheoremOneAudit.lean) checks these statements and their
+axioms. The [audit transcript](../notes/audit/theorem-one-lean.txt)
+also contains the [normalized size interval](FiniteBorsuk/HeightDecimalCount.lean). The [published PDF, page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20)
+describes the [earlier verification at submission](https://github.com/sashakolpakov/borsuk-finite/tree/4a010f11412a6c008cb9b5518a9cc72be7f47253/verification).
+The [proof notes](../notes/audit/real-v2-lean.md) explain the alternative
+arguments used in the current development.
+
+~~~sh
+lake build FiniteBorsuk.HeightConclusions
+lake env lean -DwarningAsError=true TheoremOneAudit.lean
+~~~
 
 | Published assertion | Lean result | Hypotheses for the published data |
 | --- | --- | --- |
@@ -42,16 +52,16 @@ prints the actual statements and axioms.
 | Each tuple yields $m$ distinct rational points in dimension 44, every 45-coloring contains a diameter pair, and no $K_{10,10}$ occurs at the diameter | [`Paper.geometry`](PointCount.lean) | Membership of the tuple |
 | Upper bound $(n)_m$ on the number of tuples | [`Paper.upper_bound`](PointCount.lean) | None |
 | The number of ordered tuples equals $m!$ times the size of an explicit rational basis | [`Paper.algebra_count`](PointCount.lean) | None |
-| Strict lower bound $(1-10^{-1000})(n)_m$ and the obstruction for the full sieve | [`Paper.point_count`, `Paper.full_obstruction`](PointCount.lean) | [`HeightEdges`](PointCount/Height.lean) |
+| Strict lower bound $(1-10^{-1000})(n)_m$ and the obstruction for the full sieve | [`Height.point_count`, `Height.full_obstruction`](FiniteBorsuk/HeightConclusions.lean) | None |
 
 Here `Paper` is the namespace `PointCount.Paper`. The modulus, two residue
 vectors, $N=10^{4\,000\,000}$ and $m=10^{16\,000\,000}$ are fixed in these statements.
 
-### What would finish the numerical count?
+### How the numerical count is proved
 
 For each subset $C$ of at least $(1/45-10^{-7})n$ representatives, write
-$E(C)$ for its ordered perpendicular pairs and $D=128M^2$. The remaining
-[`HeightEdges`](PointCount/Height.lean) input asks for $R\le10^{72\,000}$
+$E(C)$ for its ordered perpendicular pairs and $D=128M^2$. The theorem
+[`Height.height_edges`](FiniteBorsuk/HeightProof.lean) supplies $R\le10^{72\,000}$
 and $a\le10^{950\,000}$ such that
 
 $$
@@ -72,7 +82,7 @@ bounds the loss from common prime divisors in the actual sieve.
 on the final mass and the good-center lemma for **every** sublist of
 the published sieve above the cutoff. [HeightReduction](FiniteBorsuk/HeightReduction.lean)
 uses the actual order-nine cap bound and the packing argument. The
-remaining premise of `Height.count_of_local` is `Height.LocalBounds`,
+[proof of `Height.local_bounds`](FiniteBorsuk/HeightProof.lean) supplies
 the [local estimates](PointCount/LocalCount.lean) on each pair of
 perpendicular good centers of equal norm in a single prefix.
 
@@ -90,6 +100,13 @@ Fourier tail and first moment estimates in the original coordinates.
 bound for the principal integral with the exact child residue means
 of the two local lists. The bound holds for every pair of good
 centers in the same prefix, at equal norm and right angles.
+
+[HeightGroupEstimate](FiniteBorsuk/HeightGroupEstimate.lean) compares
+this principal term to the actual count of ordered perpendicular pairs.
+[HeightProof](FiniteBorsuk/HeightProof.lean) checks all eleven inequalities
+and applies the packing and selection theorems. The standalone
+[PointCount](PointCount.lean) library isolates the finite counting
+argument from the analytic proof of its input.
 
 ### Details of the formal proof
 
@@ -153,7 +170,8 @@ centers in the same prefix, at equal norm and right angles.
 surviving sample gives exactly $m$ rational points in Euclidean space,
 with diameter $\sqrt 2$, no cover by 45 sets of smaller diameter and no
 $K_{10,10}$ in its diameter graph. Membership in the list of surviving
-samples is the sole premise. It does not establish that the list is nonempty.
+samples is the sole premise here. [`Height.selected_sample`](FiniteBorsuk/HeightConclusions.lean)
+proves that membership for the [deterministic selector](FiniteBorsuk/HeightSelector.lean).
 
 [WeightedLaw](FiniteBorsuk/WeightedLaw.lean) proves the Section 10 bound
 $n>62\,000\,000\,000\,000$ from the hypotheses on distinct lines,

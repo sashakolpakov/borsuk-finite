@@ -3,7 +3,7 @@ import FiniteBorsuk.WeightedLaw
 
 /-! Published results in the real dimension-44 paper.
 The sample implication and the weighted lower bound have different
-hypotheses. Existence of a surviving sample is a separate question. -/
+hypotheses. TheoremOneAudit checks the existence and count of samples. -/
 
 open scoped RealInnerProductSpace
 open PointCount

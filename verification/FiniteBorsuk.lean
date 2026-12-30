@@ -81,8 +81,11 @@ import FiniteBorsuk.HeightCenteredWave
 import FiniteBorsuk.HeightClassify
 import FiniteBorsuk.HeightCoefficient
 import FiniteBorsuk.HeightCoefficientBase
+import FiniteBorsuk.HeightComparisonSharp
+import FiniteBorsuk.HeightConclusions
 import FiniteBorsuk.HeightCoupling
 import FiniteBorsuk.HeightCubes
+import FiniteBorsuk.HeightDecimalCount
 import FiniteBorsuk.HeightDecimalMass
 import FiniteBorsuk.HeightDecimalScale
 import FiniteBorsuk.HeightDigits
@@ -388,6 +391,7 @@ import FiniteBorsuk.ProjectorVarietyChart
 import FiniteBorsuk.ProjectorVarietyDensity
 import FiniteBorsuk.ProjectorVarietyHeight
 import FiniteBorsuk.ProjectorVarietyRational
+import FiniteBorsuk.RankCap
 import FiniteBorsuk.RankCapAttain
 import FiniteBorsuk.RankCapAttainMax
 import FiniteBorsuk.RankCapBeta
@@ -395,6 +399,8 @@ import FiniteBorsuk.RankCapBetaBound
 import FiniteBorsuk.RankCapBetaRaw
 import FiniteBorsuk.RankCapColumnSum
 import FiniteBorsuk.RankCapCompact
+import FiniteBorsuk.RankCapConcrete
+import FiniteBorsuk.RankCapCover
 import FiniteBorsuk.RankCapFrame
 import FiniteBorsuk.RankCapJet
 import FiniteBorsuk.RankCapKernel
