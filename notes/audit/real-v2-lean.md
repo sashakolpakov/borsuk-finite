@@ -218,6 +218,30 @@ passes to the actual permitted residues in
 For a denominator $q$ and prefix modulus $R$, the squared operator
 norm on uniform probability is at most $(\gcd(q,4R^2)/q)^7$.
 
+[HeightArcScaled](../../verification/FiniteBorsuk/HeightArcScaled.lean)
+gives the identity in the local variable $t$.
+[HeightArcOmitted](../../verification/FiniteBorsuk/HeightArcOmitted.lean)
+integrates over the complement of the retained windows.
+[HeightArcReplace](../../verification/FiniteBorsuk/HeightArcReplace.lean)
+sums the grid and tail errors given the corresponding estimates for
+each center. [HeightCenteredPair](../../verification/FiniteBorsuk/HeightCenteredPair.lean)
+bounds the error on the product of two centered cubes by reflecting
+through the two centers. [HeightGridIntegral](../../verification/FiniteBorsuk/HeightGridIntegral.lean)
+integrates the grid sum over the real line for shell-supported weights.
+[HeightBlocks](../../verification/FiniteBorsuk/HeightBlocks.lean)
+verifies that each child receives an equal share of the permitted sites.
+
+The [prime power computation](../../verification/FiniteBorsuk/HeightArcPowers.lean)
+checks equality to the exact integer $J$ by kernel reduction, verifies
+its prime support and proves $p^{v_p(J)+1}>10^{11}$ for each of the
+small primes. [HeightOrders](../../verification/FiniteBorsuk/HeightOrders.lean)
+bounds the number of centers of reduced order $d$ by $R^2 d$ using
+the complete character group. [HeightIncidenceBound](../../verification/FiniteBorsuk/HeightIncidenceBound.lean)
+uses open balls of radius $1.02s$ to cover the supports and proves
+the upper bound $80s^{17}$ for their incidence mass.
+[HeightCenteredNearby](../../verification/FiniteBorsuk/HeightCenteredNearby.lean)
+checks the centered replacement error for the two actual lists.
+
 ## What remains
 
 [HeightIntegration](../../verification/FiniteBorsuk/HeightIntegration.lean)

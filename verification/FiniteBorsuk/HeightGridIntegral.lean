@@ -11,6 +11,7 @@ noncomputable section
 open PointCount SieveData Scales Configuration MeasureTheory Set Metric
 open scoped Classical
 namespace FiniteBorsuk.Height
+attribute [local instance] Sieve.vectorEq
 open RealTransfer.Arc HeightArc.Smooth
 
 def contact (A B : Finset Vector9) (L : ℕ) (a b : Vector9) :=
