@@ -1,12 +1,13 @@
 # Manuscripts
 
-The [revised real paper](finite44.pdf) is published as [Hexagon v2](https://hexagonmath.org/abs/2612.08623v2).
-Its [verification section](https://hexagonmath.org/pdf/2612.08623v2#page=20)
-links to the companion repository and pins the proof revisions used for
-publication. See [current Lean status](../verification/README.md) for later
-work and the [v1 archive](hexagon-v1/published.pdf) for the original paper.
-The [audited revision](../notes/audit/real-v2.md) states the rational point count on page one. The cardinality
-bound applies to the 46-part construction with real lines. The
+The [real paper](finite44.pdf) is version 3. Page 20 describes the Lean
+proofs of all fifteen numbered results and links to the
+[statement index](../verification/Hexagon.md). The mathematical results
+are unchanged from [Hexagon v2](https://hexagonmath.org/abs/2612.08623v2).
+The [version 3 audit](../notes/audit/real-v3.md) records the comparison.
+See the [v1 archive](hexagon-v1/published.pdf) for the original paper.
+The rational point count on page one applies to the 46-part construction
+with real lines. The
 [52-part construction](quaternionic.pdf) uses quaternionic lines.
 
 ## Reading the revision

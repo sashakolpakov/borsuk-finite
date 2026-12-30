@@ -2,11 +2,11 @@
 
 The [revised dimension-44 manuscript](manuscript/finite44.pdf) counts
 rational configurations that require at least **46 parts of strictly
-smaller diameter**. [Hexagon v2](https://hexagonmath.org/abs/2612.08623v2)
-is published. Its [source](https://hexagonmath.org/src/2612.08623v2)
-matches the submitted TeX byte for byte. [Page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20)
-links back to this repository and the proof revisions available at publication.
-See the [audit](notes/audit/real-v2.md) and [publication record](notes/audit/finite44-hexagon-v2.json).
+smaller diameter**. Version 3 records Lean proofs of all fifteen numbered
+results. The mathematical statements and numbering are unchanged from
+[Hexagon v2](https://hexagonmath.org/abs/2612.08623v2).
+See the [version 3 audit](notes/audit/real-v3.md) and the
+[version 2 mathematical review](notes/audit/real-v2.md).
 
 The construction uses the eight-dimensional variety of trace-one
 symmetric projectors in nine variables. From a specified family of

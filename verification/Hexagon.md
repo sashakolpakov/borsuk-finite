@@ -1,9 +1,11 @@
-# Lean guide for Hexagon 2612.08623v2
+# Lean guide for Hexagon 2612.08623, versions 2 and 3
 
-The [published manuscript](https://hexagonmath.org/pdf/2612.08623v2)
-and its [verification scope at publication](https://hexagonmath.org/pdf/2612.08623v2#page=20)
-are archived. This guide covers the subsequent Lean proofs in this
-repository. All paths in the table are relative to the Lake package.
+The [version 3 manuscript](../manuscript/finite44.pdf) reports the proofs
+of all fifteen numbered results. Their statements and numbering agree with
+[version 2](https://hexagonmath.org/pdf/2612.08623v2). The
+[verification section of version 2](https://hexagonmath.org/pdf/2612.08623v2#page=20)
+describes the earlier state of the formalization. All paths in the table
+are relative to the Lake package.
 
 ## Checking the results
 
@@ -55,7 +57,7 @@ separately in CI. No proof uses a Python result as an axiom.
 | Lemma 9 (§7.2), smoothing and principal integral | [`local_tail`, `local_moment`](FiniteBorsuk/HeightArcSpace.lean), [`two_ball_estimates`](FiniteBorsuk/HeightArcEstimates.lean), [`cube_smoothing`](FiniteBorsuk/HeightArcCubes.lean), [`mainTerm_lower`](FiniteBorsuk/HeightMainTerm.lean) |
 | Lemma 10 (§7.3), local pair count | [`group_estimate`](FiniteBorsuk/HeightGroupEstimate.lean), [`local_inputs`, `local_bounds`, `height_edges`](FiniteBorsuk/HeightProof.lean), [`local_count`](FiniteBorsuk/HeightLocalCount.lean) |
 | Lemma 11 (§8), components and counting lemma | [`component_iff`, `incidence_variety`](FiniteBorsuk/BicliqueVarietyComponents.lean), [`Biclique.bipcount`](FiniteBorsuk/BicliqueAsymptotic.lean) |
-| §9, sampling, normalized size and selection | [`Height.point_count`](FiniteBorsuk/HeightConclusions.lean), [`decimal_count`](FiniteBorsuk/HeightDecimalCount.lean), [`chosen`, `chosen_mem`](FiniteBorsuk/HeightSelector.lean) |
+| §9, sampling, normalized size and selection | [`Height.point_count`](FiniteBorsuk/HeightConclusions.lean), [`decimal_count`](FiniteBorsuk/HeightDecimalCount.lean), [`chosen`, `chosen_mem`](FiniteBorsuk/HeightSelector.lean), [`Height.selected_sample`](FiniteBorsuk/HeightConclusions.lean) |
 | Theorem 12 (§10), lower bound on the number of weighted lines | [`PointCount.Weighted.Geometry.weighted_bound`](FiniteBorsuk/WeightedLaw.lean) |
 | Corollary 13 (§11), fractional and ordinary colorings | [`fractional_transfer`, `ordinary_transfer`](FiniteBorsuk/RealSharpCover.lean), [`ordinary_minima`](FiniteBorsuk/RealSharpRates.lean) |
 | Corollary 14 (§11), all three growth rates | [`growth_rates`](FiniteBorsuk/RealSharpRates.lean), [`FiniteDiameter.numbers_eq`](FiniteBorsuk/FiniteDiameterNumbers.lean) |

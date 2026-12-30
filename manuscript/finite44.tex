@@ -33,7 +33,7 @@
 \raggedbottom
 \title{\bfseries A finite counterexample to Borsuk's conjecture\\ in dimension 44}
 \author{Alexander Kolpakov}
-\date{Version 2, 28 December 2026}
+\date{Version 3, 30 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.4em}
@@ -50,8 +50,9 @@ a Fourier count of perpendicular pairs and a bound for rational points
 on a bipartite incidence variety. More generally, in every order $n\ge7$
 the infimum of the independence ratios of finite orthogonality graphs
 on rational lines equals the measurable spherical independence ratio.
-Lean~4 verifies the existence bound of $d+2$ pieces for all $d\ge44$.
-For the quantitative count, Lean verifies the finite deduction from the sieve and counting estimates proved here.
+Lean~4 has checked formal proofs of all fifteen numbered results,
+including the quantitative rational point count and the projective cap
+bound, using only its standard axioms.
 \end{abstract}
 
 \section{The rational point count}\label{intro}
@@ -216,7 +217,7 @@ strictly smaller diameter. In particular,
 \end{theorem}
 
 The Lean theorems
-\href{https://github.com/sashakolpakov/borsuk-finite/blob/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe/FiniteBorsuk/Finite44.lean#L62-L77}{\texttt{finite\_dim\_44} and \texttt{finite\_borsuk}}
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/0f9ddc1810f541b562eb2f837feb0f710895ee4f/verification/FiniteBorsuk/Finite44.lean#L65-L76}{\texttt{finite\_dim\_44} and \texttt{finite\_borsuk}}
 give the case $k=0$ and the general statement, respectively.
 
 For the stronger statement of Theorem~\ref{config} we work directly
@@ -237,47 +238,37 @@ It requires no rate of convergence for its two weak limits.
 \input{consequences}
 
 \section*{Scope of the formal verification}
-The \href{https://github.com/sashakolpakov/borsuk-finite/tree/ec2e202aa76b6d8e5eb7ce126b3865aad1166fbe}{Lean~4 proof at revision \texttt{ec2e202}}
-establishes Theorem~\ref{main} without additional hypotheses.
-It treats the list version of \eqref{goal} at $n=9$ to the precision
-needed for the strict $1/45$ comparison. The files
-\texttt{RealRiemann}, \texttt{RealMajor} and \texttt{RealMoment}
-handle the grid limit, domination and incidence identity.
-The real cap inequality there uses the adapted LeanShadow proof
-\cite{double}. Appendix~\ref{sec:cap-proof} gives a separate proof.
+Lean~4.35.0 has checked formal proofs of all fifteen numbered results,
+including the equality case in Theorem~\ref{thm:rank-one-cap}.
+The \href{https://github.com/sashakolpakov/borsuk-finite/blob/0f9ddc1810f541b562eb2f837feb0f710895ee4f/verification/Hexagon.md}{statement index at revision \texttt{0f9ddc1}}
+links each result to its Lean declarations and gives the commands
+for reproducing the checks. The statements and numbering are unchanged
+from version~2.
 
-For Theorem~\ref{config} the
-\href{https://github.com/sashakolpakov/borsuk-finite/tree/4a010f11412a6c008cb9b5518a9cc72be7f47253/verification}{\texttt{PointCount} library at revision \texttt{4a010f1}}
-verifies the finite counting argument with explicit hypotheses. Its theorem
-\texttt{rational\_count} takes a list of distinct vertices, the lower
-bound on $n$, the upper bound on $m$, a bound of $10^{400}N^{90}$ on
-forbidden bipartite supports, and record events covering the samples
-with an independent $k$-set. It assumes that the total number of
-incidences with these events is at most $10^{-2000}\binom nm$.
-Lean derives the bipartite loss by counting subsets containing a
-prescribed support and proves the strict lower bound and upper bound
-in the box. It also verifies the Boolean trace in the point basis,
-the $m!$ factor and the deterministic selection principle.
+For Theorem~\ref{config},
+\href{https://github.com/sashakolpakov/borsuk-finite/blob/0f9ddc1810f541b562eb2f837feb0f710895ee4f/verification/FiniteBorsuk/HeightConclusions.lean#L42-L54}{\texttt{Height.theorem\_one}}
+proves the strict count for the specified sieve. The proof derives the
+estimate on perpendicular pairs from the sixteen truncations and the
+local count in Lemma~\ref{edge}. It also proves the bounds on the
+exceptional samples, including those containing a $K_{10,10}$.
+The \href{https://github.com/sashakolpakov/borsuk-finite/blob/0f9ddc1810f541b562eb2f837feb0f710895ee4f/verification/TheoremOneAudit.lean}{statement and axiom check}
+spells out the Euclidean conclusion of \texttt{finite\_dim\_44\_exact}.
+The deterministic selection rule defines a particular list of
+$10^{16\,000\,000}$ rational points in dimension $44$. Lean proves its
+properties without enumerating the list.
 
-The theorem \texttt{tuple\_geometry} applies to every counted tuple of
-positive length from a duplicate-free list of nonzero representatives
-of distinct lines.
-It verifies the distance and coloring conclusions and the exclusion of
-$K_{10,10}$ after clearing denominators. The three polynomial tests
-\eqref{distinct}--\eqref{nobip} are also checked in this form.
-The sixteen-step argument in \texttt{Truncation.good\_scale} assumes the
-initial, final and local integral estimates and an error bound.
-
-The derivation of the counting hypotheses from the height sieve,
-the full-ball estimate and the record construction remain in the
-paper. So do the identification with the polynomial quotient, the
-weighted lower bound, the general transfer and the coloring corollaries.
-The exact computations check numerical inequalities, residue data and
-small examples.
+The formal proofs sometimes use different arguments. For example,
+the sampling estimate in Section~\ref{sample} uses factorial moments
+in Lean. The proof of Theorem~\ref{main} uses an adaptation of the
+LeanShadow proof of the real cap bound~\cite{double}.
+The \href{https://github.com/sashakolpakov/borsuk-finite/actions/runs/52849196880}{automated checks}
+verify that the proofs use no axioms beyond propositional extensionality,
+classical choice and quotient soundness.
 
 \paragraph{Versions and contributions.}
-This version extends the real transfer paper \cite{first} by adding
+Version~2 extended the real transfer paper \cite{first} by adding
 the point count, size bounds and the analysis of bipartite incidences.
+Version~3 records the completed formalization.
 Alexander Kolpakov directed the investigation. OpenAI Codex assisted
 with proof discovery, checking, formalization and drafting.
 The \href{https://github.com/sashakolpakov/borsuk-finite}{companion repository}
