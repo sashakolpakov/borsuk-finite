@@ -132,10 +132,20 @@ lake build FiniteBorsuk.RationalSamples FiniteBorsuk.WeightedLaw
 lake env lean -DwarningAsError=true PaperAudit.lean
 ~~~
 
-The general transfer theorem, the sharper
-decimal estimate, the bipartite asymptotic and the appendix’s separate
-cap proof are outside this library. The older existence proof includes
-the cap inequality needed for that result.
+For general order $n\ge 7$, [RealSharpLines](FiniteBorsuk/RealSharpLines.lean)
+defines the independence ratios on families of distinct rational lines.
+[RealSharpGrid](FiniteBorsuk/RealSharpGrid.lean) counts the annular grids
+and [RealSharpSieve](FiniteBorsuk/RealSharpSieve.lean) controls losses when
+passing to primitive vectors. [RealSharpCombine](FiniteBorsuk/RealSharpCombine.lean)
+deduces the upper bound on the infimum from the marked transfer estimates.
+This implication still requires those estimates in each dimension.
+[RealSharpMesh](FiniteBorsuk/RealSharpMesh.lean) proves the translated mesh
+limit and [RealSharpTensor](FiniteBorsuk/RealSharpTensor.lean) proves the
+bilinear integral estimate used for cancellation.
+
+The sharper decimal estimate, the bipartite asymptotic and the appendix’s
+separate cap proof remain outside this library. The existing dimension-44
+existence proof includes the real cap inequality it uses.
 
 ### Reproducing the checks
 

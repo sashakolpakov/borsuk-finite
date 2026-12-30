@@ -28,6 +28,9 @@ open FiniteBorsuk
 #print axioms PointCount.Paper.sample_metric
 #check PointCount.Weighted.Geometry.weighted_bound
 #print axioms PointCount.Weighted.Geometry.weighted_bound
+#print axioms RealSharp.System.upper
+#print axioms RealSharp.System.mesh_limit
+#print axioms RealSharp.tensor_bound
 #print axioms Augment.augment
 #print axioms Torus.count
 #print axioms Transfer.pair_selected
