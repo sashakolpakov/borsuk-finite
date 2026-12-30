@@ -14,7 +14,7 @@ theorem power_pos (k : Nat) : 0 < pow10 k := Nat.pow_pos (by decide)
 theorem power_le {j k : Nat} (le : j ≤ k) : pow10 j ≤ pow10 k :=
   Nat.pow_le_pow_right (by decide) le
 
-private theorem division_budget {n r : Nat} (hr : 0 < r) (large : r * r ≤ n) :
+theorem division_budget {n r : Nat} (hr : 0 < r) (large : r * r ≤ n) :
     n < n / r * (r+1) := by
   have q := (Nat.le_div_iff_mul_le hr).mpr large
   have rem := Nat.mod_lt n hr
@@ -22,16 +22,16 @@ private theorem division_budget {n r : Nat} (hr : 0 < r) (large : r * r ≤ n) :
   rw [Nat.mul_add, Nat.mul_one, Nat.mul_comm (n/r)]
   omega
 
-private theorem pivot_degree {n r E : Nat} (hr : 0 < r) (dense : n * n ≤ r * E) :
+theorem pivot_degree {n r E : Nat} (hr : 0 < r) (dense : n * n ≤ r * E) :
     n / r * n ≤ E := by
   apply Nat.le_of_mul_le_mul_left _ hr
   rw [← Nat.mul_assoc, Nat.mul_comm r]
   exact Nat.le_trans (Nat.mul_le_mul_right _ (Nat.div_mul_le_self n r)) dense
 
-private theorem record_square (r : Nat) : pow10 r * pow10 r = pow10 (r+r) :=
+theorem record_square (r : Nat) : pow10 r * pow10 r = pow10 (r+r) :=
   (Nat.pow_add 10 r r).symm
 
-private theorem sample_size (r : Nat) : pow10 (40+r) = 10^40 * pow10 r :=
+theorem sample_size (r : Nat) : pow10 (40+r) = 10^40 * pow10 r :=
   Nat.pow_add 10 40 r
 
 variable {α : Type} [DecidableEq α]

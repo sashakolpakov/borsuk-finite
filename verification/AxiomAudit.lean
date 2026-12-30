@@ -62,6 +62,14 @@ open FiniteBorsuk
 #print axioms Height.root_comparison
 #print axioms HeightRecipe.first_of_test
 #print axioms HeightRecipe.next_of_test
+#print axioms HeightArc.prime_product
+#print axioms HeightArc.modulus_bits
+#print axioms Height.normalized_size
+#print axioms Height.outside_total
+#print axioms FiniteDiameter.numbers_eq
+#print axioms FiniteDiameter.lower_bound
+#print axioms RankCap.all_P
+#print axioms RealSharp.System.Shell.real_incidence
 #print axioms Height.residual_sum
 #print axioms Height.small_dvd
 #print axioms Height.full_mass_lower
