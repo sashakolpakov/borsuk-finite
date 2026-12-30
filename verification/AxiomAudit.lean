@@ -39,6 +39,17 @@ open FiniteBorsuk
 #print axioms Height.avg_children
 #print axioms Biclique.bipcount
 #print axioms Biclique.asymptotic
+#print axioms Biclique.Variety.incidence_variety
+#print axioms Biclique.Variety.component_iff
+#print axioms ProjectorVariety.chart_dense
+#print axioms ProjectorVariety.line_matrix
+#print axioms ProjectorVariety.selected_height
+#print axioms SixteenLines.example_count
+#print axioms Biclique.four_line_test
+#print axioms FiniteDiameter.cover_iff
+#print axioms FiniteDiameter.bFin_greatest
+#print axioms RankCap.exists_perturbed_max
+#print axioms Height.residual_sum
 #print axioms Height.small_dvd
 #print axioms Height.full_mass_lower
 #print axioms Height.full_mass_upper
