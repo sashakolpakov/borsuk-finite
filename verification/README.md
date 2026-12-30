@@ -5,6 +5,27 @@ The [revised real manuscript](../manuscript/finite44.pdf) begins with a
 quantitative point count and gives the original existence result as
 Theorem 2.
 
+## Unconditional Euclidean obstruction
+
+[`finite_dim_44_rational`](FiniteBorsuk/Rational44.lean) gives a finite
+set in Euclidean dimension 44 with rational coordinates and diameter
+$\sqrt 2$. Even allowing overlap, 45 sets of smaller diameter cannot
+cover it. First, `RealSharp.integer_family` combines finite transfer
+with the cap bound to choose distinct rational lines satisfying
+$45\,i(V)<|V|$. Summing over the color classes forces a monochromatic
+orthogonal pair. The [rational projector](FiniteBorsuk/RationalMetric.lean)
+then gives the Euclidean statement. This argument gives no upper bound
+on the size or height of the family.
+
+[CounterexampleAudit.lean](CounterexampleAudit.lean) checks the rational
+conclusion, the original theorem, and the extension to every dimension
+$44+k$. Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
+
+~~~sh
+lake build FiniteBorsuk.Rational44 FiniteBorsuk.Finite44
+lake env lean -DwarningAsError=true CounterexampleAudit.lean
+~~~
+
 ## Theorem 1 and the remaining hypothesis
 
 **The quantitative proof is incomplete.** The [published PDF, page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20)
@@ -155,7 +176,9 @@ color classes. [RealSharpLaws](FiniteBorsuk/RealSharpLaws.lean) and
 arithmetic measures and the character estimate. The weak convergence
 of the grids and the bound on the major arcs are in
 [RealSharpRiemann](FiniteBorsuk/RealSharpRiemann.lean) and
-[RealSharpMajor](FiniteBorsuk/RealSharpMajor.lean).
+[RealSharpMajor](FiniteBorsuk/RealSharpMajor.lean). [RealSharpCover](FiniteBorsuk/RealSharpCover.lean)
+proves the fractional and ordinary coloring consequences, including the
+equivalence with a measurable independent cover up to a null set.
 
 [BicliqueAsymptotic](FiniteBorsuk/BicliqueAsymptotic.lean) proves
 `Biclique.bipcount`, the uniform upper bound for complete bipartite
@@ -190,6 +213,7 @@ and its standard library. Their README lists all six commands run in CI.
 lake exe cache get
 LEAN_NUM_THREADS=1 lake build
 LEAN_NUM_THREADS=1 lake env lean AxiomAudit.lean
+lake env lean -DwarningAsError=true CounterexampleAudit.lean
 lake env lean -DwarningAsError=true PointCountAudit.lean
 ~~~
 

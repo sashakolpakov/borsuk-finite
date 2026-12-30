@@ -17,7 +17,14 @@ $\mathbb Q^{44}$ and have no $K_{10,10}$ in their diameter graph.
 The same count equals $m!$ times the dimension of a quotient of a
 polynomial ring over $\mathbb Q$. The bound is too large for enumeration.
 
-**Lean status.** Theorem 2 is proved unconditionally. For Theorem 1,
+**Lean status.** Lean proves Theorem 2 unconditionally. A separate
+[proof with rational coordinates](verification/FiniteBorsuk/Rational44.lean)
+gives a finite subset of $\mathbb Q^{44}$ of diameter $\sqrt 2$ with
+no cover by 45 sets of smaller diameter. It gives no size bound.
+[CounterexampleAudit](verification/CounterexampleAudit.lean) checks
+the statements and their axiom dependencies.
+
+For Theorem 1,
 Lean verifies the size of the published sieve, the bipartite bound,
 the sampling losses, the projector tests and the rational geometry.
 The [Euclidean conclusion](verification/FiniteBorsuk/RationalSamples.lean)

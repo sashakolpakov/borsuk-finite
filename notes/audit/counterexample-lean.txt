@@ -1,0 +1,12 @@
+FiniteBorsuk.RealSharp.integer_family :
+  ∃ s, FiniteBorsuk.RealSharp.representatives s ∧ 45 * FiniteBorsuk.RealSharp.indNumber s < s.card
+FiniteBorsuk.finite_dim_44_rational :
+  ∃ S,
+    S.Finite ∧
+      (∀ x ∈ S, ∀ (i : Fin 44), ∃ q, x.ofLp i = ↑q) ∧
+        Metric.diam S = √2 ∧ ¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S
+'FiniteBorsuk.RealSharp.integer_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.finite_dim_44_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.finite_dim_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBorsuk.finite_borsuk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counterexample statements and axiom audit passed.

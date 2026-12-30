@@ -137,6 +137,14 @@ uses the ball and child probability law. The sixteen inequalities in
 [HeightAggregate](../../verification/FiniteBorsuk/HeightAggregate.lean)
 then give a good scale whenever the final mass is large enough.
 
+[HeightEmpirical](../../verification/FiniteBorsuk/HeightEmpirical.lean)
+identifies every intermediate table value with the integral over the
+corresponding cell of the field built directly from the vectors in
+that prefix. The proof uses exact nesting even on faces of cells.
+[HeightNormalization](../../verification/FiniteBorsuk/HeightNormalization.lean)
+bounds the loss through removal of common prime divisors by
+$10^{-10}$ in units of $\rho N^9$.
+
 ## Fourier expansion of a local rectangle
 
 [HeightArcIntegral](../../verification/FiniteBorsuk/HeightArcIntegral.lean)
@@ -147,7 +155,12 @@ sums the principal characters. [HeightArcMinor](../../verification/FiniteBorsuk/
 and [HeightArcOutside](../../verification/FiniteBorsuk/HeightArcOutside.lean)
 give the scaled minor arc estimate and an operator bound on the finite
 group. The finite chart lifting identities can be replayed in the
-core library [PrefixArcLift](../../verification/PointCount/PrefixArcLift.lean).
+core library [PrefixArcLift](../../verification/PointCount/PrefixArcLift.lean). The
+[seven-coordinate bound](../../verification/FiniteBorsuk/HeightArcSeven.lean)
+passes to the actual permitted residues in
+[HeightArcKernel](../../verification/FiniteBorsuk/HeightArcKernel.lean).
+For a denominator $q$ and prefix modulus $R$, the squared operator
+norm on uniform probability is at most $(\gcd(q,4R^2)/q)^7$.
 
 ## What remains
 

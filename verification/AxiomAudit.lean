@@ -59,6 +59,20 @@ open FiniteBorsuk
 #print axioms RealSharp.System.riemann_proved
 #print axioms RealSharp.System.major_proved
 #print axioms RealSharp.finite_transfer
+#check finite_dim_44_rational
+#print axioms RealSharp.fractional_minimum
+#print axioms RealSharp.fractional_transfer
+#print axioms RealSharp.ordinary_transfer
+#print axioms RealSharp.caps_eventually
+#print axioms RealSharp.integer_family
+#print axioms finite_dim_44_rational
+#print axioms Height.child_hit
+#print axioms Height.parent_integral
+#print axioms Height.TrimmedSet.observed_density
+#print axioms Height.removal_loss
+#print axioms HeightArc.seven_l2
+#print axioms HeightArc.lifted_seven
+#print axioms HeightArc.arithmetic_l2
 #print axioms RealSharp.System.mesh_limit
 #print axioms RealSharp.tensor_bound
 #print axioms Augment.augment
