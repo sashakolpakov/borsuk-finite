@@ -164,7 +164,23 @@ opposite halves of a single ball of radius $0.44s$. Their combined
 volume fraction is at most $0.0007$, sufficient with a further
 $0.00024$ loss. The [rotated estimates](../../verification/FiniteBorsuk/HeightArcBalls.lean)
 control the tail and first moment in the coordinate system of the
-two orthogonal axes.
+two orthogonal axes. [HeightArcSpace](../../verification/FiniteBorsuk/HeightArcSpace.lean)
+returns the estimates to the original coordinates.
+[HeightArcExchange](../../verification/FiniteBorsuk/HeightArcExchange.lean)
+proves the integration by parts identity for a single coordinate of
+the original grid.
+
+[HeightIncidenceLaw](../../verification/FiniteBorsuk/HeightIncidenceLaw.lean)
+defines a measure on the two annuli from perpendicular directions and
+two radial parameters. [HeightIncidenceFourier](../../verification/FiniteBorsuk/HeightIncidenceFourier.lean)
+proves its Fourier formula for bounded measurable functions supported
+there. Given the two slice identities,
+[HeightMatchedMass](../../verification/FiniteBorsuk/HeightMatchedMass.lean)
+proves the reweighted measure retains at least $0.999$ of the ball volume.
+[HeightPrincipal](../../verification/FiniteBorsuk/HeightPrincipal.lean)
+then puts a lower bound on the incidence mass where both means are
+at least $10^{-6}$. [HeightGate](../../verification/FiniteBorsuk/HeightGate.lean)
+checks the exact effect of thinning on each fine cell.
 
 ## Fourier expansion of a local rectangle
 

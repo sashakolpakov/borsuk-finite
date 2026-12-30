@@ -76,6 +76,13 @@ remaining premise of `Height.count_of_local` is `Height.LocalBounds`,
 the [local estimates](PointCount/LocalCount.lean) on each pair of
 perpendicular good centers of equal norm in a single prefix.
 
+The [incidence measure](FiniteBorsuk/HeightIncidenceLaw.lean) has a
+[Fourier representation](FiniteBorsuk/HeightIncidenceFourier.lean).
+[HeightPrincipal](FiniteBorsuk/HeightPrincipal.lean) bounds simultaneous
+survival given the two marginal identities.
+[HeightArcSpace](FiniteBorsuk/HeightArcSpace.lean) proves the localized
+Fourier tail and first moment estimates in the original coordinates.
+
 ### Details of the formal proof
 
 * [SieveData](PointCount/SieveData.lean) checks the literal integers in
