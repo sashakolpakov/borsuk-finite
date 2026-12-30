@@ -65,6 +65,15 @@ open FiniteBorsuk
 #print axioms HeightArc.prime_product
 #print axioms HeightArc.modulus_bits
 #print axioms Height.normalized_size
+#print axioms Height.group_estimate
+#print axioms Height.local_bounds
+#print axioms Height.height_edges
+#print axioms Height.sample_count
+#print axioms Height.exact_sample
+#print axioms HeightRecipe.recipe_iff
+#print axioms HeightRecipe.root_unique
+#print axioms RankCap.single
+#print axioms PointCount.Paper.full_metric_of_sample
 #print axioms Height.outside_total
 #print axioms FiniteDiameter.numbers_eq
 #print axioms FiniteDiameter.lower_bound

@@ -133,8 +133,12 @@ import FiniteBorsuk.HeightPrincipal
 import FiniteBorsuk.HeightPrincipalGroup
 import FiniteBorsuk.HeightProjectCost
 import FiniteBorsuk.HeightProjection
+import FiniteBorsuk.HeightProof
 import FiniteBorsuk.HeightQuadratic
 import FiniteBorsuk.HeightRaster
+import FiniteBorsuk.HeightRecipe
+import FiniteBorsuk.HeightRecipeCheck
+import FiniteBorsuk.HeightRecipeUnique
 import FiniteBorsuk.HeightRecovery
 import FiniteBorsuk.HeightReduction
 import FiniteBorsuk.HeightRefinement
@@ -407,12 +411,14 @@ import FiniteBorsuk.RankCapRankOne
 import FiniteBorsuk.RankCapRayleigh
 import FiniteBorsuk.RankCapReal
 import FiniteBorsuk.RankCapRecovery
+import FiniteBorsuk.RankCapRigidity
 import FiniteBorsuk.RankCapScalars
 import FiniteBorsuk.RankCapSeries
 import FiniteBorsuk.RankCapSplit
 import FiniteBorsuk.RankCapTrace
 import FiniteBorsuk.RankCapVariation
 import FiniteBorsuk.Rational44
+import FiniteBorsuk.RationalFull
 import FiniteBorsuk.RationalMetric
 import FiniteBorsuk.RationalSamples
 import FiniteBorsuk.RealAngular
