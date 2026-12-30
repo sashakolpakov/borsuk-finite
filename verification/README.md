@@ -86,6 +86,10 @@ checks these means against the hypotheses of the
 [cube smoothing theorem](FiniteBorsuk/HeightArcCubes.lean).
 [HeightArcSpace](FiniteBorsuk/HeightArcSpace.lean) proves the localized
 Fourier tail and first moment estimates in the original coordinates.
+[HeightMainTerm](FiniteBorsuk/HeightMainTerm.lean) proves the lower
+bound for the principal integral with the exact child residue means
+of the two local lists. The bound holds for every pair of good
+centers in the same prefix, at equal norm and right angles.
 
 ### Details of the formal proof
 

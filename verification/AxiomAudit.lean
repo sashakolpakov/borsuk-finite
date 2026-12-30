@@ -101,6 +101,13 @@ open FiniteBorsuk
 #print axioms Height.Thin.energy
 #print axioms Height.Thin.is_mean
 #print axioms Height.Thin.norm_bound
+#print axioms Height.Thin.replacement
+#print axioms Height.principal_lower
+#print axioms Height.empirical_site
+#print axioms Height.mainTerm_lower
+#print axioms Height.digit_character
+#print axioms Height.grid_integral
+#print axioms Height.Centered.one_cube
 #print axioms HeightArc.Smooth.cube_smoothing
 #print axioms RankCap.incidence_eq
 #print axioms HeightArc.Smooth.local_moment

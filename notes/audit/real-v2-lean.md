@@ -192,6 +192,15 @@ nine axes. [HeightFineGrid](../../verification/FiniteBorsuk/HeightFineGrid.lean)
 identifies the cells and derives the squared norm bound
 $4\varepsilon s^9$ from [HeightEnergy](../../verification/FiniteBorsuk/HeightEnergy.lean).
 
+[HeightProjectCost](../../verification/FiniteBorsuk/HeightProjectCost.lean)
+applies smoothing to the two thinned functions. The loss is at most
+$4\cdot 10^{-18}\lambda s^{17}$. The identity in
+[HeightSiteAverage](../../verification/FiniteBorsuk/HeightSiteAverage.lean)
+is pointwise on the fine patch, including its half-open cell boundaries.
+Consequently [HeightMainTerm](../../verification/FiniteBorsuk/HeightMainTerm.lean)
+proves the principal integral of the actual two lists satisfies
+$P\ge 41\cdot 10^{-18}\lambda s^{17}$ at every eligible pair of centers.
+
 ## Fourier expansion of a local rectangle
 
 [HeightArcIntegral](../../verification/FiniteBorsuk/HeightArcIntegral.lean)

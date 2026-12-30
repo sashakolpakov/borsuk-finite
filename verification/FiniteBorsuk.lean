@@ -45,6 +45,8 @@ import FiniteBorsuk.HeightBands
 import FiniteBorsuk.HeightBoundary
 import FiniteBorsuk.HeightCells
 import FiniteBorsuk.HeightCentered
+import FiniteBorsuk.HeightCenteredMass
+import FiniteBorsuk.HeightCenteredReflect
 import FiniteBorsuk.HeightCenteredWave
 import FiniteBorsuk.HeightCoupling
 import FiniteBorsuk.HeightCubes
@@ -56,6 +58,7 @@ import FiniteBorsuk.HeightEnergy
 import FiniteBorsuk.HeightError
 import FiniteBorsuk.HeightFineGrid
 import FiniteBorsuk.HeightGate
+import FiniteBorsuk.HeightGridIntegral
 import FiniteBorsuk.HeightIncidenceFourier
 import FiniteBorsuk.HeightIncidenceLaw
 import FiniteBorsuk.HeightIncidenceProjection
@@ -64,6 +67,8 @@ import FiniteBorsuk.HeightInitial
 import FiniteBorsuk.HeightIntegration
 import FiniteBorsuk.HeightLattice
 import FiniteBorsuk.HeightLocal
+import FiniteBorsuk.HeightLower
+import FiniteBorsuk.HeightMainTerm
 import FiniteBorsuk.HeightMatched
 import FiniteBorsuk.HeightMatchedMass
 import FiniteBorsuk.HeightMeasure
@@ -77,6 +82,7 @@ import FiniteBorsuk.HeightPopulation
 import FiniteBorsuk.HeightPrefix
 import FiniteBorsuk.HeightPrimes
 import FiniteBorsuk.HeightPrincipal
+import FiniteBorsuk.HeightProjectCost
 import FiniteBorsuk.HeightProjection
 import FiniteBorsuk.HeightRaster
 import FiniteBorsuk.HeightRecovery
@@ -84,7 +90,9 @@ import FiniteBorsuk.HeightReduction
 import FiniteBorsuk.HeightRefinement
 import FiniteBorsuk.HeightRescale
 import FiniteBorsuk.HeightShell
+import FiniteBorsuk.HeightSiteAverage
 import FiniteBorsuk.HeightSiteCount
+import FiniteBorsuk.HeightSiteDigits
 import FiniteBorsuk.HeightSlice
 import FiniteBorsuk.HeightSurvival
 import FiniteBorsuk.HeightTerminal
@@ -322,6 +330,7 @@ import FiniteBorsuk.RankCapRankOne
 import FiniteBorsuk.RankCapReal
 import FiniteBorsuk.RankCapRecovery
 import FiniteBorsuk.RankCapScalars
+import FiniteBorsuk.RankCapSeries
 import FiniteBorsuk.RankCapSplit
 import FiniteBorsuk.Rational44
 import FiniteBorsuk.RationalMetric
