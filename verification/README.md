@@ -3,7 +3,8 @@
 This directory is the Lake root for two libraries. Both use Lean 4.35.0.
 The [revised real manuscript](../manuscript/finite44.pdf) begins with a
 quantitative point count and gives the original existence result as
-Theorem 2.
+Theorem 2. See the [section-by-section index](Hexagon.md) for the statements
+in all eleven sections and the appendix.
 
 ## Unconditional Euclidean obstruction
 
@@ -40,7 +41,7 @@ The [proof notes](../notes/audit/real-v2-lean.md) explain the alternative
 arguments used in the current development.
 
 ~~~sh
-lake build FiniteBorsuk.HeightConclusions
+lake build FiniteBorsuk.HeightDecimalCount
 lake env lean -DwarningAsError=true TheoremOneAudit.lean
 ~~~
 

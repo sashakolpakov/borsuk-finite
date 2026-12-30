@@ -116,7 +116,8 @@ agrees byte for byte with the export of revision `14b524e`. The
 [PDF on page 20](https://hexagonmath.org/pdf/2612.08623v2#page=20) links to
 the live repository, the existence proof and the original quantitative library.
 
-Subsequent proofs establish the sieve size, the bipartite bound and the
-record estimates. The [latest audit](../point-count-lean.txt) prints the
-remaining induced edge hypothesis. See the [new proof notes](real-v2-lean.md) and [verification guide](../../verification/README.md)
-for the correspondence between the new proofs and the paper.
+The [finite counting library](../point-count-lean.txt) isolates the
+induced edge estimate as a hypothesis. The subsequent
+[proof for the published sieve](../../verification/FiniteBorsuk/HeightProof.lean)
+discharges it. See the [unconditional statement and axiom check](theorem-one-lean.txt),
+[proof notes](real-v2-lean.md) and [statement index](../../verification/Hexagon.md).

@@ -41,6 +41,8 @@ open FiniteBorsuk
 #print axioms Biclique.asymptotic
 #print axioms Biclique.Variety.incidence_variety
 #print axioms Biclique.Variety.component_iff
+#print axioms ProjectorEquations.overlap
+#print axioms ProjectorEquations.unique_extra
 #print axioms ProjectorVariety.chart_dense
 #print axioms ProjectorVariety.line_matrix
 #print axioms ProjectorVariety.selected_height
@@ -92,6 +94,16 @@ open FiniteBorsuk
 #print axioms FiniteDiameter.lower_bound
 #print axioms RankCap.all_P
 #print axioms RealSharp.System.Shell.real_incidence
+#print axioms Height.local_count
+#print axioms RealSharp.System.Cylinder.cylinder_limit
+#print axioms RealSharp.System.Cylinder.count_limit
+#print axioms RealSharp.System.Cylinder.subsequence
+#print axioms RealSharp.System.Cylinder.first_limit
+#print axioms RealSharp.System.Series.Zero.explicit
+#print axioms RealSharp.System.Series.circle
+#print axioms RealSharp.System.Series.congruence_of_series
+#print axioms RealSharp.System.Series.mass_bound
+#print axioms Height.tip_volume_sharp
 #print axioms Height.residual_sum
 #print axioms Height.small_dvd
 #print axioms Height.full_mass_lower
@@ -203,6 +215,7 @@ open FiniteBorsuk
 #print axioms HeightArc.Smooth.local_moment
 #print axioms HeightArc.Smooth.local_tail
 #print axioms HeightArc.Smooth.paired_weighted
+#print axioms HeightArc.Smooth.two_ball_estimates
 #print axioms HeightArc.Smooth.OnGrid.fourier_difference
 #print axioms RankCap.R.bound
 #print axioms RankCap.R.single

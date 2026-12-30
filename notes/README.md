@@ -42,10 +42,14 @@ bounds and links to the individual calculations and replay commands.
 
 The [version 2 audit](audit/real-v2.md) checks the quantitative argument,
 records the corrections made before submission and identifies the
-remaining hypotheses in the formal proof.
+hypotheses in the formal proof at submission. The
+[statement index](../verification/Hexagon.md) gives the current proofs
+for all fifteen numbered results.
 
 ## Lean report for the revision
 
+The [Theorem 1 audit](audit/theorem-one-lean.txt) checks the exact
+cardinality, count and Euclidean obstruction for the published sieve.
 The [point count report](point-count-lean.txt) records the theorem
 statements, their hypotheses and the axiom audit for the new library.
 The [verification guide](../verification/README.md) gives the commands

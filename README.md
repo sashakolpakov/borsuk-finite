@@ -32,7 +32,8 @@ to every dimension $d\ge44$. A separate
 uses asymptotic transfer in dimension 44. The
 [weighted lower bound](verification/FiniteBorsuk/WeightedLaw.lean)
 in Section 10 applies to independence certificates on arbitrary lines.
-See the [verification guide](verification/README.md) and
+See the [statement index for the full paper](verification/Hexagon.md),
+the [verification guide](verification/README.md) and
 [proof notes](notes/audit/real-v2-lean.md) for the entry points.
 
 ## Repository guide
