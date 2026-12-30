@@ -20,7 +20,10 @@ polynomial ring over $\mathbb Q$. The bound is too large for enumeration.
 **Lean status.** Theorem 2 is proved unconditionally. For Theorem 1,
 Lean verifies the size of the published sieve, the bipartite bound,
 the sampling losses, the projector tests and the rational geometry.
-The [strict count](verification/PointCount.lean) still requires the
+The [Euclidean conclusion](verification/FiniteBorsuk/RationalSamples.lean)
+holds for every surviving sample. The
+[weighted lower bound](verification/FiniteBorsuk/WeightedLaw.lean) in
+Section 10 is also proved. The [strict count](verification/PointCount.lean) still requires the
 [perpendicular-pair bound](verification/PointCount/Height.lean)
 for every sufficiently large subset of the sieve. The
 [verification guide](verification/README.md) spells out this hypothesis.

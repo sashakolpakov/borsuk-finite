@@ -107,11 +107,32 @@ A kernel replay checks the implications with those inputs.
 
 ### Other statements
 
-[Weighted](PointCount/Weighted.lean) and [WeightedBounds](PointCount/WeightedBounds.lean)
-prove the finite sampling, deletion and numerical arguments in Section 10.
-The bound $n>62\,000\,000\,000\,000$ still assumes the geometric data on
-flats and bases, and a distribution of comparison outcomes with the stated
-spherical probability bounds. The general transfer theorem, the sharper
+[RationalSamples](FiniteBorsuk/RationalSamples.lean) proves that every
+surviving sample gives exactly $m$ rational points in Euclidean space,
+with diameter $\sqrt 2$, no cover by 45 sets of smaller diameter and no
+$K_{10,10}$ in its diameter graph. Membership in the list of surviving
+samples is the sole premise. It does not establish that the list is nonempty.
+
+[WeightedLaw](FiniteBorsuk/WeightedLaw.lean) proves the Section 10 bound
+$n>62\,000\,000\,000\,000$ from the hypotheses on distinct lines,
+nonnegative weights of total mass one and the strict independence
+threshold. [WeightedGeometry](FiniteBorsuk/WeightedGeometry.lean)
+constructs the seven-dimensional flats and proves the basis argument.
+[WeightedSlice](FiniteBorsuk/WeightedSlice.lean) integrates the required
+events in the unit ball. The scores are homogeneous, so this gives the
+same comparisons as on the sphere. [WeightedIntegrals](FiniteBorsuk/WeightedIntegrals.lean)
+uses rational bounds sufficient for the stated conclusion. The result
+only applies to examples using the independence threshold.
+
+[PaperAudit](PaperAudit.lean) checks both statements and their
+[axiom dependencies](../notes/audit/weighted-and-sample-lean.txt).
+
+~~~sh
+lake build FiniteBorsuk.RationalSamples FiniteBorsuk.WeightedLaw
+lake env lean -DwarningAsError=true PaperAudit.lean
+~~~
+
+The general transfer theorem, the sharper
 decimal estimate, the bipartite asymptotic and the appendix’s separate
 cap proof are outside this library. The older existence proof includes
 the cap inequality needed for that result.

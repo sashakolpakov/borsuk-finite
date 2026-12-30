@@ -27,6 +27,8 @@ jobs:
           use-mathlib-cache: "true"
       - run: lake env lean -DwarningAsError=true PointCountAudit.lean
         working-directory: verification
+      - run: lake env lean -DwarningAsError=true PaperAudit.lean
+        working-directory: verification
       - run: lake env leanchecker -v PointCount
         working-directory: verification
       - run: lake env lean AxiomAudit.lean

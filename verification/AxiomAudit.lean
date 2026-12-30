@@ -24,6 +24,10 @@ open FiniteBorsuk
 #print axioms finite_dim_44
 #check finite_borsuk
 #print axioms finite_borsuk
+#check PointCount.Paper.sample_metric
+#print axioms PointCount.Paper.sample_metric
+#check PointCount.Weighted.Geometry.weighted_bound
+#print axioms PointCount.Weighted.Geometry.weighted_bound
 #print axioms Augment.augment
 #print axioms Torus.count
 #print axioms Transfer.pair_selected

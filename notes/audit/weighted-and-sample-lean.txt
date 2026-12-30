@@ -1,0 +1,18 @@
+def PointCount.Paper.EuclideanSample : List Configuration.Vector9 → Prop :=
+fun s =>
+  have p := FiniteBorsuk.RationalProjector.point ∘ s.get;
+  have S := Set.range p;
+  Function.Injective p ∧
+    S.Finite ∧
+      S.ncard = Selection.pow10 16000000 ∧
+        (∀ x ∈ S, ∀ (i : Fin 44), ∃ q, x.ofLp i = ↑q) ∧
+          Metric.diam S = √2 ∧
+            (¬∃ P, ⋃ a, P a = S ∧ ∀ (a : Fin 45), Metric.diam (P a) < Metric.diam S) ∧
+              ¬∃ a b, Configuration.TenEach a b ∧ ∀ i ∈ a, ∀ j ∈ b, dist (p i) (p j) = Metric.diam S
+PointCount.Paper.sample_metric {s : List Configuration.Vector9} (hs : s ∈ Paper.samples) : Paper.EuclideanSample s
+PointCount.Weighted.Geometry.weighted_bound {α : Type} {X : α → Weighted.Geometry.Space} {w : α → ℝ} [Fintype α]
+  (hu : ∀ (i : α), ‖X i‖ = 1) (distinct : Function.Injective fun i => ℝ ∙ X i) (wn : ∀ (i : α), 0 ≤ w i)
+  (unit : ∑ i, w i = 1) (small : ∀ (s : Finset α), (∀ i ∈ s, ∀ j ∈ s, ⟪X i, X j⟫ ≠ 0) → ∑ i ∈ s, w i < 1 / 45) :
+  62000000000000 < Fintype.card α
+'PointCount.Paper.sample_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PointCount.Weighted.Geometry.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

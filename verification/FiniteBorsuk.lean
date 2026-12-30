@@ -231,6 +231,8 @@ import FiniteBorsuk.MatrixWeightedCap
 import FiniteBorsuk.MatrixWeights
 import FiniteBorsuk.MatrixWords
 import FiniteBorsuk.Plancherel
+import FiniteBorsuk.RationalMetric
+import FiniteBorsuk.RationalSamples
 import FiniteBorsuk.RealAngular
 import FiniteBorsuk.RealApplication
 import FiniteBorsuk.RealArcs
@@ -283,3 +285,7 @@ import FiniteBorsuk.Sampling
 import FiniteBorsuk.Selection
 import FiniteBorsuk.Torus
 import FiniteBorsuk.Transfer
+import FiniteBorsuk.WeightedGeometry
+import FiniteBorsuk.WeightedIntegrals
+import FiniteBorsuk.WeightedLaw
+import FiniteBorsuk.WeightedSlice
