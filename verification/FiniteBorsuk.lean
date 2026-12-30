@@ -21,6 +21,7 @@ import FiniteBorsuk.DoubleCap
 import FiniteBorsuk.Finite44
 import FiniteBorsuk.Finite52
 import FiniteBorsuk.FiniteDiameter
+import FiniteBorsuk.FiniteDiameterOrthants
 import FiniteBorsuk.FourLines
 import FiniteBorsuk.GroupSlices
 import FiniteBorsuk.HeightAggregate
@@ -77,8 +78,11 @@ import FiniteBorsuk.HeightCenteredPair
 import FiniteBorsuk.HeightCenteredReflect
 import FiniteBorsuk.HeightCenteredWave
 import FiniteBorsuk.HeightClassify
+import FiniteBorsuk.HeightCoefficient
+import FiniteBorsuk.HeightCoefficientBase
 import FiniteBorsuk.HeightCoupling
 import FiniteBorsuk.HeightCubes
+import FiniteBorsuk.HeightDecimalMass
 import FiniteBorsuk.HeightDigits
 import FiniteBorsuk.HeightDraw
 import FiniteBorsuk.HeightEligible
@@ -100,6 +104,7 @@ import FiniteBorsuk.HeightIntegration
 import FiniteBorsuk.HeightKernelMass
 import FiniteBorsuk.HeightKernelNorm
 import FiniteBorsuk.HeightLattice
+import FiniteBorsuk.HeightLeast
 import FiniteBorsuk.HeightLocal
 import FiniteBorsuk.HeightLosses
 import FiniteBorsuk.HeightLower
@@ -115,6 +120,7 @@ import FiniteBorsuk.HeightOrders
 import FiniteBorsuk.HeightOutsideBlock
 import FiniteBorsuk.HeightPacking
 import FiniteBorsuk.HeightPatch
+import FiniteBorsuk.HeightPi
 import FiniteBorsuk.HeightPopulation
 import FiniteBorsuk.HeightPrefix
 import FiniteBorsuk.HeightPrimes
@@ -129,6 +135,11 @@ import FiniteBorsuk.HeightReduction
 import FiniteBorsuk.HeightRefinement
 import FiniteBorsuk.HeightRemainder
 import FiniteBorsuk.HeightRescale
+import FiniteBorsuk.HeightRootCount
+import FiniteBorsuk.HeightSelector
+import FiniteBorsuk.HeightSelectorCopies
+import FiniteBorsuk.HeightSelectorCounts
+import FiniteBorsuk.HeightSelectorRule
 import FiniteBorsuk.HeightShell
 import FiniteBorsuk.HeightSiteAverage
 import FiniteBorsuk.HeightSiteCount
@@ -374,12 +385,14 @@ import FiniteBorsuk.RankCapBeta
 import FiniteBorsuk.RankCapBetaBound
 import FiniteBorsuk.RankCapBetaRaw
 import FiniteBorsuk.RankCapColumnSum
+import FiniteBorsuk.RankCapCompact
 import FiniteBorsuk.RankCapFrame
 import FiniteBorsuk.RankCapJet
 import FiniteBorsuk.RankCapKernel
 import FiniteBorsuk.RankCapLogFlow
 import FiniteBorsuk.RankCapOdd
 import FiniteBorsuk.RankCapOrbit
+import FiniteBorsuk.RankCapPair
 import FiniteBorsuk.RankCapParams
 import FiniteBorsuk.RankCapProfile
 import FiniteBorsuk.RankCapRankOne
@@ -389,6 +402,7 @@ import FiniteBorsuk.RankCapRecovery
 import FiniteBorsuk.RankCapScalars
 import FiniteBorsuk.RankCapSeries
 import FiniteBorsuk.RankCapSplit
+import FiniteBorsuk.RankCapVariation
 import FiniteBorsuk.Rational44
 import FiniteBorsuk.RationalMetric
 import FiniteBorsuk.RationalSamples

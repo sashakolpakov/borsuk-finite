@@ -35,6 +35,10 @@ most four, and a basis for it can be selected from the input.
 proves equality of the coloring, cover and partition minima for every
 finite set of positive diameter. It also proves that the maximum
 in fixed positive Euclidean dimension is attained.
+[FiniteDiameterOrthants](../../verification/FiniteBorsuk/FiniteDiameterOrthants.lean)
+uses four-square similarities to avoid the coordinate hyperplanes.
+Signs then give eight colors for any finite family of real four-space
+lines at the original diameter.
 
 [The component calculation](../../verification/FiniteBorsuk/BicliqueVarietyComponents.lean)
 works over infinite fields. It identifies the eight maximal irreducible
@@ -69,8 +73,18 @@ add $s$ to the third coordinate, for $0\le t<\lfloor M/2\rfloor$ and
 $0\le s<M$. The linear residue recovers $s$. Removing it lets the
 squared norm recover $2t\bmod M$, hence $t$. This injection into
 $[-3N,3N]^9$ gives $M^2n\le10^{10}N^9$. Together with the literal
-modulus these inequalities give both strict size bounds. The sharper
-decimal approximation in the paper uses additional analytic estimates.
+modulus these inequalities give both strict size bounds. The
+[Möbius formula](../../verification/FiniteBorsuk/HeightCoefficient.lean)
+uses the monoid algebra of pairs consisting of a natural degree
+and a residue modulo $M$. It extracts the required coefficients
+from the product of the nine coordinate sums.
+
+[HeightDecimalMass](../../verification/FiniteBorsuk/HeightDecimalMass.lean)
+proves the sharper comparison with the volume of the shell in Section 9.
+[HeightPi](../../verification/FiniteBorsuk/HeightPi.lean) supplies rational
+bounds on $\pi$ using nested square roots, and
+[HeightRootCount](../../verification/FiniteBorsuk/HeightRootCount.lean)
+compares the normalized ordered count to the size of the population.
 
 ## The bipartite support bound
 
@@ -110,6 +124,17 @@ $$
 for $b=4\,000\,000$. Counting one support per twenty-element set is
 enough for the union bound. The [algebra calculation](../../verification/PointCount/PointAlgebra.lean)
 retains all ordered splits in the defining polynomial.
+
+## The deterministic selector
+
+[HeightSelector](../../verification/FiniteBorsuk/HeightSelector.lean)
+defines a specific list of representatives by making one inclusion
+decision at a time. [HeightSelectorCounts](../../verification/FiniteBorsuk/HeightSelectorCounts.lean)
+computes the number of completions for an exceptional event by a signed
+sum of binomial coefficients. [HeightSelectorRule](../../verification/FiniteBorsuk/HeightSelectorRule.lean)
+proves agreement with the branch rule, and
+[HeightSelectorCopies](../../verification/FiniteBorsuk/HeightSelectorCopies.lean)
+accounts for all labeled copies.
 
 ## The independent-set loss
 
