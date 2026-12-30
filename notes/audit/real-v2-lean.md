@@ -145,6 +145,27 @@ that prefix. The proof uses exact nesting even on faces of cells.
 bounds the loss through removal of common prime divisors by
 $10^{-10}$ in units of $\rho N^9$.
 
+[HeightInitial](../../verification/FiniteBorsuk/HeightInitial.lean)
+combines both losses, proves the sharper lower and upper bounds on
+the sieve mass and derives the existence of a scale $i<16$ with
+$G_i>\alpha+2\cdot10^{-7}$ for every sufficiently large sublist.
+The [reduction](../../verification/FiniteBorsuk/HeightReduction.lean)
+applies the real cap theorem to these actual good centers.
+
+## Local incidence and smoothing
+
+[HeightCoupling](../../verification/FiniteBorsuk/HeightCoupling.lean)
+proves both marginal sums for the kernel on the child digits and
+$\lambda\ge1/2$. [HeightMatched](../../verification/FiniteBorsuk/HeightMatched.lean)
+derives the simultaneous high-density event given the reweighted
+measure. For the estimate on the tips, [HeightTips](../../verification/FiniteBorsuk/HeightTips.lean)
+translates the cutting planes to the origin. The two tips lie in
+opposite halves of a single ball of radius $0.44s$. Their combined
+volume fraction is at most $0.0007$, sufficient with a further
+$0.00024$ loss. The [rotated estimates](../../verification/FiniteBorsuk/HeightArcBalls.lean)
+control the tail and first moment in the coordinate system of the
+two orthogonal axes.
+
 ## Fourier expansion of a local rectangle
 
 [HeightArcIntegral](../../verification/FiniteBorsuk/HeightArcIntegral.lean)

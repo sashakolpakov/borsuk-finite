@@ -68,9 +68,13 @@ good scale from a lower bound on the final mass. [HeightTerminal](FiniteBorsuk/H
 identifies this mass exactly for a trimmed subset. [HeightBands](FiniteBorsuk/HeightBands.lean)
 bounds the loss near the two boundary spheres. [HeightPopulation](FiniteBorsuk/HeightPopulation.lean)
 bounds the loss from common prime divisors in the actual sieve.
-The local Fourier and incidence estimates for the two lists in each
-rectangle still need to be combined to prove
-[`LocalCount.Inputs`](PointCount/LocalCount.lean).
+[HeightInitial](FiniteBorsuk/HeightInitial.lean) proves the lower bound
+on the final mass and the good-center lemma for **every** sublist of
+the published sieve above the cutoff. [HeightReduction](FiniteBorsuk/HeightReduction.lean)
+uses the actual order-nine cap bound and the packing argument. The
+remaining premise of `Height.count_of_local` is `Height.LocalBounds`,
+the [local estimates](PointCount/LocalCount.lean) on each pair of
+perpendicular good centers of equal norm in a single prefix.
 
 ### Details of the formal proof
 
@@ -183,9 +187,12 @@ equivalence with a measurable independent cover up to a null set.
 [BicliqueAsymptotic](FiniteBorsuk/BicliqueAsymptotic.lean) proves
 `Biclique.bipcount`, the uniform upper bound for complete bipartite
 configurations and the asymptotic with positive leading coefficient.
-The separate algebraic description of the irreducible components,
-the sharper decimal estimate and the appendix’s cap proof remain open. The existing dimension-44
-existence proof includes the real cap inequality it uses.
+[RealSharpRates](FiniteBorsuk/RealSharpRates.lean) proves the
+three growth-rate assertions in the coloring corollary and the eventual
+bound $1.6325^{\sqrt d}<f_{\mathrm{fin}}(d)$. It includes the
+equivalence between the coloring formulation and covering by sets of
+smaller diameter. The separate algebraic description of the irreducible
+components and the full cap appendix remain open.
 
 ### Reproducing the checks
 
