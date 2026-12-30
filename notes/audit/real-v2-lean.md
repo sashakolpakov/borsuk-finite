@@ -242,6 +242,17 @@ the upper bound $80s^{17}$ for their incidence mass.
 [HeightCenteredNearby](../../verification/FiniteBorsuk/HeightCenteredNearby.lean)
 checks the centered replacement error for the two actual lists.
 
+[HeightPrincipalGroup](../../verification/FiniteBorsuk/HeightPrincipalGroup.lean)
+sums all the principal characters on the actual grid and obtains $R^2P$.
+[HeightGroupCover](../../verification/FiniteBorsuk/HeightGroupCover.lean)
+splits the sum by the part of the denominator coprime to $M$, with
+one remaining set of centers. [HeightExtra](../../verification/FiniteBorsuk/HeightExtra.lean)
+proves the exact product law of the old sites and the extra residues.
+[HeightCenteredComparison](../../verification/FiniteBorsuk/HeightCenteredComparison.lean)
+bounds $P_e-P$ at the specified height. [HeightArcSeries](../../verification/FiniteBorsuk/HeightArcSeries.lean)
+gives all three finite sum bounds, including the spacing by two in the
+sum over odd integers.
+
 ## What remains
 
 [HeightIntegration](../../verification/FiniteBorsuk/HeightIntegration.lean)
